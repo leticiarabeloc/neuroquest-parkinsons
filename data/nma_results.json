@@ -1,0 +1,693 @@
+{
+  "fe_vs_placebo": [
+    {
+      "Treatment": "Pramipexole",
+      "Est": -1.811,
+      "SE": 0.332,
+      "Low": -2.463,
+      "High": -1.16,
+      "p": 5.05e-08,
+      "Pscore": 98.7
+    },
+    {
+      "Treatment": "Ropinirole",
+      "Est": -0.478,
+      "SE": 0.487,
+      "Low": -1.432,
+      "High": 0.476,
+      "p": 0.326,
+      "Pscore": 36.8
+    },
+    {
+      "Treatment": "Bromocriptine",
+      "Est": -0.524,
+      "SE": 0.479,
+      "Low": -1.462,
+      "High": 0.415,
+      "p": 0.274,
+      "Pscore": 37.5
+    },
+    {
+      "Treatment": "Cabergoline",
+      "Est": -0.824,
+      "SE": 0.522,
+      "Low": -1.847,
+      "High": 0.2,
+      "p": 0.115,
+      "Pscore": 68.1
+    }
+  ],
+  "re_vs_placebo": [
+    {
+      "Treatment": "Pramipexole",
+      "Est": -1.811,
+      "SE": 0.332,
+      "Low": -2.463,
+      "High": -1.16,
+      "p": 5.05e-08,
+      "Pscore": 98.7
+    },
+    {
+      "Treatment": "Ropinirole",
+      "Est": -0.478,
+      "SE": 0.487,
+      "Low": -1.432,
+      "High": 0.476,
+      "p": 0.326,
+      "Pscore": 36.8
+    },
+    {
+      "Treatment": "Bromocriptine",
+      "Est": -0.524,
+      "SE": 0.479,
+      "Low": -1.462,
+      "High": 0.415,
+      "p": 0.274,
+      "Pscore": 37.5
+    },
+    {
+      "Treatment": "Cabergoline",
+      "Est": -0.824,
+      "SE": 0.522,
+      "Low": -1.847,
+      "High": 0.2,
+      "p": 0.115,
+      "Pscore": 68.1
+    }
+  ],
+  "fit": {
+    "Q_total": 2.289,
+    "df": 4,
+    "Q_p": 0.6827,
+    "I2": 0,
+    "tau2": 0,
+    "tau": 0
+  },
+  "league_fe": {
+    "Placebo|Placebo": {
+      "diff": 0,
+      "se": 0,
+      "low": 0,
+      "high": 0,
+      "p": 1
+    },
+    "Placebo|Pramipexole": {
+      "diff": 1.811,
+      "se": 0.332,
+      "low": 1.16,
+      "high": 2.463,
+      "p": 5.05e-08
+    },
+    "Placebo|Ropinirole": {
+      "diff": 0.478,
+      "se": 0.487,
+      "low": -0.476,
+      "high": 1.432,
+      "p": 0.326
+    },
+    "Placebo|Bromocriptine": {
+      "diff": 0.524,
+      "se": 0.479,
+      "low": -0.415,
+      "high": 1.462,
+      "p": 0.274
+    },
+    "Placebo|Cabergoline": {
+      "diff": 0.824,
+      "se": 0.522,
+      "low": -0.2,
+      "high": 1.847,
+      "p": 0.115
+    },
+    "Pramipexole|Placebo": {
+      "diff": -1.811,
+      "se": 0.332,
+      "low": -2.463,
+      "high": -1.16,
+      "p": 5.05e-08
+    },
+    "Pramipexole|Pramipexole": {
+      "diff": 0,
+      "se": 0,
+      "low": 0,
+      "high": 0,
+      "p": 1
+    },
+    "Pramipexole|Ropinirole": {
+      "diff": -1.333,
+      "se": 0.543,
+      "low": -2.397,
+      "high": -0.269,
+      "p": 0.014
+    },
+    "Pramipexole|Bromocriptine": {
+      "diff": -1.288,
+      "se": 0.522,
+      "low": -2.311,
+      "high": -0.264,
+      "p": 0.0136
+    },
+    "Pramipexole|Cabergoline": {
+      "diff": -0.988,
+      "se": 0.562,
+      "low": -2.089,
+      "high": 0.114,
+      "p": 0.0788
+    },
+    "Ropinirole|Placebo": {
+      "diff": -0.478,
+      "se": 0.487,
+      "low": -1.432,
+      "high": 0.476,
+      "p": 0.326
+    },
+    "Ropinirole|Pramipexole": {
+      "diff": 1.333,
+      "se": 0.543,
+      "low": 0.269,
+      "high": 2.397,
+      "p": 0.014
+    },
+    "Ropinirole|Ropinirole": {
+      "diff": 0,
+      "se": 0,
+      "low": 0,
+      "high": 0,
+      "p": 1
+    },
+    "Ropinirole|Bromocriptine": {
+      "diff": 0.045,
+      "se": 0.323,
+      "low": -0.588,
+      "high": 0.679,
+      "p": 0.889
+    },
+    "Ropinirole|Cabergoline": {
+      "diff": 0.345,
+      "se": 0.384,
+      "low": -0.408,
+      "high": 1.099,
+      "p": 0.369
+    },
+    "Bromocriptine|Placebo": {
+      "diff": -0.524,
+      "se": 0.479,
+      "low": -1.462,
+      "high": 0.415,
+      "p": 0.274
+    },
+    "Bromocriptine|Pramipexole": {
+      "diff": 1.288,
+      "se": 0.522,
+      "low": 0.264,
+      "high": 2.311,
+      "p": 0.0136
+    },
+    "Bromocriptine|Ropinirole": {
+      "diff": -0.045,
+      "se": 0.323,
+      "low": -0.679,
+      "high": 0.588,
+      "p": 0.889
+    },
+    "Bromocriptine|Bromocriptine": {
+      "diff": 0,
+      "se": 0,
+      "low": 0,
+      "high": 0,
+      "p": 1
+    },
+    "Bromocriptine|Cabergoline": {
+      "diff": 0.3,
+      "se": 0.208,
+      "low": -0.108,
+      "high": 0.708,
+      "p": 0.149
+    },
+    "Cabergoline|Placebo": {
+      "diff": -0.824,
+      "se": 0.522,
+      "low": -1.847,
+      "high": 0.2,
+      "p": 0.115
+    },
+    "Cabergoline|Pramipexole": {
+      "diff": 0.988,
+      "se": 0.562,
+      "low": -0.114,
+      "high": 2.089,
+      "p": 0.0788
+    },
+    "Cabergoline|Ropinirole": {
+      "diff": -0.345,
+      "se": 0.384,
+      "low": -1.099,
+      "high": 0.408,
+      "p": 0.369
+    },
+    "Cabergoline|Bromocriptine": {
+      "diff": -0.3,
+      "se": 0.208,
+      "low": -0.708,
+      "high": 0.108,
+      "p": 0.149
+    },
+    "Cabergoline|Cabergoline": {
+      "diff": 0,
+      "se": 0,
+      "low": 0,
+      "high": 0,
+      "p": 1
+    }
+  },
+  "league_re": {
+    "Placebo|Placebo": {
+      "diff": 0,
+      "se": 0,
+      "low": 0,
+      "high": 0,
+      "p": 1
+    },
+    "Placebo|Pramipexole": {
+      "diff": 1.811,
+      "se": 0.332,
+      "low": 1.16,
+      "high": 2.463,
+      "p": 5.05e-08
+    },
+    "Placebo|Ropinirole": {
+      "diff": 0.478,
+      "se": 0.487,
+      "low": -0.476,
+      "high": 1.432,
+      "p": 0.326
+    },
+    "Placebo|Bromocriptine": {
+      "diff": 0.524,
+      "se": 0.479,
+      "low": -0.415,
+      "high": 1.462,
+      "p": 0.274
+    },
+    "Placebo|Cabergoline": {
+      "diff": 0.824,
+      "se": 0.522,
+      "low": -0.2,
+      "high": 1.847,
+      "p": 0.115
+    },
+    "Pramipexole|Placebo": {
+      "diff": -1.811,
+      "se": 0.332,
+      "low": -2.463,
+      "high": -1.16,
+      "p": 5.05e-08
+    },
+    "Pramipexole|Pramipexole": {
+      "diff": 0,
+      "se": 0,
+      "low": 0,
+      "high": 0,
+      "p": 1
+    },
+    "Pramipexole|Ropinirole": {
+      "diff": -1.333,
+      "se": 0.543,
+      "low": -2.397,
+      "high": -0.269,
+      "p": 0.014
+    },
+    "Pramipexole|Bromocriptine": {
+      "diff": -1.288,
+      "se": 0.522,
+      "low": -2.311,
+      "high": -0.264,
+      "p": 0.0136
+    },
+    "Pramipexole|Cabergoline": {
+      "diff": -0.988,
+      "se": 0.562,
+      "low": -2.089,
+      "high": 0.114,
+      "p": 0.0788
+    },
+    "Ropinirole|Placebo": {
+      "diff": -0.478,
+      "se": 0.487,
+      "low": -1.432,
+      "high": 0.476,
+      "p": 0.326
+    },
+    "Ropinirole|Pramipexole": {
+      "diff": 1.333,
+      "se": 0.543,
+      "low": 0.269,
+      "high": 2.397,
+      "p": 0.014
+    },
+    "Ropinirole|Ropinirole": {
+      "diff": 0,
+      "se": 0,
+      "low": 0,
+      "high": 0,
+      "p": 1
+    },
+    "Ropinirole|Bromocriptine": {
+      "diff": 0.045,
+      "se": 0.323,
+      "low": -0.588,
+      "high": 0.679,
+      "p": 0.889
+    },
+    "Ropinirole|Cabergoline": {
+      "diff": 0.345,
+      "se": 0.384,
+      "low": -0.408,
+      "high": 1.099,
+      "p": 0.369
+    },
+    "Bromocriptine|Placebo": {
+      "diff": -0.524,
+      "se": 0.479,
+      "low": -1.462,
+      "high": 0.415,
+      "p": 0.274
+    },
+    "Bromocriptine|Pramipexole": {
+      "diff": 1.288,
+      "se": 0.522,
+      "low": 0.264,
+      "high": 2.311,
+      "p": 0.0136
+    },
+    "Bromocriptine|Ropinirole": {
+      "diff": -0.045,
+      "se": 0.323,
+      "low": -0.679,
+      "high": 0.588,
+      "p": 0.889
+    },
+    "Bromocriptine|Bromocriptine": {
+      "diff": 0,
+      "se": 0,
+      "low": 0,
+      "high": 0,
+      "p": 1
+    },
+    "Bromocriptine|Cabergoline": {
+      "diff": 0.3,
+      "se": 0.208,
+      "low": -0.108,
+      "high": 0.708,
+      "p": 0.149
+    },
+    "Cabergoline|Placebo": {
+      "diff": -0.824,
+      "se": 0.522,
+      "low": -1.847,
+      "high": 0.2,
+      "p": 0.115
+    },
+    "Cabergoline|Pramipexole": {
+      "diff": 0.988,
+      "se": 0.562,
+      "low": -0.114,
+      "high": 2.089,
+      "p": 0.0788
+    },
+    "Cabergoline|Ropinirole": {
+      "diff": -0.345,
+      "se": 0.384,
+      "low": -1.099,
+      "high": 0.408,
+      "p": 0.369
+    },
+    "Cabergoline|Bromocriptine": {
+      "diff": -0.3,
+      "se": 0.208,
+      "low": -0.708,
+      "high": 0.108,
+      "p": 0.149
+    },
+    "Cabergoline|Cabergoline": {
+      "diff": 0,
+      "se": 0,
+      "low": 0,
+      "high": 0,
+      "p": 1
+    }
+  },
+  "rank_probs_fe": [
+    {
+      "Rank1": 0,
+      "Rank2": 4.2,
+      "Rank3": 6.2,
+      "Rank4": 11.3,
+      "Rank5": 78.3,
+      "_row": "Placebo"
+    },
+    {
+      "Rank1": 95.9,
+      "Rank2": 3.2,
+      "Rank3": 0.6,
+      "Rank4": 0.3,
+      "Rank5": 0,
+      "_row": "Pramipexole"
+    },
+    {
+      "Rank1": 0.3,
+      "Rank2": 16.5,
+      "Rank3": 26.2,
+      "Rank4": 44.6,
+      "Rank5": 12.4,
+      "_row": "Ropinirole"
+    },
+    {
+      "Rank1": 0,
+      "Rank2": 4.2,
+      "Rank3": 49.2,
+      "Rank4": 38.4,
+      "Rank5": 8.2,
+      "_row": "Bromocriptine"
+    },
+    {
+      "Rank1": 3.8,
+      "Rank2": 71.9,
+      "Rank3": 17.8,
+      "Rank4": 5.4,
+      "Rank5": 1.1,
+      "_row": "Cabergoline"
+    }
+  ],
+  "rank_probs_re": [
+    {
+      "Rank1": 0,
+      "Rank2": 4.2,
+      "Rank3": 6.1,
+      "Rank4": 11.6,
+      "Rank5": 78.1,
+      "_row": "Placebo"
+    },
+    {
+      "Rank1": 95.9,
+      "Rank2": 3.3,
+      "Rank3": 0.5,
+      "Rank4": 0.2,
+      "Rank5": 0,
+      "_row": "Pramipexole"
+    },
+    {
+      "Rank1": 0.4,
+      "Rank2": 16.4,
+      "Rank3": 26,
+      "Rank4": 44.8,
+      "Rank5": 12.4,
+      "_row": "Ropinirole"
+    },
+    {
+      "Rank1": 0,
+      "Rank2": 4.2,
+      "Rank3": 49.4,
+      "Rank4": 37.9,
+      "Rank5": 8.4,
+      "_row": "Bromocriptine"
+    },
+    {
+      "Rank1": 3.7,
+      "Rank2": 71.9,
+      "Rank3": 17.9,
+      "Rank4": 5.4,
+      "Rank5": 1.1,
+      "_row": "Cabergoline"
+    }
+  ],
+  "consistency": [
+    {
+      "Comparison": "Ropinirole vs Placebo",
+      "k_direct": 1,
+      "Direct": -0.31,
+      "Direct_SE": 0.668,
+      "Indirect": -0.668,
+      "Indirect_SE": 0.71,
+      "Network": -0.478,
+      "Network_SE": 0.487,
+      "Diff_Dir_Ind": 0.358,
+      "z_incons": 0.367,
+      "p_incons": 0.7133
+    },
+    {
+      "Comparison": "Pramipexole vs Placebo",
+      "k_direct": 2,
+      "Direct": -1.833,
+      "Direct_SE": 0.337,
+      "Indirect": -1.109,
+      "Indirect_SE": 1.941,
+      "Network": -1.811,
+      "Network_SE": 0.332,
+      "Diff_Dir_Ind": -0.724,
+      "z_incons": -0.367,
+      "p_incons": 0.7133
+    },
+    {
+      "Comparison": "Bromocriptine vs Placebo",
+      "k_direct": 1,
+      "Direct": -0.9,
+      "Direct_SE": 0.695,
+      "Indirect": -0.184,
+      "Indirect_SE": 0.66,
+      "Network": -0.524,
+      "Network_SE": 0.479,
+      "Diff_Dir_Ind": -0.716,
+      "z_incons": -0.747,
+      "p_incons": 0.4553
+    },
+    {
+      "Comparison": "Bromocriptine vs Ropinirole",
+      "k_direct": 2,
+      "Direct": -0,
+      "Direct_SE": 0.346,
+      "Indirect": -0.359,
+      "Indirect_SE": 0.912,
+      "Network": -0.045,
+      "Network_SE": 0.323,
+      "Diff_Dir_Ind": 0.358,
+      "z_incons": 0.367,
+      "p_incons": 0.7133
+    },
+    {
+      "Comparison": "Cabergoline vs Bromocriptine",
+      "k_direct": 2,
+      "Direct": -0.3,
+      "Direct_SE": 0.208,
+      "Network": -0.3,
+      "Network_SE": 0.208
+    }
+  ],
+  "arms": [
+    {
+      "Study": 1,
+      "Treat": "Placebo",
+      "Outcome": -1.22,
+      "SE": 0.504,
+      "Var": 0.254
+    },
+    {
+      "Study": 1,
+      "Treat": "Ropinirole",
+      "Outcome": -1.53,
+      "SE": 0.439,
+      "Var": 0.1927
+    },
+    {
+      "Study": 2,
+      "Treat": "Placebo",
+      "Outcome": -0.7,
+      "SE": 0.282,
+      "Var": 0.0795
+    },
+    {
+      "Study": 2,
+      "Treat": "Pramipexole",
+      "Outcome": -2.4,
+      "SE": 0.258,
+      "Var": 0.0666
+    },
+    {
+      "Study": 3,
+      "Treat": "Placebo",
+      "Outcome": -0.3,
+      "SE": 0.505,
+      "Var": 0.255
+    },
+    {
+      "Study": 3,
+      "Treat": "Pramipexole",
+      "Outcome": -2.6,
+      "SE": 0.51,
+      "Var": 0.2601
+    },
+    {
+      "Study": 3,
+      "Treat": "Bromocriptine",
+      "Outcome": -1.2,
+      "SE": 0.478,
+      "Var": 0.2285
+    },
+    {
+      "Study": 4,
+      "Treat": "Ropinirole",
+      "Outcome": -0.24,
+      "SE": 0.265,
+      "Var": 0.0702
+    },
+    {
+      "Study": 4,
+      "Treat": "Bromocriptine",
+      "Outcome": -0.59,
+      "SE": 0.354,
+      "Var": 0.1253
+    },
+    {
+      "Study": 5,
+      "Treat": "Ropinirole",
+      "Outcome": -0.73,
+      "SE": 0.335,
+      "Var": 0.1122
+    },
+    {
+      "Study": 5,
+      "Treat": "Bromocriptine",
+      "Outcome": -0.18,
+      "SE": 0.442,
+      "Var": 0.1954
+    },
+    {
+      "Study": 6,
+      "Treat": "Bromocriptine",
+      "Outcome": -2.2,
+      "SE": 0.197,
+      "Var": 0.0388
+    },
+    {
+      "Study": 6,
+      "Treat": "Cabergoline",
+      "Outcome": -2.5,
+      "SE": 0.19,
+      "Var": 0.0361
+    },
+    {
+      "Study": 7,
+      "Treat": "Bromocriptine",
+      "Outcome": -1.8,
+      "SE": 0.2,
+      "Var": 0.04
+    },
+    {
+      "Study": 7,
+      "Treat": "Cabergoline",
+      "Outcome": -2.1,
+      "SE": 0.25,
+      "Var": 0.0625
+    }
+  ]
+}

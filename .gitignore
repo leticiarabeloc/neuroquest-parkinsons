@@ -1,0 +1,10 @@
+# R session & workspace artifacts
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
