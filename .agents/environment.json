@@ -1,0 +1,3 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends r-base r-cran-dplyr r-cran-tidyr r-cran-ggplot2 r-cran-scales r-cran-metafor r-cran-jsonlite r-cran-matrix r-cran-mass r-cran-tibble && if ! Rscript -e 'quit(status = if (requireNamespace(\"NeuroDataSets\", quietly = TRUE)) 0 else 1)'; then tmp_dir=\"$(mktemp -d)\" && git clone --depth 1 https://github.com/lightbluetitan/neurodatasets.git \"$tmp_dir/neurodatasets\" && R_USER_LIB=\"$(Rscript -e 'cat(Sys.getenv(\"R_LIBS_USER\"))')\" && mkdir -p \"$R_USER_LIB\" && R CMD INSTALL --no-multiarch -l \"$R_USER_LIB\" \"$tmp_dir/neurodatasets\" && rm -rf \"$tmp_dir\"; fi"
+}
