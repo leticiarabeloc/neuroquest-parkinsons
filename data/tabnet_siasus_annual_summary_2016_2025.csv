@@ -1,0 +1,5 @@
+"SIGTAP_Code","Procedure","Drug","Strength_mg","Tablets_2016_2025","Vol_2016","Vol_2025","Change_pct","Share_pct","Presented_Value_BRL","Cost_Reporting_Status"
+"0604030010","Bromocriptine 2.5 mg","Bromocriptine",2.5,549296,172963,0,-100,0.166502974429219,885971.07,"Reported in TabNet SIA/SUS"
+"0604030045","Pramipexole 0.125 mg","Pramipexole",0.125,23291052,1899795,3275623,72.4198137167431,7.05999940939968,NA,"Unreported in TabNet SIA/SUS (administrative gap)"
+"0604030053","Pramipexole 0.25 mg","Pramipexole",0.25,161192570,15864137,18578985,17.1131149459942,48.8608006628303,NA,"Unreported in TabNet SIA/SUS (administrative gap)"
+"0604030061","Pramipexole 1 mg","Pramipexole",1,144868696,14314406,15488195,8.2000538478509,43.9126969533408,NA,"Unreported in TabNet SIA/SUS (administrative gap)"

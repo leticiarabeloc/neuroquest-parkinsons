@@ -4,6 +4,9 @@
 .Ruserdata
 .Rproj.user/
 
+# Intermediate rendered HTML for PDFs
+docs/*.html
+
 # OS & logs
 .DS_Store
 Thumbs.db
