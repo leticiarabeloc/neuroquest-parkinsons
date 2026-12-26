@@ -1,4 +1,4 @@
-# NeuroQuest 2026 — Parkinson's Disease (`CID-10 G20`) Analysis & NMA
+# Parkinson's Drug Equity: NMA & Access in Brazil (SUS)
 
 [![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Google%20Sites-0f766e?style=for-the-badge)](https://sites.google.com/view/dashboard-pds-rwe-in-brazil/full-page-embed)
 
