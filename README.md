@@ -1,5 +1,9 @@
 # NeuroQuest 2026 — Parkinson's Disease (`CID-10 G20`) Analysis & NMA
 
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Google%20Sites-0f766e?style=for-the-badge)](https://sites.google.com/view/dashboard-pds-rwe-in-brazil/full-page-embed)
+
+**Live Interactive Dashboard:** [https://sites.google.com/view/dashboard-pds-rwe-in-brazil/full-page-embed](https://sites.google.com/view/dashboard-pds-rwe-in-brazil/full-page-embed)
+
 Reproducible R analysis pipeline and zero-dependency interactive dashboard evaluating:
 
 1. **Network Meta-Analysis (NMA)** of dopamine agonists for Parkinson's disease using [`NeuroDataSets`](https://github.com/lightbluetitan/neurodatasets) (`parkinsons_dopamine_list`: 7 studies, 5 treatments, 15 arms, 8 study-level contrasts).
@@ -129,4 +133,5 @@ Both scripts exit `0`, populate `data/` (7 files) and `figures/` (6 PNGs), and p
 
 ## Viewing the Dashboard
 
-Open `dashboard/neuroquest_parkinsons_dashboard.html` directly in any web browser. It has zero external dependencies (all CSS, SVG, and JavaScript are inline) and works identically offline and online.
+- **Live (Online):** [https://sites.google.com/view/dashboard-pds-rwe-in-brazil/full-page-embed](https://sites.google.com/view/dashboard-pds-rwe-in-brazil/full-page-embed)
+- **Local (Offline):** Open `dashboard/neuroquest_parkinsons_dashboard.html` directly in any web browser. It has zero external dependencies (all CSS, SVG, and JavaScript are inline) and works identically offline and online.
