@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build single-focus NeuroQuest 2026 PDFs:
-- parkinsons-nma-sus-paper-v30.pdf (6 pages, dark-purple theme, Vancouver [1]-[10])
+- parkinsons-nma-sus-paper-v30.pdf (6 pages, dark-purple theme, Vancouver [1]-[9])
 - devpost-summary-1page-v5.pdf (strictly 1 page, dark-purple theme, Vancouver [1]-[9])
 """
 import base64
@@ -775,9 +775,10 @@ PAPER_HTML = f"""<!DOCTYPE html>
 
 <p><strong>Next Step:</strong> Linking SIH/SUS inpatient records with patient-level <strong>SIA-AM (APAC-M) microdata</strong> restricted to ICD-10 G20—paired with centralized federal procurement prices—is required to test causal links between treatment access, cost-effectiveness, and mortality.</p>
 
-<h2>6. Reproducibility &amp; References</h2>
-<p>All three reproducible R 4.3.3 scripts (<code>01_tabnet_rwe_analysis.R</code>, <code>02_dopamine_agonist_nma.R</code>, and <code>03_siasus_dispensing_cost.R</code>), generated CSV/JSON datasets, 300 DPI figures, PDF build source, and dashboard code are publicly archived at <a href="https://github.com/leticiarabeloc/neuroquest-parkinsons" style="color:#d8b4fe;">github.com/leticiarabeloc/neuroquest-parkinsons</a> [10].</p>
+<h2>6. Data, Code &amp; Dashboard Availability</h2>
+<p>All three reproducible R 4.3.3 scripts (<code>01_tabnet_rwe_analysis.R</code>, <code>02_dopamine_agonist_nma.R</code>, and <code>03_siasus_dispensing_cost.R</code>), generated CSV/JSON datasets, 300 DPI figures, and PDF build sources are publicly archived at <a href="https://github.com/leticiarabeloc/neuroquest-parkinsons" style="color:#d8b4fe;">github.com/leticiarabeloc/neuroquest-parkinsons</a> (MIT License). The interactive web dashboard is publicly accessible at <a href="https://sites.google.com/view/sus-and-science/full-page-embed" style="color:#d8b4fe;">sites.google.com/view/sus-and-science/full-page-embed</a>.</p>
 
+<h2>References</h2>
 <ol class="refs-vancouver">
   <li>Millan MJ, Maiofiss L, Cussac D, Audinot V, Boutin JA, Newman-Tancredi A. Differential actions of antiparkinson agents at multiple classes of monoaminergic receptor. I. A multivariate analysis of the binding profiles of 14 drugs at 21 native and cloned human receptor subtypes. <em>J Pharmacol Exp Ther</em>. 2002;303(2):791–804. doi:10.1124/jpet.102.039867</li>
   <li>Caceres Rossi R. <em>NeuroDataSets: A comprehensive collection of neuroscience and brain-related datasets</em>. Version 0.3.1 [R package; <code>parkinsons_dopamine_list</code>]. GitHub; 2026. Available from: https://github.com/lightbluetitan/neurodatasets</li>
@@ -788,7 +789,6 @@ PAPER_HTML = f"""<!DOCTYPE html>
   <li>Dias S, Welton NJ, Caldwell DM, Ades AE. Checking consistency in mixed treatment comparison meta-analysis. <em>Stat Med</em>. 2010;29(7–8):932–944.</li>
   <li>Ministério da Saúde (BR), DATASUS/TabNet. <em>Sistema de Informações Hospitalares do SUS (SIH/SUS): Morbidade Hospitalar, CID-10 G20, 2015–2025</em>. Brasília: Ministério da Saúde; 2025.</li>
   <li>Ministério da Saúde (BR), DATASUS/TabNet. <em>Sistema de Informações Ambulatoriais do SUS (SIA/SUS): Produção Ambulatorial — Subgrupo 0604 (CEAF: 0604030010, 0604030045, 0604030053, 0604030061), Quantidade Aprovada e Valor Apresentado, 2015–2025</em>. Brasília: Ministério da Saúde; 2025. Available from: https://datasus.saude.gov.br/acesso-a-informacao/producao-ambulatorial-sia-sus/</li>
-  <li>Cruz LER. <em>NeuroQuest 2026 — Parkinson's Drug Equity: NMA &amp; SUS RWE Repository</em>. GitHub; 2026. Available from: https://github.com/leticiarabeloc/neuroquest-parkinsons</li>
 </ol>
 
 </body>
@@ -1070,7 +1070,7 @@ DEVPOST_HTML = f"""<!DOCTYPE html>
 </div>
 
 <div class="footer">
-  <div class="repo-line">Code &amp; Reproducibility (3 R scripts, CSVs &amp; PDFs): <a href="https://github.com/leticiarabeloc/neuroquest-parkinsons">https://github.com/leticiarabeloc/neuroquest-parkinsons</a></div>
+  <div class="repo-line"><strong>Interactive Dashboard:</strong> <a href="https://sites.google.com/view/sus-and-science/full-page-embed">sites.google.com/view/sus-and-science/full-page-embed</a> &nbsp;|&nbsp; <strong>Code &amp; Data:</strong> <a href="https://github.com/leticiarabeloc/neuroquest-parkinsons">github.com/leticiarabeloc/neuroquest-parkinsons</a></div>
   <strong>References (Vancouver):</strong> [1] Millan MJ et al. <em>J Pharmacol Exp Ther</em>. 2002;303(2):791–804. doi:10.1124/jpet.102.039867. [2] Caceres Rossi R. <em>NeuroDataSets v0.3.1</em>. 2026. [3] Viechtbauer W. <em>J Stat Softw</em>. 2010;36(3):1–48. [4] Franchini AJ et al. <em>Res Synth Methods</em>. 2012;3(2):142–160. [5] Dias S et al. <em>Med Decis Making</em>. 2013;33(5):597–606. [6] R&uuml;cker G, Schwarzer G. <em>BMC Med Res Methodol</em>. 2015;15:58. [7] Dias S et al. <em>Stat Med</em>. 2010;29(7–8):932–944. [8–9] Ministério da Saúde (BR), DATASUS/TabNet (SIH/SUS ICD-10 G20 &amp; SIA/SUS Subgroup 0604, Quantidade Aprovada e Valor Apresentado, 2015–2025).
 </div>
 
