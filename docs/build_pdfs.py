@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build single-focus NeuroQuest 2026 PDFs:
-- parkinsons-nma-sus-paper-v30.pdf (6 pages, dark-purple theme, Vancouver [1]-[9])
+- parkinsons-nma-sus-paper-v30.pdf (5 pages, dark-purple theme, Vancouver [1]-[9])
 - devpost-summary-1page-v5.pdf (strictly 1 page, dark-purple theme, Vancouver [1]-[9])
 """
 import base64
@@ -198,7 +198,7 @@ PAPER_HTML = f"""<!DOCTYPE html>
     color: #e5e7eb;
     font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 9.2pt;
-    line-height: 1.46;
+    line-height: 1.41;
     text-align: left;
   }}
   .hero {{
@@ -240,7 +240,7 @@ PAPER_HTML = f"""<!DOCTYPE html>
   }}
   .hero h1 {{
     margin: 0 0 4px 0;
-    font-size: 17.5pt;
+    font-size: 14.8pt;
     line-height: 1.18;
     color: #faf5ff;
     font-weight: 800;
@@ -249,11 +249,13 @@ PAPER_HTML = f"""<!DOCTYPE html>
     font-size: 8.8pt;
     color: #d8b4fe;
     margin: 0 0 5px 0;
+    text-align: left;
   }}
   .hero .meta {{
     font-size: 8pt;
     color: #cbd5e1;
     margin: 0;
+    text-align: left;
   }}
   .hero .meta a {{
     color: #e9d5ff;
@@ -313,9 +315,10 @@ PAPER_HTML = f"""<!DOCTYPE html>
     page-break-after: avoid;
   }}
   p {{
-    margin: 0 0 7px 0;
+    margin: 0 0 5.5px 0;
     color: #e5e7eb;
-    text-align: left;
+    text-align: justify;
+    hyphens: auto;
   }}
   ul, ol {{
     margin: 3px 0 7px 0;
@@ -324,6 +327,10 @@ PAPER_HTML = f"""<!DOCTYPE html>
   li {{
     margin-bottom: 4px;
     color: #e5e7eb;
+  }}
+  ul li {{
+    text-align: justify;
+    hyphens: auto;
   }}
   strong {{ color: #f5f3ff; }}
 
@@ -408,6 +415,7 @@ PAPER_HTML = f"""<!DOCTYPE html>
     color: #d8b4fe;
     margin-bottom: 4px;
     break-after: avoid;
+    text-align: left;
   }}
   table {{
     width: 100%;
@@ -456,10 +464,11 @@ PAPER_HTML = f"""<!DOCTYPE html>
     font-style: italic;
     margin-top: 3.5px;
     line-height: 1.33;
+    text-align: left;
   }}
 
   .fig-wrap {{
-    margin: 9px 0 11px 0;
+    margin: 6px 0 8px 0;
     break-inside: avoid;
     page-break-inside: avoid;
   }}
@@ -468,6 +477,7 @@ PAPER_HTML = f"""<!DOCTYPE html>
     color: #c4b5fd;
     margin-top: 4px;
     line-height: 1.35;
+    text-align: left;
   }}
 
   .verdict-grid {{
@@ -518,6 +528,7 @@ PAPER_HTML = f"""<!DOCTYPE html>
     margin-top: 9px;
     padding-top: 7px;
     border-top: 1px solid #2e1a4a;
+    text-align: left;
   }}
 </style>
 </head>
@@ -555,7 +566,6 @@ PAPER_HTML = f"""<!DOCTYPE html>
 <h3>2.2 Brazilian SUS Public-Health Audit (DATASUS/TabNet, 2016–2025)</h3>
 <p>Ten years of public SUS records across Brazil's five macro-regions (North, Northeast, Southeast, South, Central-West) were extracted from DATASUS/TabNet. Inpatient burden came from SIH/SUS [8] for ICD-10 G20 admissions and deaths (2016–2025; 5 deaths from 2015 excluded so numerator and denominator align exactly). Outpatient dispensing and monetary reporting came from SIA/SUS CEAF Subgroup 0604 [9] across the targeted four-code subset: pramipexole (<code>0604030045</code> [0.125 mg], <code>0604030053</code> [0.25 mg], and <code>0604030061</code> [1 mg]) and bromocriptine (<code>0604030010</code> [2.5 mg]). The annual 2016–2025 volume audit (excluding 110,619 residual 2015 tablets) was analyzed separately from the consolidated 2015–2025 regional cross-tabulation. To remove dose-size bias across tablet strengths, active pramipexole mass was standardized as <code>0.125&times;Q<sub>0.125</sub> + 0.25&times;Q<sub>0.25</sub> + 1.0&times;Q<sub>1</sub></code>. Regional lethality differences were tested with a global 5-region chi-squared test and exact Clopper-Pearson 95% confidence intervals (<code>binom.test()</code>), paired with an SIA/SUS <em>Valor apresentado</em> query (2016–2025). Primary SUS metrics were formulary share (%) and 2016–2025 trajectory, presented monetary value (BRL), in-hospital Case Fatality Rate (CFR = 100 &times; Deaths / Hospitalizations), tablets per hospitalization, and active pramipexole milligrams per hospitalization.</p>
 
-<div class="page-break"></div>
 
 <h2>3. Results</h2>
 
@@ -592,7 +602,6 @@ PAPER_HTML = f"""<!DOCTYPE html>
   <div class="table-note">Note: Negative mean differences favor active treatment on adjunct off-time reduction [4,5]. Global heterogeneity/inconsistency: Q = 2.289 (df = 4, p = 0.6827), I&sup2; = 0.0%, &tau;&sup2; = 0.0000 (FE and REML converged identically). Back-calculation node-splitting p-values: ropinirole vs. Placebo p = 0.7133; pramipexole vs. Placebo p = 0.7133; bromocriptine vs. Placebo p = 0.4553; bromocriptine vs. ropinirole p = 0.7133. *Indirect-only bridge via bromocriptine.</div>
 </div>
 
-<div class="page-break"></div>
 
 <h3>3.2 National SUS Alignment &amp; Cost-Reporting Gap (SIA/SUS)</h3>
 <p><strong>Annual dispensing (2016–2025, excluding 110,619 residual 2015 tablets):</strong> Across <strong>329,901,614</strong> approved dopamine agonist tablets in the targeted four-code Subgroup 0604 subset (Table 2), Brazil's SUS strongly matched the NMA hierarchy. #1-ranked non-ergot <strong>pramipexole</strong> held <strong>99.83%</strong> of total volume (329,352,318 tablets; +16.41% from 2016 to 2025), led by 0.25 mg (48.86%) and 1 mg (43.91%). #3-ranked ergot <strong>bromocriptine 2.5 mg</strong> accounted for <strong>0.17%</strong> (549,296 tablets), declining from 172,963 in 2016 to 686 in 2022 and <strong>zero in 2023–2025</strong>. Ropinirole (#4) is absent from CEAF 06.04.03, and cabergoline 0.5 mg (<code>0604030037</code>) is primarily used for hyperprolactinemia.</p>
@@ -656,7 +665,6 @@ PAPER_HTML = f"""<!DOCTYPE html>
   <div class="table-note">Note: *Excludes 5 deaths from 2015 (1 North, 3 Southeast, 1 South) so CFR numerator and denominator match 2016–2025 exactly [8]. Global 5-region chi-squared test: X&sup2; = 11.53, df = 4, p = 0.0212. Consolidated regional SIA/SUS totals (330,012,233 tablets; 188,142,828 mg active pramipexole) retain the 110,619 residual 2015 tablets excluded from Table 2 [9]. Pooled Southeast/South reference averages: ~28,461 tablets/hosp., ~15,951 mg/hosp., and 5.57% CFR. Presented BRL values reflect SIA/SUS 2016–2025 output (bromocriptine only).</div>
 </div>
 
-<div class="page-break"></div>
 
 <div class="fig-wrap">
   {svg_regional_chart(width=620, height=235, compact=False)}
@@ -677,7 +685,6 @@ PAPER_HTML = f"""<!DOCTYPE html>
   <li><strong>SIA/SUS scope &amp; reporting lag:</strong> TabNet outpatient production [9] cannot filter by ICD-10 G20, excludes other Subgroup 0604 classes, municipal levodopa (CBAF), private/retail dispensing, and WHO Defined Daily Doses (DDD), carries a 6-month provisional lag in 2025, and omits pramipexole monetary values.</li>
 </ul>
 
-<div class="page-break"></div>
 
 <h2>5. Conclusion</h2>
 <p>Brazil's public health system matches the scientific evidence on national drug selection—concentrating <strong>99.83%</strong> of dopamine agonist volume on #1-ranked pramipexole (P-score 98.7%, I&sup2; = 0.0%) and phasing out ergot bromocriptine by 2023–2025—yet falls short on public cost transparency and regional equity. In TabNet, monetary reporting captures <strong>R$ 885,971.07</strong> solely for bromocriptine while omitting all three pramipexole codes, preventing BRL-per-efficacy auditing from public aggregates alone. Simultaneously, significant regional heterogeneity in inpatient lethality persists (global 5-region X&sup2; = 11.53, df = 4, p = 0.0212), with the North facing the highest CFR (<strong>8.66%</strong> vs. 5.57% pooled Southeast/South) while receiving <strong>~22% less active pramipexole mg/hosp.</strong> Linking SIH/SUS inpatient records with patient-level <strong>SIA-AM (APAC-M) microdata</strong> restricted to ICD-10 G20—paired with centralized federal procurement prices—is the logical next step to evaluate causal links between access, cost-effectiveness, and mortality.</p>
