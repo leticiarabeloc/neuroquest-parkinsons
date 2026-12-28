@@ -164,14 +164,14 @@ PAPER_HTML = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Does Brazil's Public Health System Match the Science? — v30</title>
+<title>Agonists &amp; Regional Gaps in Brazil's SUS Parkinson Care — v30</title>
 <style>
   @page {{
     size: Letter;
     margin: 0.48in 0.56in 0.54in 0.56in;
     background: #0d0815;
     @top-right {{
-      content: "Does Brazil's Public Health System Match the Science?";
+      content: "Agonists & Regional Gaps in Brazil's SUS Parkinson Care";
       color: #a78bfa;
       font-family: Inter, Segoe UI, Arial, sans-serif;
       font-size: 7.5pt;
@@ -523,111 +523,38 @@ PAPER_HTML = f"""<!DOCTYPE html>
 </head>
 <body>
 
-<!-- ==================== PAGE 1: TITLE, KPIs & ABSTRACT ==================== -->
+<!-- ==================== PAGE 1: TITLE, ABSTRACT & INTRODUCTION ==================== -->
 <div class="hero">
   <div class="logo-box">
     <img src="{LOGO_DATA_URI}" alt="NeuroQuest Project Logo" />
   </div>
   <div>
     <div class="eyebrow">NeuroQuest 2026 &middot; Public Health Systems Research</div>
-    <h1>Does Brazil's Public Health System Match the Science?</h1>
+    <h1>Agonists &amp; Regional Gaps in Brazil's SUS Parkinson Care</h1>
     <p class="subtitle">Dopamine Agonist Efficacy vs. Real-World Access and Cost Transparency in Parkinson's Disease (2016–2025)</p>
     <p class="meta"><strong>Author:</strong> Letícia Emanuelle Rabelo Cruz (Brazil) &nbsp;|&nbsp; <strong>Code &amp; Data:</strong> <a href="https://github.com/leticiarabeloc/neuroquest-parkinsons">github.com/leticiarabeloc/neuroquest-parkinsons</a></p>
   </div>
 </div>
 
-<div class="kpi-row">
-  <div class="kpi-card">
-    <div class="kpi-label">#1 In Science (NMA)</div>
-    <div class="kpi-val">Pramipexole</div>
-    <div class="kpi-sub">P-score 98.7% &middot; &minus;1.81 vs. Placebo (I&sup2; = 0.0%)</div>
-  </div>
-  <div class="kpi-card">
-    <div class="kpi-label">SUS Formulary Match</div>
-    <div class="kpi-val">99.83%</div>
-    <div class="kpi-sub">329.4M tablets; Bromocriptine = 0 since 2023</div>
-  </div>
-  <div class="kpi-card">
-    <div class="kpi-label">TabNet Cost Gap</div>
-    <div class="kpi-val">R$ 885.9k</div>
-    <div class="kpi-sub">Only Bromocriptine billed; Pramipexole unreported</div>
-  </div>
-  <div class="kpi-card">
-    <div class="kpi-label">Regional Equity Gap</div>
-    <div class="kpi-val">8.66% vs 5.57%</div>
-    <div class="kpi-sub">North vs. SE/S CFR &middot; ~22% less mg/hosp.</div>
-  </div>
-</div>
-
 <div class="abstract-box">
   <h2>Abstract</h2>
-  <p><strong>Background:</strong> One adjunct dopamine agonist—pramipexole—shows substantially stronger efficacy evidence than competing options in Parkinson's disease (PD) randomized controlled trials (RCTs), while avoiding the off-target safety liabilities of ergot derivatives. Yet trial rankings alone cannot confirm whether a universal public health system translates that evidence into practice. This study asks a single question: <em>does Brazil's public health system (SUS) match the science?</em></p>
-  <p><strong>Methods:</strong> First, a contrast-based Network Meta-Analysis (NMA) of 7 RCTs (5 comparators, 15 arms, 8 contrasts) established the clinical benchmark—comparing all drugs head-to-head while accounting for the shared control arm in the 3-arm trial so no group was counted twice, ranking treatments by efficacy probability, and testing direct versus indirect trial agreement. Second, 10 years (2016–2025) of public SUS records from DATASUS/TabNet were audited against that benchmark: outpatient dispensing and reported monetary values for pramipexole and bromocriptine (SIA/SUS, Subgroup 0604) were paired with in-hospital PD admissions and deaths (SIH/SUS, ICD-10 G20) across all five Brazilian macro-regions. Tablet counts were standardized into <strong>active pramipexole milligrams per hospitalization</strong> to compare regional access without dose-size bias.</p>
-  <p><strong>Results:</strong> <strong>(1) Efficacy benchmark:</strong> Pramipexole ranked #1 with zero trial heterogeneity (P-score 98.7%, 95.9% Rank 1 probability, I&sup2; = 0.0%), beating Placebo (&minus;1.81 [&minus;2.46, &minus;1.16], p &lt; 0.0001), ropinirole (&minus;1.33, p = 0.014), and bromocriptine (&minus;1.29, p = 0.014). <strong>(2) Formulary choice vs. cost visibility:</strong> Across 329.9M SUS tablets (2016–2025 annual series), pramipexole represented 99.83% (+16.41%), bromocriptine dropped to zero in 2023–2025, and ropinirole remained absent. However, TabNet reported monetary values <em>only</em> for bromocriptine (R$ 885,971.07) and none for pramipexole—an administrative cost-reporting blind spot. <strong>(3) Regional equity:</strong> Across 11,641 PD hospitalizations (692 deaths; 5.94% national Case Fatality Rate [CFR]), lethality differed significantly across the five macro-regions (X&sup2; = 11.53, df = 4, p = 0.0212). The North recorded the highest CFR (8.66% vs. 5.57% pooled Southeast/South) alongside ~28% fewer tablets/hosp. (20,374 vs. ~28,461) and ~22% less active pramipexole mass/hosp. (12,404 vs. ~15,951 mg).</p>
-  <p><strong>Conclusions:</strong> Brazil's SUS matches the science on <em>drug selection</em> (concentrating on #1 pramipexole and phasing out #3 ergot bromocriptine), but falls short on <em>cost transparency</em> (unreported pramipexole values in TabNet) and <em>regional equity</em> (lower active-dose access alongside higher inpatient lethality in the North).</p>
+  <p>Pramipexole shows substantially stronger efficacy evidence than competing adjunct dopamine agonists in Parkinson's disease (PD) randomized controlled trials (RCTs) while avoiding the off-target safety liabilities of ergot derivatives, yet trial rankings alone cannot confirm whether a universal public health system translates that evidence into practice. To evaluate whether Brazil's public health system (SUS) matches the science, a contrast-based Network Meta-Analysis (NMA) of 7 RCTs (5 comparators, 15 arms, 8 contrasts; accounting for exact shared-arm covariance in the 3-arm trial, ranking treatments by efficacy probability, and testing direct-versus-indirect consistency) was audited against 10 years (2016–2025) of DATASUS/TabNet records pairing outpatient agonist dispensing and reported monetary values (SIA/SUS Subgroup 0604) with in-hospital PD admissions and deaths (SIH/SUS ICD-10 G20) across Brazil's five macro-regions, standardized into active pramipexole milligrams per hospitalization. In the NMA, pramipexole ranked #1 with zero heterogeneity (P-score 98.7%, 95.9% Rank 1 probability, I&sup2; = 0.0%), outperforming Placebo (&minus;1.81 [&minus;2.46, &minus;1.16], p &lt; 0.0001), ropinirole (&minus;1.33, p = 0.014), and bromocriptine (&minus;1.29, p = 0.014). Nationally, SUS mirrored this hierarchy across 329.9M tablets (2016–2025 annual series), with pramipexole at 99.83% (+16.41%), ergot bromocriptine falling to zero in 2023–2025, and ropinirole absent; however, TabNet reported monetary values <em>only</em> for bromocriptine (R$ 885,971.07) and none for pramipexole, exposing an administrative cost-reporting blind spot. Across 11,641 PD hospitalizations (692 deaths; 5.94% national Case Fatality Rate [CFR]), lethality varied significantly across all five macro-regions (X&sup2; = 11.53, df = 4, p = 0.0212), with the North recording the highest CFR (8.66% vs. 5.57% pooled Southeast/South) alongside ~28% fewer tablets/hosp. (20,374 vs. ~28,461) and ~22% less active pramipexole mass/hosp. (12,404 vs. ~15,951 mg). Brazil's SUS matches the science on national drug selection but falls short on public cost transparency and regional equity.</p>
   <div class="keywords"><strong>Keywords:</strong> Parkinson Disease &middot; Network Meta-Analysis [Publication Type] &middot; Dopamine Agonists [Pharmacological Action] &middot; Public Health Systems Research</div>
 </div>
 
-<!-- ==================== PAGE 2: INTRODUCTION & METHODS ==================== -->
-<div class="page-break"></div>
-
 <h2>1. Introduction</h2>
 <p>In Parkinson's disease (PD), chronic levodopa eventually leads to motor fluctuations, prompting clinicians to add an adjunct dopamine agonist. Choosing among agonists requires balancing efficacy against receptor selectivity: multivariate binding profiling across 21 monoaminergic subtypes separates selective <strong>non-ergot D2/D3 agonists</strong> (pramipexole, ropinirole) from broad-binding <strong>ergot-derived D2 agents</strong> (cabergoline, bromocriptine) [1]. Whereas pramipexole exhibits high selectivity for hD3 (pKi = 7.98) and negligible serotonergic/adrenergic affinity (pKi &lt; 5), ergot derivatives bind potently to 5-HT2A/2B/2C receptors (and &alpha;1-adrenoceptors for bromocriptine)—profiles linked to cardiac valvulopathy, fibrosis, and cardiovascular adverse effects [1].</p>
-<p>When one medication demonstrates markedly stronger efficacy evidence and cleaner receptor selectivity than competing options, a universal public health system should prioritize it—and deliver it fairly. This study evaluates that principle directly through a single overarching question:</p>
+<p>When one medication demonstrates markedly stronger efficacy evidence and cleaner receptor selectivity than competing options, a universal public health system should prioritize it—and deliver it fairly. This study evaluates a single overarching question: <em>does Brazil's public health system (SUS) match the science?</em> To answer this question coherently, a clinical efficacy benchmark (NMA of 7 RCTs) is audited against 10 years of Brazilian SUS data (DATASUS/TabNet, 2016–2025) across three linked checks: drug selection (whether SUS dispenses the #1 agonist and phases out weaker ergot agents), cost visibility (whether public TabNet records allow auditing BRL spent against efficacy), and regional equity (whether active-dose access reaches all five macro-regions equitably relative to inpatient lethality).</p>
 
-<div class="callout">
-  <div class="callout-title">Central Research Question</div>
-  <p style="margin-bottom:4px;"><strong>Does Brazil's public health system (SUS) match the science?</strong></p>
-  <p style="margin-bottom:0;">To answer this question coherently, a clinical efficacy benchmark (NMA of 7 RCTs) is audited against 10 years of Brazilian SUS data (DATASUS/TabNet, 2016–2025) across three linked checks: <strong>(1) Drug selection</strong> (does SUS dispense the #1 agonist and phase out weaker ergot agents?), <strong>(2) Cost visibility</strong> (do public TabNet records allow auditing BRL spent against efficacy?), and <strong>(3) Regional equity</strong> (does active-dose access reach all five macro-regions equitably relative to inpatient lethality?).</p>
-</div>
-
-<h2>2. Methods (Groups &rarr; Method &rarr; Metric)</h2>
+<h2>2. Methods</h2>
 <p>The study links a contrast-based NMA of publicly curated RCT data [2–7] with national DATASUS/TabNet surveillance records [8,9] in a single unified audit. Because the NMA uses a pre-packaged benchmark dataset (<code>NeuroDataSets::parkinsons_dopamine_list</code>, v0.3.1 [2]), no de novo literature search, PROSPERO registration, or study-level risk-of-bias scoring was performed.</p>
 
 <h3>2.1 Clinical Efficacy Benchmark (RCT Network Meta-Analysis)</h3>
-<div class="gmm-grid">
-  <div class="gmm-card">
-    <div class="gmm-tag">Groups</div>
-    <strong>7 RCTs, 5 treatments, 15 arms, 8 contrasts</strong> [2]: Placebo, pramipexole, ropinirole, bromocriptine, and cabergoline.<br />
-    Studies 1–2 compare active drugs to Placebo; Study 3 is a 3-arm trial (pramipexole &amp; bromocriptine vs. Placebo); Studies 4–5 compare bromocriptine vs. ropinirole; Studies 6–7 compare cabergoline vs. bromocriptine (indirect bridge to Placebo).
-  </div>
-  <div class="gmm-card">
-    <div class="gmm-tag">Method</div>
-    Contrast-based multivariate NMA in <strong>R 4.3.3</strong> via <code>metafor::rma.mv()</code> [3], fitting both fixed-effect (FE) and random-effects (REML, shared &tau;&sup2;, &rho; = 0.5) models. For 3-arm Study 3, the exact shared-arm covariance (<strong>Cov = Var(Placebo) = 0.255</strong>) prevented double-counting the control arm [4,5].
-  </div>
-  <div class="gmm-card">
-    <div class="gmm-tag">Metrics</div>
-    &bull; <strong>Mean off-time difference</strong> vs. Placebo (negative favors active drug).<br />
-    &bull; <strong>P-scores</strong> [6] and <strong>20,000-draw Monte Carlo rankograms</strong> (seed = 42).<br />
-    &bull; <strong>Consistency:</strong> Cochran's Q, I&sup2;, and back-calculation node-splitting [7].
-  </div>
-</div>
+<p>The benchmark dataset comprises <strong>7 RCTs, 5 treatments, 15 arms, and 8 contrasts</strong> [2] comparing Placebo, pramipexole, ropinirole, bromocriptine, and cabergoline. Studies 1–2 compare active drugs against Placebo; Study 3 is a 3-arm trial (pramipexole and bromocriptine vs. Placebo); Studies 4–5 compare bromocriptine vs. ropinirole; and Studies 6–7 compare cabergoline vs. bromocriptine, providing an indirect bridge from cabergoline to Placebo. A contrast-based multivariate NMA was fitted in <strong>R 4.3.3</strong> using <code>metafor::rma.mv()</code> [3] under both fixed-effect (FE) and random-effects (REML, shared &tau;&sup2;, &rho; = 0.5) specifications. For 3-arm Study 3, the exact shared-arm covariance (<strong>Cov = Var(Placebo) = 0.255</strong>) prevented double-counting the control arm [4,5]. Primary outcomes were mean off-time difference versus Placebo (negative values favoring active treatment), P-scores [6], and 20,000-draw Monte Carlo rankograms (seed = 42). Heterogeneity and consistency were assessed via Cochran's Q, I&sup2;, and back-calculation node-splitting [7].</p>
 
 <h3>2.2 Brazilian SUS Public-Health Audit (DATASUS/TabNet, 2016–2025)</h3>
-<div class="gmm-grid">
-  <div class="gmm-card">
-    <div class="gmm-tag">Groups</div>
-    <strong>Brazil's 5 macro-regions</strong> (North, Northeast, Southeast, South, Central-West):<br />
-    &bull; <em>Inpatient (SIH/SUS)</em> [8]: ICD-10 G20 admissions &amp; deaths (2016–2025; 5 deaths from 2015 excluded).<br />
-    &bull; <em>Outpatient CEAF (SIA/SUS)</em> [9]: Targeted 4-code Subgroup 0604 subset: pramipexole (<code>0604030045</code>, <code>0604030053</code>, <code>0604030061</code>) &amp; bromocriptine (<code>0604030010</code>).
-  </div>
-  <div class="gmm-card">
-    <div class="gmm-tag">Method</div>
-    &bull; Annual 2016–2025 volume audit (excluding 110,619 residual 2015 tablets) separated from the consolidated 2015–2025 regional cross-tabulation.<br />
-    &bull; Dose standardization: <code>0.125&times;Q<sub>0.125</sub> + 0.25&times;Q<sub>0.25</sub> + 1.0&times;Q<sub>1</sub></code>.<br />
-    &bull; <strong>Global 5-region chi-squared test</strong> &amp; exact Clopper-Pearson 95% CIs (<code>binom.test()</code>).<br />
-    &bull; SIA/SUS <em>Valor apresentado</em> query (2016–2025).
-  </div>
-  <div class="gmm-card">
-    <div class="gmm-tag">Metrics</div>
-    &bull; <strong>Formulary share (%)</strong> &amp; 2016–2025 trajectory.<br />
-    &bull; <strong>Presented monetary value (BRL)</strong> reported in TabNet.<br />
-    &bull; <strong>In-hospital CFR (%)</strong> = 100 &times; Deaths / Hospitalizations.<br />
-    &bull; <strong>Tablets/hosp.</strong> &amp; <strong>active pramipexole mg/hosp.</strong>
-  </div>
-</div>
+<p>Ten years of public SUS records across Brazil's five macro-regions (North, Northeast, Southeast, South, Central-West) were extracted from DATASUS/TabNet. Inpatient burden came from SIH/SUS [8] for ICD-10 G20 admissions and deaths (2016–2025; 5 deaths from 2015 excluded so numerator and denominator align exactly). Outpatient dispensing and monetary reporting came from SIA/SUS CEAF Subgroup 0604 [9] across the targeted four-code subset: pramipexole (<code>0604030045</code> [0.125 mg], <code>0604030053</code> [0.25 mg], and <code>0604030061</code> [1 mg]) and bromocriptine (<code>0604030010</code> [2.5 mg]). The annual 2016–2025 volume audit (excluding 110,619 residual 2015 tablets) was analyzed separately from the consolidated 2015–2025 regional cross-tabulation. To remove dose-size bias across tablet strengths, active pramipexole mass was standardized as <code>0.125&times;Q<sub>0.125</sub> + 0.25&times;Q<sub>0.25</sub> + 1.0&times;Q<sub>1</sub></code>. Regional lethality differences were tested with a global 5-region chi-squared test and exact Clopper-Pearson 95% confidence intervals (<code>binom.test()</code>), paired with an SIA/SUS <em>Valor apresentado</em> query (2016–2025). Primary SUS metrics were formulary share (%) and 2016–2025 trajectory, presented monetary value (BRL), in-hospital Case Fatality Rate (CFR = 100 &times; Deaths / Hospitalizations), tablets per hospitalization, and active pramipexole milligrams per hospitalization.</p>
 
-<!-- ==================== PAGE 3: RESULTS 3.1 (NMA BENCHMARK) ==================== -->
 <div class="page-break"></div>
 
 <h2>3. Results</h2>
@@ -665,7 +592,6 @@ PAPER_HTML = f"""<!DOCTYPE html>
   <div class="table-note">Note: Negative mean differences favor active treatment on adjunct off-time reduction [4,5]. Global heterogeneity/inconsistency: Q = 2.289 (df = 4, p = 0.6827), I&sup2; = 0.0%, &tau;&sup2; = 0.0000 (FE and REML converged identically). Back-calculation node-splitting p-values: ropinirole vs. Placebo p = 0.7133; pramipexole vs. Placebo p = 0.7133; bromocriptine vs. Placebo p = 0.4553; bromocriptine vs. ropinirole p = 0.7133. *Indirect-only bridge via bromocriptine.</div>
 </div>
 
-<!-- ==================== PAGE 4: RESULTS 3.2 & 3.3 (TABLES 2 & 3) ==================== -->
 <div class="page-break"></div>
 
 <h3>3.2 National SUS Alignment &amp; Cost-Reporting Gap (SIA/SUS)</h3>
@@ -730,7 +656,6 @@ PAPER_HTML = f"""<!DOCTYPE html>
   <div class="table-note">Note: *Excludes 5 deaths from 2015 (1 North, 3 Southeast, 1 South) so CFR numerator and denominator match 2016–2025 exactly [8]. Global 5-region chi-squared test: X&sup2; = 11.53, df = 4, p = 0.0212. Consolidated regional SIA/SUS totals (330,012,233 tablets; 188,142,828 mg active pramipexole) retain the 110,619 residual 2015 tablets excluded from Table 2 [9]. Pooled Southeast/South reference averages: ~28,461 tablets/hosp., ~15,951 mg/hosp., and 5.57% CFR. Presented BRL values reflect SIA/SUS 2016–2025 output (bromocriptine only).</div>
 </div>
 
-<!-- ==================== PAGE 5: FIGURE 2 & DISCUSSION ==================== -->
 <div class="page-break"></div>
 
 <div class="fig-wrap">
@@ -738,44 +663,26 @@ PAPER_HTML = f"""<!DOCTYPE html>
   <div class="fig-caption"><strong>Figure 2.</strong> Regional active pramipexole mass per hospitalization (SIA/SUS Subgroup 0604, 4 dopamine agonist codes [9]) paired with in-hospital PD Case Fatality Rate (SIH/SUS ICD-10 G20, 2016–2025 [8]). The North shows the lowest active mass/hosp. (12,404 mg) alongside the highest CFR (8.66%).</div>
 </div>
 
-<h2>4. Discussion &amp; Scope Boundaries</h2>
+<h2>4. Discussion</h2>
 
-<h3>4.1 Interpreting the Verdict: Yes, Blind Spot, and Unequal</h3>
-<p><strong>Drug selection — Yes:</strong> Pramipexole's clear lead in the NMA (P-score 98.7%, I&sup2; = 0.0%) aligns with its selective non-ergot D2/D3 binding profile without the serotonergic valvulopathy or &alpha;1-adrenergic liabilities of ergot agents [1]. Brazil's SUS CEAF formulary matches this evidence: pramipexole represents 99.83% of approved agonist tablets, ergot bromocriptine dropped to zero in 2023–2025, and lower-ranked ropinirole (#4) is absent. Because TabNet lacks ICD-10 G20 filtering on outpatient tables, bromocriptine's residual 0.17% likely includes non-PD endocrine indications.</p>
-<p><strong>Cost transparency — Blind spot:</strong> Determining whether SUS spending favors less effective drugs is <em>only partially possible</em> from public TabNet aggregates. While TabNet records <strong>R$ 885,971.07</strong> in presented billing for #3-ranked bromocriptine prior to 2023, <strong>all three pramipexole codes return no monetary value</strong> despite 329.4M tablets approved. This does <em>not</em> imply pramipexole is free; it exposes an administrative reporting gap in TabNet (e.g., centralized procurement or zero-tariff billing) that blocks direct BRL-per-efficacy auditing without external procurement records.</p>
-<p><strong>Regional equity — Unequal:</strong> Choosing the right drug nationally does not guarantee equal delivery. Even after standardizing across 0.125, 0.25, and 1 mg tablet strengths into active milligrams, the North received <strong>~22% less pramipexole mass per hospitalization</strong> than pooled Southeast/South (12,404 vs. ~15,951 mg) alongside the highest inpatient CFR (8.66% vs. 5.57%; global 5-region X&sup2; = 11.53, df = 4, p = 0.0212). As an ecological proxy for specialty-care reach, this gap points to regional barriers in neurologist access, APAC/LME authorization, and outpatient follow-up.</p>
+<h3>4.1 Principal Findings</h3>
+<p><strong>Drug selection:</strong> Pramipexole's clear lead in the NMA (P-score 98.7%, I&sup2; = 0.0%) aligns with its selective non-ergot D2/D3 binding profile without the serotonergic valvulopathy or &alpha;1-adrenergic liabilities of ergot agents [1]. Brazil's SUS CEAF formulary matches this evidence: pramipexole represents 99.83% of approved agonist tablets, ergot bromocriptine dropped to zero in 2023–2025, and lower-ranked ropinirole (#4) is absent. Because TabNet lacks ICD-10 G20 filtering on outpatient tables, bromocriptine's residual 0.17% likely includes non-PD endocrine indications.</p>
+<p><strong>Cost transparency:</strong> Determining whether SUS spending favors less effective drugs is <em>only partially possible</em> from public TabNet aggregates. While TabNet records <strong>R$ 885,971.07</strong> in presented billing for #3-ranked bromocriptine prior to 2023, <strong>all three pramipexole codes return no monetary value</strong> despite 329.4M tablets approved. This does <em>not</em> imply pramipexole is free; it exposes an administrative reporting gap in TabNet (e.g., centralized procurement or zero-tariff billing) that blocks direct BRL-per-efficacy auditing without external procurement records.</p>
+<p><strong>Regional equity:</strong> Choosing the right drug nationally does not guarantee equal delivery. Even after standardizing across 0.125, 0.25, and 1 mg tablet strengths into active milligrams, the North received <strong>~22% less pramipexole mass per hospitalization</strong> than pooled Southeast/South (12,404 vs. ~15,951 mg) alongside the highest inpatient CFR (8.66% vs. 5.57%; global 5-region X&sup2; = 11.53, df = 4, p = 0.0212). As an ecological proxy for specialty-care reach, this gap points to regional barriers in neurologist access, APAC/LME authorization, and outpatient follow-up.</p>
 
-<h3>4.2 Scope Boundaries &amp; Limitations</h3>
+<h3>4.2 Limitations</h3>
 <ul>
   <li><strong>Sparse NMA benchmark:</strong> Seven RCTs (1–2 per edge) limit power for publication-bias testing; cabergoline connects to Placebo solely via bromocriptine; and <code>NeuroDataSets</code> [2] omits dosing, follow-up duration, adverse events, and risk-of-bias scores.</li>
   <li><strong>Ecological SUS design (n = 5 regions):</strong> SIH/SUS [8] counts admission events (not deduplicated patients) coded as ICD-10 G20, unadjusted for age, comorbidities, or coding practices. With only 5 macro-regions, pairings between active mg/hosp. and CFR are descriptive and hypothesis-generating rather than causal.</li>
   <li><strong>SIA/SUS scope &amp; reporting lag:</strong> TabNet outpatient production [9] cannot filter by ICD-10 G20, excludes other Subgroup 0604 classes, municipal levodopa (CBAF), private/retail dispensing, and WHO Defined Daily Doses (DDD), carries a 6-month provisional lag in 2025, and omits pramipexole monetary values.</li>
 </ul>
 
-<!-- ==================== PAGE 6: CONCLUSION & REFERENCES ==================== -->
 <div class="page-break"></div>
 
 <h2>5. Conclusion</h2>
-<p><strong>Does Brazil's public health system match the science?</strong> The answer is a clear three-part verdict:</p>
+<p>Brazil's public health system matches the scientific evidence on national drug selection—concentrating <strong>99.83%</strong> of dopamine agonist volume on #1-ranked pramipexole (P-score 98.7%, I&sup2; = 0.0%) and phasing out ergot bromocriptine by 2023–2025—yet falls short on public cost transparency and regional equity. In TabNet, monetary reporting captures <strong>R$ 885,971.07</strong> solely for bromocriptine while omitting all three pramipexole codes, preventing BRL-per-efficacy auditing from public aggregates alone. Simultaneously, significant regional heterogeneity in inpatient lethality persists (global 5-region X&sup2; = 11.53, df = 4, p = 0.0212), with the North facing the highest CFR (<strong>8.66%</strong> vs. 5.57% pooled Southeast/South) while receiving <strong>~22% less active pramipexole mg/hosp.</strong> Linking SIH/SUS inpatient records with patient-level <strong>SIA-AM (APAC-M) microdata</strong> restricted to ICD-10 G20—paired with centralized federal procurement prices—is the logical next step to evaluate causal links between access, cost-effectiveness, and mortality.</p>
 
-<div class="verdict-grid">
-  <div class="verdict-card">
-    <div class="verdict-tag">1. Drug Selection &middot; Yes</div>
-    <strong>Evidence-aligned nationally.</strong> Pramipexole dominates the RCT benchmark (P-score 98.7%, I&sup2; = 0.0%) and accounts for <strong>99.83%</strong> of SUS dopamine agonist tablets, while ergot bromocriptine fell to zero by 2023–2025.
-  </div>
-  <div class="verdict-card">
-    <div class="verdict-tag">2. Cost Visibility &middot; Gap</div>
-    <strong>Audit blind spot in TabNet.</strong> TabNet reports <strong>R$ 885,971.07</strong> only for bromocriptine and nothing for pramipexole—preventing public BRL-per-efficacy auditing without external procurement data.
-  </div>
-  <div class="verdict-card">
-    <div class="verdict-tag">3. Regional Equity &middot; Unequal</div>
-    <strong>Disparity persists on the ground.</strong> The North faces the highest inpatient CFR (<strong>8.66%</strong> vs. 5.57% SE/S; 5-region p = 0.0212) while receiving <strong>~22% less active pramipexole mg/hosp.</strong>
-  </div>
-</div>
-
-<p><strong>Next Step:</strong> Linking SIH/SUS inpatient records with patient-level <strong>SIA-AM (APAC-M) microdata</strong> restricted to ICD-10 G20—paired with centralized federal procurement prices—is required to test causal links between treatment access, cost-effectiveness, and mortality.</p>
-
-<h2>6. Data, Code &amp; Dashboard Availability</h2>
+<h2>Data, Code &amp; Dashboard Availability</h2>
 <p>All three reproducible R 4.3.3 scripts (<code>01_tabnet_rwe_analysis.R</code>, <code>02_dopamine_agonist_nma.R</code>, and <code>03_siasus_dispensing_cost.R</code>), generated CSV/JSON datasets, 300 DPI figures, and PDF build sources are publicly archived at <a href="https://github.com/leticiarabeloc/neuroquest-parkinsons" style="color:#d8b4fe;">github.com/leticiarabeloc/neuroquest-parkinsons</a> (MIT License). The interactive web dashboard is publicly accessible at <a href="https://sites.google.com/view/sus-and-science/full-page-embed" style="color:#d8b4fe;">sites.google.com/view/sus-and-science/full-page-embed</a>.</p>
 
 <h2>References</h2>
@@ -799,7 +706,7 @@ DEVPOST_HTML = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Does Brazil's Public Health System Match the Science? — Devpost v5</title>
+<title>Agonists &amp; Regional Gaps in Brazil's SUS Parkinson Care — Devpost v5</title>
 <style>
   @page {{
     size: Letter;
@@ -993,7 +900,7 @@ DEVPOST_HTML = f"""<!DOCTYPE html>
   </div>
   <div>
     <div class="eyebrow">NeuroQuest 2026 &middot; Public Health Systems Research</div>
-    <h1>Does Brazil's Public Health System Match the Science?</h1>
+    <h1>Agonists &amp; Regional Gaps in Brazil's SUS Parkinson Care</h1>
     <p class="sub">Dopamine Agonist Efficacy vs. Real-World Access and Cost Transparency in Parkinson's Disease (2016–2025)</p>
     <p class="author"><strong>Letícia Emanuelle Rabelo Cruz</strong> &middot; NeuroQuest 2026 (Brazil)</p>
   </div>
