@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build single-focus NeuroQuest 2026 PDFs:
-- parkinsons-nma-sus-paper-v30.pdf (5 pages, dark-purple theme, Vancouver [1]-[9])
+- parkinsons-nma-sus-paper-v30.pdf (8 pages, white academic Arial 12pt theme, Vancouver [1]-[9])
 - devpost-summary-1page-v5.pdf (strictly 1 page, dark-purple theme, Vancouver [1]-[9])
 """
 import base64
@@ -17,14 +17,33 @@ LOGO_B64 = base64.b64encode(LOGO_PATH.read_bytes()).decode("ascii")
 LOGO_DATA_URI = f"data:image/jpeg;base64,{LOGO_B64}"
 
 
-def svg_forest_plot(width=520, height=225, compact=False):
+def svg_forest_plot(width=520, height=225, compact=False, theme="dark"):
     """Inline SVG forest plot for NMA effects vs. Placebo."""
-    rows = [
-        ("Pramipexole", "P-score 98.7%", -1.81, -2.46, -1.16, "#c084fc"),
-        ("Cabergoline*", "P-score 68.1%", -0.82, -1.85, 0.20, "#a78bfa"),
-        ("Bromocriptine", "P-score 37.5%", -0.52, -1.46, 0.41, "#818cf8"),
-        ("Ropinirole", "P-score 36.8%", -0.48, -1.43, 0.48, "#60a5fa"),
-    ]
+    light = theme == "light"
+    if light:
+        font = "Arial,Helvetica,sans-serif"
+        bg_fill, bg_stroke, rx = "#ffffff", "#d1d5db", "4"
+        title_col, tick_col, label_col = "#111111", "#374151", "#111111"
+        sub_col, grid_col, zero_col = "#4b5563", "#e5e7eb", "#4b5563"
+        val_col, dot_stroke = "#111111", "#ffffff"
+        rows = [
+            ("Pramipexole", "P-score 98.7%", -1.81, -2.46, -1.16, "#1e3a8a"),
+            ("Cabergoline*", "P-score 68.1%", -0.82, -1.85, 0.20, "#4b5563"),
+            ("Bromocriptine", "P-score 37.5%", -0.52, -1.46, 0.41, "#6b7280"),
+            ("Ropinirole", "P-score 36.8%", -0.48, -1.43, 0.48, "#2563eb"),
+        ]
+    else:
+        font = "Inter,Segoe UI,Arial,sans-serif"
+        bg_fill, bg_stroke, rx = "#130b20", "#3b2063", "8"
+        title_col, tick_col, label_col = "#e9d5ff", "#a78bfa", "#f3f4f6"
+        sub_col, grid_col, zero_col = "#a78bfa", "#2e1a4a", "#d8b4fe"
+        val_col, dot_stroke = "#e5e7eb", "#0d0815"
+        rows = [
+            ("Pramipexole", "P-score 98.7%", -1.81, -2.46, -1.16, "#c084fc"),
+            ("Cabergoline*", "P-score 68.1%", -0.82, -1.85, 0.20, "#a78bfa"),
+            ("Bromocriptine", "P-score 37.5%", -0.52, -1.46, 0.41, "#818cf8"),
+            ("Ropinirole", "P-score 36.8%", -0.48, -1.43, 0.48, "#60a5fa"),
+        ]
     pad_l = 128 if not compact else 108
     pad_r = 22
     pad_t = 30 if not compact else 28
@@ -39,44 +58,65 @@ def svg_forest_plot(width=520, height=225, compact=False):
 
     parts = [
         f'<svg viewBox="0 0 {width} {height}" width="100%" xmlns="http://www.w3.org/2000/svg" '
-        f'style="display:block;font-family:Inter,Segoe UI,Arial,sans-serif;">',
-        f'<rect x="0" y="0" width="{width}" height="{height}" rx="8" fill="#130b20" stroke="#3b2063" stroke-width="1"/>',
-        f'<text x="{width/2}" y="17" text-anchor="middle" fill="#e9d5ff" font-size="{11.5 if not compact else 10.5}" font-weight="700">'
+        f'style="display:block;font-family:{font};">',
+        f'<rect x="0" y="0" width="{width}" height="{height}" rx="{rx}" fill="{bg_fill}" stroke="{bg_stroke}" stroke-width="1"/>',
+        f'<text x="{width/2}" y="17" text-anchor="middle" fill="{title_col}" font-size="{11.5 if not compact else 10.5}" font-weight="700">'
         'Dopamine Agonist Efficacy vs. Placebo (Network Meta-Analysis)</text>',
     ]
 
     for t in ticks:
         tx = sx(t)
         is_zero = abs(t) < 1e-9
-        stroke = "#d8b4fe" if is_zero else "#2e1a4a"
+        stroke = zero_col if is_zero else grid_col
         dash = 'stroke-dasharray="4,3"' if is_zero else ""
         sw = "1.2" if is_zero else "0.8"
         parts.append(f'<line x1="{tx:.1f}" y1="{pad_t}" x2="{tx:.1f}" y2="{height - pad_b}" stroke="{stroke}" stroke-width="{sw}" {dash}/>')
-        parts.append(f'<text x="{tx:.1f}" y="{height - pad_b + 13}" text-anchor="middle" fill="#a78bfa" font-size="{9.5 if not compact else 8.6}">{t:.1f}</text>')
+        parts.append(f'<text x="{tx:.1f}" y="{height - pad_b + 13}" text-anchor="middle" fill="{tick_col}" font-size="{9.5 if not compact else 8.6}">{t:.1f}</text>')
 
     parts.append(
-        f'<text x="{(pad_l + width - pad_r)/2}" y="{height - 6}" text-anchor="middle" fill="#c4b5fd" font-size="{9.4 if not compact else 8.4}">'
+        f'<text x="{(pad_l + width - pad_r)/2}" y="{height - 6}" text-anchor="middle" fill="{sub_col if light else "#c4b5fd"}" font-size="{9.4 if not compact else 8.4}">'
         'Mean Off-Time Reduction vs. Placebo (More Negative = Better)</text>'
     )
 
     for i, (name, sub, est, lo, hi, col) in enumerate(rows):
         cy = pad_t + row_step * (i + 0.5)
         x_lo, x_hi, x_est = sx(lo), sx(hi), sx(est)
-        parts.append(f'<text x="{pad_l - 8}" y="{cy - 2}" text-anchor="end" fill="#f3f4f6" font-size="{10.5 if not compact else 9.4}" font-weight="600">{name}</text>')
-        parts.append(f'<text x="{pad_l - 8}" y="{cy + 10}" text-anchor="end" fill="#a78bfa" font-size="{8.7 if not compact else 7.9}">({sub})</text>')
+        parts.append(f'<text x="{pad_l - 8}" y="{cy - 2}" text-anchor="end" fill="{label_col}" font-size="{10.5 if not compact else 9.4}" font-weight="600">{name}</text>')
+        parts.append(f'<text x="{pad_l - 8}" y="{cy + 10}" text-anchor="end" fill="{sub_col}" font-size="{8.7 if not compact else 7.9}">({sub})</text>')
         parts.append(f'<line x1="{x_lo:.1f}" y1="{cy:.1f}" x2="{x_hi:.1f}" y2="{cy:.1f}" stroke="{col}" stroke-width="2.4" stroke-linecap="round"/>')
         parts.append(f'<line x1="{x_lo:.1f}" y1="{cy-4:.1f}" x2="{x_lo:.1f}" y2="{cy+4:.1f}" stroke="{col}" stroke-width="1.8"/>')
         parts.append(f'<line x1="{x_hi:.1f}" y1="{cy-4:.1f}" x2="{x_hi:.1f}" y2="{cy+4:.1f}" stroke="{col}" stroke-width="1.8"/>')
-        parts.append(f'<circle cx="{x_est:.1f}" cy="{cy:.1f}" r="4.5" fill="{col}" stroke="#0d0815" stroke-width="1.2"/>')
+        parts.append(f'<circle cx="{x_est:.1f}" cy="{cy:.1f}" r="4.5" fill="{col}" stroke="{dot_stroke}" stroke-width="1.2"/>')
         val_txt = f"{est:.2f} [{lo:.2f}, {hi:.2f}]"
-        parts.append(f'<text x="{x_est:.1f}" y="{cy - 8:.1f}" text-anchor="middle" fill="#e5e7eb" font-size="{8.6 if not compact else 7.9}">{val_txt}</text>')
+        parts.append(f'<text x="{x_est:.1f}" y="{cy - 8:.1f}" text-anchor="middle" fill="{val_col}" font-size="{8.6 if not compact else 7.9}">{val_txt}</text>')
 
     parts.append("</svg>")
     return "\n".join(parts)
 
 
-def svg_regional_chart(width=520, height=230, compact=False):
+def svg_regional_chart(width=520, height=230, compact=False, theme="dark"):
     """Inline SVG combo chart: Active Pramipexole mg/hosp (bars) vs. In-Hospital CFR % (line)."""
+    light = theme == "light"
+    if light:
+        font = "Arial,Helvetica,sans-serif"
+        bg_fill, bg_stroke, rx = "#ffffff", "#d1d5db", "4"
+        title_col, legend_col = "#111111", "#1f2937"
+        grid_col, axis_l_col, axis_r_col = "#e5e7eb", "#374151", "#991b1b"
+        bar_hi, bar_lo = "#1e3a8a", "#94a3b8"
+        bar_txt_hi, bar_txt_lo = "#ffffff", "#111111"
+        region_col = "#111111"
+        line_col, dot_fill = "#b91c1c", "#ffffff"
+        lbl_bg, lbl_border, lbl_txt = "#ffffff", "#b91c1c", "#991b1b"
+    else:
+        font = "Inter,Segoe UI,Arial,sans-serif"
+        bg_fill, bg_stroke, rx = "#130b20", "#3b2063", "8"
+        title_col, legend_col = "#e9d5ff", "#cbd5e1"
+        grid_col, axis_l_col, axis_r_col = "#2e1a4a", "#a78bfa", "#f0abfc"
+        bar_hi, bar_lo = "#c084fc", "#6d28d9"
+        bar_txt_hi, bar_txt_lo = "#140921", "#f3e8ff"
+        region_col = "#e5e7eb"
+        line_col, dot_fill = "#f5d0fe", "#0d0815"
+        lbl_bg, lbl_border, lbl_txt = "#23123d", "#a855f7", "#fdf4ff"
     regions = [
         ("North", 12404, 8.66, True),
         ("Northeast", 16333, 7.11, False),
@@ -104,35 +144,35 @@ def svg_regional_chart(width=520, height=230, compact=False):
 
     parts = [
         f'<svg viewBox="0 0 {width} {height}" width="100%" xmlns="http://www.w3.org/2000/svg" '
-        f'style="display:block;font-family:Inter,Segoe UI,Arial,sans-serif;">',
-        f'<rect x="0" y="0" width="{width}" height="{height}" rx="8" fill="#130b20" stroke="#3b2063" stroke-width="1"/>',
-        f'<text x="{width/2}" y="16" text-anchor="middle" fill="#e9d5ff" font-size="{11.2 if not compact else 10.2}" font-weight="700">'
+        f'style="display:block;font-family:{font};">',
+        f'<rect x="0" y="0" width="{width}" height="{height}" rx="{rx}" fill="{bg_fill}" stroke="{bg_stroke}" stroke-width="1"/>',
+        f'<text x="{width/2}" y="16" text-anchor="middle" fill="{title_col}" font-size="{11.2 if not compact else 10.2}" font-weight="700">'
         'Active Pramipexole (mg/Hosp.) vs. In-Hospital CFR (%) by Region</text>',
-        f'<rect x="{width/2 - 145}" y="22" width="8" height="7" rx="1" fill="#c084fc"/>'
-        f'<text x="{width/2 - 133}" y="28.5" fill="#cbd5e1" font-size="8">North (lowest mg)</text>'
-        f'<rect x="{width/2 - 48}" y="22" width="8" height="7" rx="1" fill="#6d28d9"/>'
-        f'<text x="{width/2 - 36}" y="28.5" fill="#cbd5e1" font-size="8">Other regions</text>'
-        f'<line x1="{width/2 + 34}" y1="25.5" x2="{width/2 + 48}" y2="25.5" stroke="#f5d0fe" stroke-width="2"/>'
-        f'<circle cx="{width/2 + 41}" cy="25.5" r="2.5" fill="#f5d0fe"/>'
-        f'<text x="{width/2 + 52}" y="28.5" fill="#cbd5e1" font-size="8">CFR (%)</text>',
+        f'<rect x="{width/2 - 145}" y="22" width="8" height="7" rx="1" fill="{bar_hi}"/>'
+        f'<text x="{width/2 - 133}" y="28.5" fill="{legend_col}" font-size="8">North (lowest mg)</text>'
+        f'<rect x="{width/2 - 48}" y="22" width="8" height="7" rx="1" fill="{bar_lo}"/>'
+        f'<text x="{width/2 - 36}" y="28.5" fill="{legend_col}" font-size="8">Other regions</text>'
+        f'<line x1="{width/2 + 34}" y1="25.5" x2="{width/2 + 48}" y2="25.5" stroke="{line_col}" stroke-width="2"/>'
+        f'<circle cx="{width/2 + 41}" cy="25.5" r="2.5" fill="{line_col}"/>'
+        f'<text x="{width/2 + 52}" y="28.5" fill="{legend_col}" font-size="8">CFR (%)</text>',
     ]
 
     for t in [0, 5000, 10000, 15000, 20000, 25000]:
         gy = sy_mg(t)
-        parts.append(f'<line x1="{pad_l}" y1="{gy:.1f}" x2="{width - pad_r}" y2="{gy:.1f}" stroke="#2e1a4a" stroke-width="0.8"/>')
+        parts.append(f'<line x1="{pad_l}" y1="{gy:.1f}" x2="{width - pad_r}" y2="{gy:.1f}" stroke="{grid_col}" stroke-width="0.8"/>')
         lbl = f"{int(t/1000)}k" if t > 0 else "0"
-        parts.append(f'<text x="{pad_l - 6}" y="{gy + 3:.1f}" text-anchor="end" fill="#a78bfa" font-size="8.5">{lbl}</text>')
+        parts.append(f'<text x="{pad_l - 6}" y="{gy + 3:.1f}" text-anchor="end" fill="{axis_l_col}" font-size="8.5">{lbl}</text>')
 
     for t in [0, 2, 4, 6, 8, 10]:
         gy = sy_cfr(t)
-        parts.append(f'<text x="{width - pad_r + 6}" y="{gy + 3:.1f}" text-anchor="start" fill="#f0abfc" font-size="8.5">{t}%</text>')
+        parts.append(f'<text x="{width - pad_r + 6}" y="{gy + 3:.1f}" text-anchor="start" fill="{axis_r_col}" font-size="8.5">{t}%</text>')
 
     parts.append(
-        f'<text x="12" y="{pad_t + plot_h/2}" text-anchor="middle" fill="#a78bfa" font-size="8.5" '
+        f'<text x="12" y="{pad_t + plot_h/2}" text-anchor="middle" fill="{axis_l_col}" font-size="8.5" '
         f'transform="rotate(-90 12 {pad_t + plot_h/2})">Active Pramipexole (mg/hosp.)</text>'
     )
     parts.append(
-        f'<text x="{width - 9}" y="{pad_t + plot_h/2}" text-anchor="middle" fill="#f0abfc" font-size="8.5" '
+        f'<text x="{width - 9}" y="{pad_t + plot_h/2}" text-anchor="middle" fill="{axis_r_col}" font-size="8.5" '
         f'transform="rotate(90 {width - 9} {pad_t + plot_h/2})">In-Hospital CFR (%)</text>'
     )
 
@@ -142,19 +182,19 @@ def svg_regional_chart(width=520, height=230, compact=False):
         bx = cx - bar_w / 2
         by = sy_mg(mg)
         bh = pad_t + plot_h - by
-        fill = "#c084fc" if highlight else "#6d28d9"
-        txt_col = "#140921" if highlight else "#f3e8ff"
+        fill = bar_hi if highlight else bar_lo
+        txt_col = bar_txt_hi if highlight else bar_txt_lo
         parts.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" rx="3" fill="{fill}"/>')
         parts.append(f'<text x="{cx:.1f}" y="{by + bh/2 + 2:.1f}" text-anchor="middle" fill="{txt_col}" font-size="{8.6 if not compact else 8.0}" font-weight="700">{mg:,} mg</text>')
-        parts.append(f'<text x="{cx:.1f}" y="{height - pad_b + 14:.1f}" text-anchor="middle" fill="#e5e7eb" font-size="{9.3 if not compact else 8.4}" font-weight="600">{name}</text>')
+        parts.append(f'<text x="{cx:.1f}" y="{height - pad_b + 14:.1f}" text-anchor="middle" fill="{region_col}" font-size="{9.3 if not compact else 8.4}" font-weight="600">{name}</text>')
         line_pts.append((cx, sy_cfr(cfr), cfr))
 
     poly = " ".join(f"{x:.1f},{y:.1f}" for x, y, _ in line_pts)
-    parts.append(f'<polyline points="{poly}" fill="none" stroke="#f5d0fe" stroke-width="2.2" stroke-linejoin="round"/>')
+    parts.append(f'<polyline points="{poly}" fill="none" stroke="{line_col}" stroke-width="2.2" stroke-linejoin="round"/>')
     for x, y, cfr in line_pts:
-        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.0" fill="#0d0815" stroke="#f5d0fe" stroke-width="2"/>')
-        parts.append(f'<rect x="{x - 19:.1f}" y="{y - 20:.1f}" width="38" height="14" rx="3" fill="#23123d" stroke="#a855f7" stroke-width="0.8"/>')
-        parts.append(f'<text x="{x:.1f}" y="{y - 10:.1f}" text-anchor="middle" fill="#fdf4ff" font-size="8.4" font-weight="700">{cfr:.2f}%</text>')
+        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.0" fill="{dot_fill}" stroke="{line_col}" stroke-width="2"/>')
+        parts.append(f'<rect x="{x - 19:.1f}" y="{y - 20:.1f}" width="38" height="14" rx="3" fill="{lbl_bg}" stroke="{lbl_border}" stroke-width="0.8"/>')
+        parts.append(f'<text x="{x:.1f}" y="{y - 10:.1f}" text-anchor="middle" fill="{lbl_txt}" font-size="8.4" font-weight="700">{cfr:.2f}%</text>')
 
     parts.append("</svg>")
     return "\n".join(parts)
@@ -168,19 +208,19 @@ PAPER_HTML = f"""<!DOCTYPE html>
 <style>
   @page {{
     size: Letter;
-    margin: 0.48in 0.56in 0.54in 0.56in;
-    background: #0d0815;
+    margin: 0.8in 0.8in 0.8in 0.8in;
+    background: #ffffff;
     @top-right {{
       content: "Agonists & Regional Gaps in Brazil's SUS Parkinson Care";
-      color: #a78bfa;
-      font-family: Inter, Segoe UI, Arial, sans-serif;
-      font-size: 7.5pt;
+      color: #4b5563;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 8.5pt;
     }}
     @bottom-center {{
       content: "Page " counter(page) " of " counter(pages);
-      color: #a78bfa;
-      font-family: Inter, Segoe UI, Arial, sans-serif;
-      font-size: 8pt;
+      color: #4b5563;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9pt;
     }}
   }}
   @page :first {{
@@ -194,30 +234,44 @@ PAPER_HTML = f"""<!DOCTYPE html>
   body {{
     margin: 0;
     padding: 0;
-    background: #0d0815;
-    color: #e5e7eb;
-    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 9.2pt;
-    line-height: 1.41;
+    background: #ffffff;
+    color: #111111;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12pt;
+    line-height: 1.45;
     text-align: left;
   }}
+  a {{
+    color: #1d4ed8;
+    text-decoration: none;
+  }}
+  code {{
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10.2pt;
+    background: #f3f4f6;
+    color: #111827;
+    padding: 0.5pt 2.5pt;
+    border-radius: 2px;
+  }}
+  strong {{ color: #111111; }}
+
   .hero {{
     display: flex;
     align-items: center;
-    gap: 16px;
-    background: linear-gradient(135deg, #1b0f30 0%, #271347 100%);
-    border: 1.5px solid #7e22ce;
-    border-radius: 10px;
-    padding: 16px 18px;
-    margin-bottom: 13px;
+    gap: 14px;
+    background: #ffffff;
+    border: none;
+    border-bottom: 1.5px solid #111111;
+    padding: 0 0 10pt 0;
+    margin-bottom: 12pt;
   }}
   .logo-box {{
-    width: 68px;
-    height: 68px;
-    flex: 0 0 68px;
-    border-radius: 10px;
-    border: 1.5px solid #c084fc;
-    background: #2f1452;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -231,305 +285,219 @@ PAPER_HTML = f"""<!DOCTYPE html>
     display: block;
   }}
   .eyebrow {{
-    font-size: 7.3pt;
+    font-size: 8.5pt;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #c084fc;
-    margin-bottom: 3px;
+    color: #4b5563;
+    margin-bottom: 2pt;
+    text-align: left;
   }}
   .hero h1 {{
-    margin: 0 0 4px 0;
-    font-size: 14.8pt;
-    line-height: 1.18;
-    color: #faf5ff;
-    font-weight: 800;
+    margin: 0 0 3pt 0;
+    font-size: 15.5pt;
+    line-height: 1.2;
+    color: #111111;
+    font-weight: 700;
+    text-align: left;
   }}
   .hero .subtitle {{
-    font-size: 8.8pt;
-    color: #d8b4fe;
-    margin: 0 0 5px 0;
+    font-size: 10.5pt;
+    color: #374151;
+    margin: 0 0 4pt 0;
     text-align: left;
   }}
   .hero .meta {{
-    font-size: 8pt;
-    color: #cbd5e1;
+    font-size: 9.5pt;
+    color: #374151;
     margin: 0;
     text-align: left;
   }}
   .hero .meta a {{
-    color: #e9d5ff;
+    color: #1d4ed8;
     text-decoration: none;
-    border-bottom: 1px dotted #a855f7;
   }}
 
-  .kpi-row {{
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 9px;
-    margin-bottom: 14px;
+  .abstract-box {{
+    background: #ffffff;
+    border: none;
+    border-bottom: 1px solid #d1d5db;
+    padding: 0 0 10pt 0;
+    margin-bottom: 14pt;
+    break-inside: avoid;
   }}
-  .kpi-card {{
-    background: #160e24;
-    border: 1px solid #4c1d95;
-    border-top: 3px solid #a855f7;
-    border-radius: 7px;
-    padding: 9px 10px;
-  }}
-  .kpi-label {{
-    font-size: 6.7pt;
+  .abstract-box h2 {{
+    margin: 0 0 6pt 0;
+    border: none;
+    padding: 0;
+    color: #111111;
+    font-size: 12.5pt;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #c084fc;
   }}
-  .kpi-val {{
-    font-size: 13.5pt;
-    font-weight: 800;
-    color: #faf5ff;
-    margin: 2px 0;
+  .abstract-box p {{
+    font-size: 11.2pt;
+    line-height: 1.44;
+    margin: 0 0 8pt 0;
+    text-align: justify;
+    hyphens: auto;
+    color: #111111;
   }}
-  .kpi-sub {{
-    font-size: 7.2pt;
-    color: #cbd5e1;
-    line-height: 1.25;
+  .keywords {{
+    font-size: 10pt;
+    color: #374151;
+    margin-top: 6pt;
+    padding-top: 0;
+    border-top: none;
+    text-align: left;
+    line-height: 1.38;
   }}
 
   h2 {{
-    font-size: 12pt;
-    font-weight: 800;
-    color: #e9d5ff;
-    border-left: 4px solid #a855f7;
-    background: linear-gradient(90deg, rgba(88, 28, 135, 0.36) 0%, rgba(13, 8, 21, 0) 100%);
-    padding: 4px 10px;
-    margin: 13px 0 8px 0;
+    font-size: 13pt;
+    font-weight: 700;
+    color: #111111;
+    border: none;
+    border-bottom: 1px solid #d1d5db;
+    background: none;
+    padding: 0 0 2.5pt 0;
+    margin: 14pt 0 7pt 0;
     break-after: avoid;
     page-break-after: avoid;
+    text-align: left;
   }}
   h3 {{
-    font-size: 9.8pt;
+    font-size: 12pt;
     font-weight: 700;
-    color: #d8b4fe;
-    margin: 10px 0 4.5px 0;
+    color: #1f2937;
+    margin: 11pt 0 4pt 0;
     break-after: avoid;
     page-break-after: avoid;
+    text-align: left;
   }}
   p {{
-    margin: 0 0 5.5px 0;
-    color: #e5e7eb;
+    margin: 0 0 8pt 0;
+    color: #111111;
     text-align: justify;
     hyphens: auto;
   }}
   ul, ol {{
-    margin: 3px 0 7px 0;
-    padding-left: 17px;
+    margin: 2pt 0 8pt 0;
+    padding-left: 18pt;
   }}
   li {{
-    margin-bottom: 4px;
-    color: #e5e7eb;
+    margin-bottom: 4pt;
+    color: #111111;
   }}
   ul li {{
     text-align: justify;
     hyphens: auto;
   }}
-  strong {{ color: #f5f3ff; }}
-
-  .abstract-box {{
-    background: #160e24;
-    border: 1px solid #4c1d95;
-    border-left: 4px solid #c084fc;
-    border-radius: 8px;
-    padding: 13px 16px;
-    margin-top: 6px;
-    break-inside: avoid;
-  }}
-  .abstract-box h2 {{
-    margin-top: 0;
-    margin-bottom: 8px;
-    border-left: none;
-    background: none;
-    padding: 0;
-    color: #d8b4fe;
-    font-size: 11.4pt;
-  }}
-  .abstract-box p {{
-    font-size: 8.95pt;
-    line-height: 1.46;
-    margin-bottom: 7px;
-  }}
-  .abstract-box p:last-child {{ margin-bottom: 0; }}
-
-  .callout {{
-    background: #180f29;
-    border: 1px solid #6d28d9;
-    border-left: 4px solid #c084fc;
-    border-radius: 7px;
-    padding: 9px 13px;
-    margin: 8px 0 10px 0;
-    font-size: 8.7pt;
-    break-inside: avoid;
-  }}
-  .callout-title {{
-    color: #e9d5ff;
-    font-weight: 700;
-    margin-bottom: 3px;
-    font-size: 8.9pt;
-  }}
-
-  .gmm-grid {{
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin: 6px 0 10px 0;
-    break-inside: avoid;
-  }}
-  .gmm-card {{
-    background: #160e24;
-    border: 1px solid #4c1d95;
-    border-radius: 7px;
-    padding: 9px 10px;
-    font-size: 8.15pt;
-    line-height: 1.4;
-  }}
-  .gmm-tag {{
-    display: inline-block;
-    background: #4c1d95;
-    color: #f3e8ff;
-    font-size: 6.9pt;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 2px 6px;
-    border-radius: 4px;
-    margin-bottom: 5px;
-  }}
 
   .table-wrap {{
-    margin: 9px 0 12px 0;
+    margin: 10pt 0 12pt 0;
     break-inside: avoid;
     page-break-inside: avoid;
   }}
   .table-caption {{
-    font-size: 8.3pt;
+    font-size: 10pt;
     font-weight: 700;
-    color: #d8b4fe;
-    margin-bottom: 4px;
+    color: #111111;
+    margin-bottom: 4pt;
     break-after: avoid;
     text-align: left;
   }}
   table {{
     width: 100%;
     border-collapse: collapse;
-    font-size: 7.55pt;
-    background: #140c22;
-    border: 1px solid #5b21b6;
+    font-size: 9pt;
+    background: #ffffff;
+    border-top: 1.5px solid #111111;
+    border-bottom: 1.5px solid #111111;
+    border-left: none;
+    border-right: none;
   }}
   table.compact-table {{
-    font-size: 7.05pt;
+    font-size: 7.7pt;
   }}
   th {{
-    background: #4c1d95;
-    color: #faf5ff;
+    background: #f3f4f6;
+    color: #111111;
     font-weight: 700;
     text-align: left;
-    padding: 5px 5px;
-    border-bottom: 1.5px solid #a855f7;
+    padding: 4.5pt 4pt;
+    border-bottom: 1px solid #374151;
     vertical-align: bottom;
   }}
-  td {{
-    padding: 4.5px 5px;
-    border-bottom: 1px solid #2e1a4a;
-    color: #e5e7eb;
-    vertical-align: top;
-    text-align: left;
+  table.compact-table th,
+  table.compact-table td {{
+    padding: 4pt 3pt;
   }}
-  tr:last-child td {{ border-bottom: none; }}
+  td {{
+    padding: 4pt 4pt;
+    border-bottom: 0.5px solid #e5e7eb;
+    color: #111111;
+    vertical-align: top;
+  }}
+  td code {{
+    font-size: 8.2pt;
+    background: none;
+    padding: 0;
+  }}
   tr.subtotal td {{
-    background: #1e1233;
+    background: #f9fafb;
     font-weight: 700;
-    color: #f5f3ff;
-    border-top: 1px solid #6d28d9;
+    color: #111111;
+    border-top: 0.8px solid #9ca3af;
+    border-bottom: 0.8px solid #9ca3af;
   }}
   tr.total td {{
-    background: #271645;
-    font-weight: 800;
-    color: #faf5ff;
-    border-top: 1.5px solid #a855f7;
+    background: #f3f4f6;
+    font-weight: 700;
+    color: #111111;
+    border-top: 1px solid #111111;
+    border-bottom: none;
   }}
   .nowrap {{ white-space: nowrap; }}
   .num {{ text-align: right; white-space: nowrap; }}
   .table-note {{
-    font-size: 7.15pt;
-    color: #a78bfa;
+    font-size: 8.8pt;
+    color: #4b5563;
     font-style: italic;
-    margin-top: 3.5px;
-    line-height: 1.33;
-    text-align: left;
-  }}
-
-  .fig-wrap {{
-    margin: 6px 0 8px 0;
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }}
-  .fig-caption {{
-    font-size: 7.85pt;
-    color: #c4b5fd;
-    margin-top: 4px;
+    margin-top: 4pt;
     line-height: 1.35;
     text-align: left;
   }}
 
-  .verdict-grid {{
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin: 8px 0 11px 0;
+  .fig-wrap {{
+    margin: 10pt 0 12pt 0;
     break-inside: avoid;
+    page-break-inside: avoid;
   }}
-  .verdict-card {{
-    background: #160e24;
-    border: 1px solid #6d28d9;
-    border-top: 3px solid #c084fc;
-    border-radius: 7px;
-    padding: 10px 12px;
-    font-size: 8.3pt;
-    line-height: 1.4;
-  }}
-  .verdict-tag {{
-    font-size: 7pt;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #c084fc;
-    margin-bottom: 4px;
+  .fig-caption {{
+    font-size: 9.5pt;
+    color: #374151;
+    margin-top: 4pt;
+    line-height: 1.38;
+    text-align: left;
   }}
 
   .refs-vancouver {{
-    margin: 7px 0 0 0;
-    padding-left: 20px;
-    font-size: 7.8pt;
-    line-height: 1.42;
+    margin: 6pt 0 0 0;
+    padding-left: 20pt;
+    font-size: 10pt;
+    line-height: 1.4;
   }}
   .refs-vancouver li {{
-    margin-bottom: 5px;
-    color: #e5e7eb;
+    margin-bottom: 5pt;
+    color: #111111;
     text-align: left;
     overflow-wrap: anywhere;
   }}
   .refs-vancouver li::marker {{
-    color: #c084fc;
+    color: #111111;
     font-weight: 700;
   }}
   .page-break {{ page-break-before: always; break-before: page; }}
-  .keywords {{
-    font-size: 7.9pt;
-    color: #c4b5fd;
-    margin-top: 9px;
-    padding-top: 7px;
-    border-top: 1px solid #2e1a4a;
-    text-align: left;
-  }}
 </style>
 </head>
 <body>
@@ -549,13 +517,13 @@ PAPER_HTML = f"""<!DOCTYPE html>
 
 <div class="abstract-box">
   <h2>Abstract</h2>
-  <p>Pramipexole shows substantially stronger efficacy evidence than competing adjunct dopamine agonists in Parkinson's disease (PD) randomized controlled trials (RCTs) while avoiding the off-target safety liabilities of ergot derivatives, yet trial rankings alone cannot confirm whether a universal public health system translates that evidence into practice. To evaluate how efficient the current pharmaceutical strategy of Brazil's Unified Health System (SUS) is for the treatment of Parkinson's disease, a contrast-based Network Meta-Analysis (NMA) of 7 RCTs (5 comparators, 15 arms, 8 contrasts; accounting for exact shared-arm covariance in the 3-arm trial, ranking treatments by efficacy probability, and testing direct-versus-indirect consistency) was audited against 10 years (2016–2025) of DATASUS/TabNet records pairing outpatient agonist dispensing and reported monetary values (SIA/SUS Subgroup 0604) with in-hospital PD admissions and deaths (SIH/SUS ICD-10 G20) across Brazil's five macro-regions, standardized into active pramipexole milligrams per hospitalization. In the NMA, pramipexole ranked #1 with zero heterogeneity (P-score 98.7%, 95.9% Rank 1 probability, I&sup2; = 0.0%), outperforming Placebo (&minus;1.81 [&minus;2.46, &minus;1.16], p &lt; 0.0001), ropinirole (&minus;1.33, p = 0.014), and bromocriptine (&minus;1.29, p = 0.014). Nationally, SUS mirrored this hierarchy across 329.9M tablets (2016–2025 annual series), with pramipexole at 99.83% (+16.41%), ergot bromocriptine falling to zero in 2023–2025, and ropinirole absent; however, TabNet reported monetary values <em>only</em> for bromocriptine (R$ 885,971.07) and none for pramipexole, exposing an administrative cost-reporting blind spot. Across 11,641 PD hospitalizations (692 deaths; 5.94% national Case Fatality Rate [CFR]), lethality varied significantly across all five macro-regions (X&sup2; = 11.53, df = 4, p = 0.0212), with the North recording the highest CFR (8.66% vs. 5.57% pooled Southeast/South) alongside ~28% fewer tablets/hosp. (20,374 vs. ~28,461) and ~22% less active pramipexole mass/hosp. (12,404 vs. ~15,951 mg). SUS's current pharmaceutical strategy is evidence-aligned in national drug selection but remains constrained by a public cost-transparency blind spot and persistent regional inequity.</p>
+  <p>Pramipexole shows substantially stronger efficacy evidence than competing adjunct dopamine agonists in Parkinson's disease (PD) randomized controlled trials (RCTs) while avoiding the off-target safety liabilities of ergot derivatives, yet trial rankings alone cannot confirm whether a universal public health system translates that evidence into practice. To evaluate how evidence-aligned, transparent, and equitable the current pharmaceutical strategy of Brazil's Unified Health System (SUS) is for Parkinson's disease, a contrast-based Network Meta-Analysis (NMA) of 7 RCTs (5 comparators, 15 arms, 8 contrasts; accounting for exact shared-arm covariance in the 3-arm trial, ranking treatments by efficacy probability, and testing direct-versus-indirect consistency) was audited against 10 years (2016–2025) of DATASUS/TabNet records pairing outpatient agonist dispensing and reported monetary values (SIA/SUS Subgroup 0604) with in-hospital PD admissions and deaths (SIH/SUS ICD-10 G20) across Brazil's five macro-regions, standardized into active pramipexole milligrams per hospitalization. In the NMA, pramipexole ranked #1 with zero heterogeneity (P-score 98.7%, 95.9% Rank 1 probability, I&sup2; = 0.0%), outperforming Placebo (&minus;1.81 [&minus;2.46, &minus;1.16], p &lt; 0.0001), ropinirole (&minus;1.33, p = 0.014), and bromocriptine (&minus;1.29, p = 0.014). Nationally, SUS mirrored this hierarchy across 329.9M tablets (2016–2025 annual series), with pramipexole at 99.83% (+16.41%), ergot bromocriptine falling to zero in 2023–2025, and ropinirole absent; however, TabNet reported monetary values <em>only</em> for bromocriptine (R$ 885,971.07) and none for pramipexole, exposing an administrative cost-reporting blind spot. Across 11,641 PD hospitalizations (692 deaths; 5.94% national Case Fatality Rate [CFR]), lethality varied significantly across all five macro-regions (X&sup2; = 11.53, df = 4, p = 0.0212), with the North recording the highest CFR (8.66% vs. 5.57% pooled Southeast/South) alongside ~28% fewer tablets/hosp. (20,374 vs. ~28,461) and ~22% less active pramipexole mass/hosp. (12,404 vs. ~15,951 mg). SUS's current pharmaceutical strategy is evidence-aligned in national drug selection but remains constrained by a public cost-transparency blind spot and persistent regional inequity.</p>
   <div class="keywords"><strong>Keywords:</strong> Parkinson Disease &middot; Network Meta-Analysis [Publication Type] &middot; Dopamine Agonists [Pharmacological Action] &middot; Public Health Systems Research</div>
 </div>
 
 <h2>1. Introduction</h2>
 <p>In Parkinson's disease (PD), chronic levodopa eventually leads to motor fluctuations, prompting clinicians to add an adjunct dopamine agonist. Choosing among agonists requires balancing efficacy against receptor selectivity: multivariate binding profiling across 21 monoaminergic subtypes separates selective <strong>non-ergot D2/D3 agonists</strong> (pramipexole, ropinirole) from broad-binding <strong>ergot-derived D2 agents</strong> (cabergoline, bromocriptine) [1]. Whereas pramipexole exhibits high selectivity for hD3 (pKi = 7.98) and negligible serotonergic/adrenergic affinity (pKi &lt; 5), ergot derivatives bind potently to 5-HT2A/2B/2C receptors (and &alpha;1-adrenoceptors for bromocriptine)—profiles linked to cardiac valvulopathy, fibrosis, and cardiovascular adverse effects [1].</p>
-<p>When one medication demonstrates markedly stronger efficacy evidence and cleaner receptor selectivity than competing options, a universal public health system should prioritize it—and deliver it fairly. This study addresses a single overarching question: <em>How efficient is the current pharmaceutical strategy of the Unified Health System (SUS) in Brazil for the treatment of Parkinson's disease?</em> To answer this question coherently, a clinical efficacy benchmark (NMA of 7 RCTs) is audited against 10 years of Brazilian SUS data (DATASUS/TabNet, 2016–2025) across three linked checks: drug selection (whether SUS dispenses the #1 agonist and phases out weaker ergot agents), cost visibility (whether public TabNet records allow auditing BRL spent against efficacy), and regional equity (whether active-dose access reaches all five macro-regions equitably relative to inpatient lethality).</p>
+<p>When one medication demonstrates markedly stronger efficacy evidence and cleaner receptor selectivity than competing options, a universal public health system should prioritize it—and deliver it fairly. This study addresses a single overarching question: <em>How evidence-aligned, transparent, and equitable is the current pharmaceutical strategy of Brazil's Unified Health System (SUS) for Parkinson's disease?</em> To answer this question coherently, a clinical efficacy benchmark (NMA of 7 RCTs) is audited against 10 years of Brazilian SUS data (DATASUS/TabNet, 2016–2025) across three linked checks: drug selection (whether SUS dispenses the #1 agonist and phases out weaker ergot agents), cost visibility (whether public TabNet records allow auditing BRL spent against efficacy), and regional equity (whether active-dose access reaches all five macro-regions equitably relative to inpatient lethality).</p>
 
 <h2>2. Methods</h2>
 <p>The study links a contrast-based NMA of publicly curated RCT data [2–7] with national DATASUS/TabNet surveillance records [8,9] in a single unified audit. Because the NMA uses a pre-packaged benchmark dataset (<code>NeuroDataSets::parkinsons_dopamine_list</code>, v0.3.1 [2]), no de novo literature search, PROSPERO registration, or study-level risk-of-bias scoring was performed.</p>
@@ -573,7 +541,7 @@ PAPER_HTML = f"""<!DOCTYPE html>
 <p>Across the 7-RCT network, <strong>pramipexole</strong> demonstrated substantially stronger efficacy than every direct comparator, ranking #1 with a <strong>P-score of 98.7%</strong> and a <strong>95.9% probability of being the best treatment</strong>. Versus Placebo, pramipexole achieved a mean off-time difference of <strong>&minus;1.81 [&minus;2.46, &minus;1.16]</strong> (p &lt; 0.0001). In pairwise network comparisons, pramipexole also outperformed ropinirole (&minus;1.33 [&minus;2.40, &minus;0.27], p = 0.014) and bromocriptine (&minus;1.29 [&minus;2.31, &minus;0.26], p = 0.014). Its contrast versus cabergoline (&minus;0.99 [&minus;2.09, 0.11], p = 0.079) crossed the null and rests solely on an indirect bromocriptine bridge.</p>
 
 <div class="fig-wrap">
-  {svg_forest_plot(width=620, height=235, compact=False)}
+  {svg_forest_plot(width=620, height=235, compact=False, theme="light")}
   <div class="fig-caption"><strong>Figure 1.</strong> Contrast-based NMA forest plot of adjunct dopamine agonists vs. Placebo (<code>NeuroDataSets::parkinsons_dopamine_list</code>, v0.3.1 [2]). More negative values indicate greater daily off-time reduction. *Cabergoline connects to Placebo solely via an indirect bromocriptine bridge (Studies 6–7).</div>
 </div>
 
@@ -667,7 +635,7 @@ PAPER_HTML = f"""<!DOCTYPE html>
 
 
 <div class="fig-wrap">
-  {svg_regional_chart(width=620, height=235, compact=False)}
+  {svg_regional_chart(width=620, height=235, compact=False, theme="light")}
   <div class="fig-caption"><strong>Figure 2.</strong> Regional active pramipexole mass per hospitalization (SIA/SUS Subgroup 0604, 4 dopamine agonist codes [9]) paired with in-hospital PD Case Fatality Rate (SIH/SUS ICD-10 G20, 2016–2025 [8]). The North shows the lowest active mass/hosp. (12,404 mg) alongside the highest CFR (8.66%).</div>
 </div>
 
@@ -687,10 +655,10 @@ PAPER_HTML = f"""<!DOCTYPE html>
 
 
 <h2>5. Conclusion</h2>
-<p>Brazil's public health system matches the scientific evidence on national drug selection—concentrating <strong>99.83%</strong> of dopamine agonist volume on #1-ranked pramipexole (P-score 98.7%, I&sup2; = 0.0%) and phasing out ergot bromocriptine by 2023–2025—yet falls short on public cost transparency and regional equity. In TabNet, monetary reporting captures <strong>R$ 885,971.07</strong> solely for bromocriptine while omitting all three pramipexole codes, preventing BRL-per-efficacy auditing from public aggregates alone. Simultaneously, significant regional heterogeneity in inpatient lethality persists (global 5-region X&sup2; = 11.53, df = 4, p = 0.0212), with the North facing the highest CFR (<strong>8.66%</strong> vs. 5.57% pooled Southeast/South) while receiving <strong>~22% less active pramipexole mg/hosp.</strong> Linking SIH/SUS inpatient records with patient-level <strong>SIA-AM (APAC-M) microdata</strong> restricted to ICD-10 G20—paired with centralized federal procurement prices—is the logical next step to evaluate causal links between access, cost-effectiveness, and mortality.</p>
+<p>Brazil's Unified Health System is evidence-aligned on national drug selection—concentrating <strong>99.83%</strong> of dopamine agonist volume on #1-ranked pramipexole (P-score 98.7%, I&sup2; = 0.0%) and phasing out ergot bromocriptine by 2023–2025—yet falls short on public cost transparency and regional equity. In TabNet, monetary reporting captures <strong>R$ 885,971.07</strong> solely for bromocriptine while omitting all three pramipexole codes, preventing BRL-per-efficacy auditing from public aggregates alone. Simultaneously, significant regional heterogeneity in inpatient lethality persists (global 5-region X&sup2; = 11.53, df = 4, p = 0.0212), with the North facing the highest CFR (<strong>8.66%</strong> vs. 5.57% pooled Southeast/South) while receiving <strong>~22% less active pramipexole mg/hosp.</strong> Linking SIH/SUS inpatient records with patient-level <strong>SIA-AM (APAC-M) microdata</strong> restricted to ICD-10 G20—paired with centralized federal procurement prices—is the logical next step to evaluate causal links between access, cost-effectiveness, and mortality.</p>
 
 <h2>Data, Code &amp; Dashboard Availability</h2>
-<p>All three reproducible R 4.3.3 scripts (<code>01_tabnet_rwe_analysis.R</code>, <code>02_dopamine_agonist_nma.R</code>, and <code>03_siasus_dispensing_cost.R</code>), generated CSV/JSON datasets, 300 DPI figures, and PDF build sources are publicly archived at <a href="https://github.com/leticiarabeloc/neuroquest-parkinsons" style="color:#d8b4fe;">github.com/leticiarabeloc/neuroquest-parkinsons</a> (MIT License). The interactive web dashboard is publicly accessible at <a href="https://sites.google.com/view/sus-and-science/full-page-embed" style="color:#d8b4fe;">sites.google.com/view/sus-and-science/full-page-embed</a>.</p>
+<p>All three reproducible R 4.3.3 scripts (<code>01_tabnet_rwe_analysis.R</code>, <code>02_dopamine_agonist_nma.R</code>, and <code>03_siasus_dispensing_cost.R</code>), generated CSV/JSON datasets, 300 DPI figures, and PDF build sources are publicly archived at <a href="https://github.com/leticiarabeloc/neuroquest-parkinsons">github.com/leticiarabeloc/neuroquest-parkinsons</a> (MIT License). The interactive web dashboard is publicly accessible at <a href="https://sites.google.com/view/sus-and-science/full-page-embed">sites.google.com/view/sus-and-science/full-page-embed</a>.</p>
 
 <h2>References</h2>
 <ol class="refs-vancouver">
@@ -938,7 +906,7 @@ DEVPOST_HTML = f"""<!DOCTYPE html>
 
 <div class="card">
   <div class="card-title">1. Research Question &amp; Pharmacological Rationale</div>
-  <p>In Parkinson's disease (PD), selective <strong>non-ergot D2/D3 agonists</strong> (pramipexole, ropinirole) avoid the off-target 5-HT2B and &alpha;1-adrenergic liabilities linked to valvulopathy and fibrosis with <strong>ergot agents</strong> (cabergoline, bromocriptine) [1]. When one medication shows markedly stronger efficacy evidence than competing options, a universal public health system should prioritize it transparently and equitably. This study audits 10 years of Brazilian SUS data (2016–2025) against randomized controlled trial (RCT) evidence to answer: <strong>How efficient is the current pharmaceutical strategy of the Unified Health System (SUS) in Brazil for the treatment of Parkinson's disease?</strong></p>
+  <p>In Parkinson's disease (PD), selective <strong>non-ergot D2/D3 agonists</strong> (pramipexole, ropinirole) avoid the off-target 5-HT2B and &alpha;1-adrenergic liabilities linked to valvulopathy and fibrosis with <strong>ergot agents</strong> (cabergoline, bromocriptine) [1]. When one medication shows markedly stronger efficacy evidence than competing options, a universal public health system should prioritize it transparently and equitably. This study audits 10 years of Brazilian SUS data (2016–2025) against randomized controlled trial (RCT) evidence to answer: <strong>How evidence-aligned, transparent, and equitable is the current pharmaceutical strategy of Brazil's Unified Health System (SUS) for Parkinson's disease?</strong></p>
 </div>
 
 <div class="card">
