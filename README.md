@@ -149,5 +149,5 @@ All three scripts exit `0`, populate `data/` (10 files) and `figures/` (7 PNGs),
 
 ## Viewing the Dashboard
 
-- **Live (Online):** [https://sites.google.com/view/dashboard-pds-rwe-in-brazil/full-page-embed](https://sites.google.com/view/dashboard-pds-rwe-in-brazil/full-page-embed)
+- **Live (Online):** [https://sites.google.com/view/dashboard-pds-rwe-in-brazil/full-page-embed]( https://sites.google.com/view/sus-and-science/full-page-embed)
 - **Local (Offline):** Open `dashboard/neuroquest_parkinsons_dashboard.html` directly in any web browser. It has zero external dependencies (all CSS, SVG, and JavaScript are inline) and works identically offline and online.
