@@ -1,6 +1,6 @@
-# Parkinson's Drug Equity: NMA & Access in Brazil (SUS)
+# Does Brazil's Public Health System Match the Science?
 
-[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Google%20Sites-0f766e?style=for-the-badge)](https://sites.google.com/view/dashboard-pds-rwe-in-brazil/full-page-embed)
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Google%20Sites-0f766e?style=for-the-badge)](https://sites.google.com/view/sus-and-science/full-page-embed)
 
 **Live Interactive Dashboard:** [https://sites.google.com/view/dashboard-pds-rwe-in-brazil/full-page-embed](https://sites.google.com/view/dashboard-pds-rwe-in-brazil/full-page-embed)
 
