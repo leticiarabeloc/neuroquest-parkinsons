@@ -1,948 +1,951 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NeuroQuest 2026 — Dopamine Agonist Network Meta-Analysis</title>
-<style>
-  :root {
-    --bg: #f5f7fb;
-    --surface: #ffffff;
-    --navy: #14213d;
-    --blue: #2563eb;
-    --teal: #0f766e;
-    --teal-soft: #e6f4f1;
-    --green: #15803d;
-    --green-soft: #dcfce7;
-    --amber: #b45309;
-    --amber-soft: #fef3c7;
-    --red: #b91c1c;
-    --red-soft: #fee2e2;
-    --slate: #475569;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --text: #1e293b;
-    --shadow: 0 2px 12px rgba(20, 33, 61, 0.06);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-  }
-  header {
-    background: linear-gradient(135deg, #14213d 0%, #1d3557 60%, #0f766e 100%);
-    color: #fff;
-    padding: 28px 24px 22px;
-  }
-  .container { max-width: 1140px; margin: 0 auto; }
-  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-  .badge {
-    display: inline-block;
-    background: rgba(255,255,255,0.16);
-    color: #e0f2fe;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 999px;
-  }
-  header h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
-  header p { color: #cbd5e1; font-size: 14px; max-width: 860px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dopamine Agonists in Parkinson's: Brazil's SUS Gaps — NeuroQuest 2026</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0b0616',
+            bgSoft: '#110922',
+            surface: '#180d30',
+            surfaceAlt: '#1f113d',
+            borderViolet: '#3b2366',
+            accent: '#a855f7',
+            accentLight: '#c084fc',
+            northTint: '#d8b4fe'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Minimal custom styling for crisp dark theme, tooltips, and print layout */
+    body {
+      background-color: #0b0616;
+      color: #f5f3ff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
 
-  .tabs {
-    display: flex;
-    gap: 6px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 0 24px;
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    overflow-x: auto;
-  }
-  .tab-btn {
-    background: none;
-    border: none;
-    border-bottom: 3px solid transparent;
-    padding: 14px 15px;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--muted);
-    cursor: pointer;
-    white-space: nowrap;
-    transition: color 0.15s, border-color 0.15s;
-  }
-  .tab-btn:hover { color: var(--navy); }
-  .tab-btn.active { color: var(--navy); border-bottom-color: var(--teal); }
+    .card {
+      background: #180d30;
+      border: 1px solid #3b2366;
+      border-radius: 0.75rem;
+    }
 
-  main { padding: 22px 24px 36px; }
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-    gap: 13px;
-    margin-bottom: 20px;
-  }
-  .kpi {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 15px 17px;
-    box-shadow: var(--shadow);
-  }
-  .kpi-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-  .kpi-value { font-size: 24px; font-weight: 800; color: var(--navy); margin: 4px 0 2px; }
-  .kpi-value.teal { color: var(--teal); }
-  .kpi-value.green { color: var(--green); }
-  .kpi-sub { font-size: 12px; color: var(--muted); }
+    .card-alt {
+      background: #1f113d;
+      border: 1px solid #3b2366;
+      border-radius: 0.75rem;
+    }
 
-  .panel { display: none; }
-  .panel.active { display: block; }
+    /* Interactive Tooltip */
+    #chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 60;
+      background: rgba(17, 9, 34, 0.96);
+      border: 1px solid #a855f7;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      border-radius: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.75rem;
+      line-height: 1.35;
+      color: #f5f3ff;
+      max-width: 260px;
+      transition: opacity 0.12s ease;
+    }
 
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
-    gap: 18px;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px 22px;
-    box-shadow: var(--shadow);
-    margin-bottom: 18px;
-  }
-  .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-  }
-  .card h2 { font-size: 16.5px; font-weight: 700; color: var(--navy); }
-  .subtitle { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    /* Sortable table headers */
+    th.sortable {
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    th.sortable:hover {
+      background-color: #4c1d95;
+      color: #ffffff;
+    }
 
-  select.filter {
-    padding: 7px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: #f8fafc;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--navy);
-    cursor: pointer;
-  }
+    /* Active nav link */
+    .nav-link.active {
+      color: #f5f3ff;
+      border-bottom: 2px solid #c084fc;
+    }
 
-  .chart-wrap { width: 100%; overflow-x: auto; }
-  svg { display: block; width: 100%; height: auto; font-family: inherit; }
-
-  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--slate); }
-  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-  .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
-
-  table { width: 100%; border-collapse: collapse; font-size: 12.8px; margin-top: 8px; }
-  th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
-  th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: #f8fafc; }
-  tr:last-child td { border-bottom: none; }
-
-  .league-table th, .league-table td {
-    text-align: center;
-    border: 1px solid var(--border);
-    padding: 10px 8px;
-    font-size: 12px;
-  }
-  .league-diag {
-    background: #14213d !important;
-    color: #fff;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-  }
-  .cell-win { background: var(--green-soft); color: #14532d; font-weight: 700; }
-  .cell-lose { background: var(--red-soft); color: #7f1d1d; }
-  .cell-ns { background: #f8fafc; color: #334155; }
-  .cell-ci { display: block; font-size: 10.5px; font-weight: 500; opacity: 0.85; margin-top: 2px; }
-
-  .pill {
-    display: inline-block;
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 999px;
-  }
-  .pill-green { background: var(--green-soft); color: var(--green); }
-  .pill-amber { background: var(--amber-soft); color: var(--amber); }
-  .pill-slate { background: #e2e8f0; color: #334155; }
-  .pill-teal { background: var(--teal-soft); color: var(--teal); }
-
-  .callout {
-    background: var(--teal-soft);
-    border-left: 4px solid var(--teal);
-    border-radius: 8px;
-    padding: 12px 15px;
-    font-size: 13px;
-    color: #134e4a;
-    margin-top: 12px;
-  }
-  .callout-amber {
-    background: var(--amber-soft);
-    border-left: 4px solid var(--amber);
-    border-radius: 8px;
-    padding: 12px 15px;
-    font-size: 13px;
-    color: #78350f;
-    margin-top: 12px;
-  }
-
-  .tooltip {
-    position: fixed;
-    pointer-events: none;
-    background: #0f172a;
-    color: #fff;
-    padding: 8px 11px;
-    border-radius: 8px;
-    font-size: 12px;
-    line-height: 1.4;
-    box-shadow: 0 6px 22px rgba(0,0,0,0.24);
-    opacity: 0;
-    transition: opacity 0.08s ease;
-    z-index: 999;
-    max-width: 260px;
-  }
-  footer {
-    text-align: center;
-    padding: 8px 24px 36px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  @media (max-width: 680px) {
-    .grid-2 { grid-template-columns: 1fr; }
-    header h1 { font-size: 21px; }
-  }
-</style>
+    /* Clean Print Stylesheet */
+    @media print {
+      @page {
+        size: Letter;
+        margin: 0.45in;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      header.sticky, .no-print, #chart-tooltip {
+        display: none !important;
+      }
+      .card, .card-alt, .print-box {
+        background: #ffffff !important;
+        border: 1px solid #d1d5db !important;
+        color: #111827 !important;
+        break-inside: avoid;
+      }
+      h1, h2, h3, p, td, th, span, div, li {
+        color: #111827 !important;
+      }
+      svg rect.chart-bg {
+        fill: #f9fafb !important;
+        stroke: #d1d5db !important;
+      }
+      details {
+        display: block !important;
+      }
+      details > div {
+        display: block !important;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="antialiased selection:bg-purple-500/40 selection:text-white">
 
-<header>
-  <div class="container">
-    <div class="badge-row">
-      <span class="badge">NeuroQuest 2026</span>
-      <span class="badge">Network Meta-Analysis</span>
-      <span class="badge">Neurological Disorders</span>
-    </div>
-    <h1>Comparative Efficacy of Dopamine Agonists in Parkinson's Disease</h1>
-    <p>A contrast-based Network Meta-Analysis combining direct placebo-controlled and indirect head-to-head randomized trial evidence across 7 studies, 5 treatment arms, and 15 observations (<code>NeuroDataSets::parkinsons_dopamine_list</code>).</p>
-  </div>
-</header>
-
-<nav class="tabs" role="tablist">
-  <button class="tab-btn active" data-tab="network">1. Evidence Network &amp; Forest Plot</button>
-  <button class="tab-btn" data-tab="league">2. Pairwise League Table</button>
-  <button class="tab-btn" data-tab="ranking">3. Rankings &amp; Rankograms</button>
-  <button class="tab-btn" data-tab="consistency">4. Consistency &amp; Node-Splitting</button>
-  <button class="tab-btn" data-tab="context">5. Pharmacology, SUS Context &amp; Methods</button>
-</nav>
-
-<main class="container">
-  <section class="kpi-grid">
-    <div class="kpi">
-      <div class="kpi-label">Evidence Network</div>
-      <div class="kpi-value">7 Studies</div>
-      <div class="kpi-sub">5 treatments &bull; 15 trial arms &bull; 8 contrasts</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Top-Ranked Agonist</div>
-      <div class="kpi-value green">Pramipexole</div>
-      <div class="kpi-sub">P-score 98.7% &bull; 95.9% prob. Rank 1</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Pramipexole vs. Placebo</div>
-      <div class="kpi-value teal">&minus;1.81</div>
-      <div class="kpi-sub">95% CI [&minus;2.46, &minus;1.16] &bull; p &lt; 0.0001</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Heterogeneity (I&sup2; / &tau;&sup2;)</div>
-      <div class="kpi-value">0.0%</div>
-      <div class="kpi-sub">Q = 2.289 (df = 4, p = 0.6827)</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Indirect Bridge Arm</div>
-      <div class="kpi-value">Cabergoline</div>
-      <div class="kpi-sub">Linked to Placebo only via Bromocriptine</div>
-    </div>
-  </section>
-
-  <!-- TAB 1: NETWORK & FOREST PLOT -->
-  <section id="tab-network" class="panel active">
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2>Evidence Network Geometry</h2>
-            <div class="subtitle">Edge thickness = number of direct studies. Dashed path shows Cabergoline's indirect-only link to Placebo.</div>
-          </div>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-50 border-b border-[#3b2366] bg-[#0b0616]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-2.5">
+        <!-- NeuroQuest Brand Logo (Inline SVG — zero external dependencies) -->
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#c084fc]/60 bg-[#351259]">
+          <svg viewBox="0 0 100 100" class="h-full w-full" role="img" aria-label="NeuroQuest Logo — stylized L intertwined with brain outline">
+            <rect width="100" height="100" rx="18" fill="#351259" />
+            <!-- Continuous light-lilac brain contour line -->
+            <path
+              d="M36 74 C35 66, 44 63, 44 56 C44 51, 35 52, 29 56 C20 62, 16 51, 22 44 C26 39, 31 44, 29 47 C26 50, 21 44, 24 36 C28 27, 40 28, 40 34 C40 38, 34 39, 33 35 C32 29, 44 24, 52 28 C57 31, 56 36, 51 36 C47 36, 48 29, 58 29 C68 29, 73 36, 70 40 C67 43, 62 40, 64 36 C67 31, 78 36, 79 45 C80 51, 74 55, 70 52 C67 49, 70 44, 76 45 C82 47, 81 58, 72 60 C66 62, 60 55, 58 49 C55 41, 46 39, 40 43 C32 48, 37 58, 46 57 C55 56, 58 45, 50 42 C44 39, 41 47, 46 50 C52 54, 62 48, 66 55 C69 61, 61 65, 54 62 C47 59, 41 62, 36 65"
+              fill="none"
+              stroke="#d896e8"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <!-- Smooth white cursive "L" overlapping the brain contour -->
+            <path
+              d="M23 44 C37 44, 50 38, 52 28 C53 23, 47 21, 43 26 C38 33, 38 49, 36 61 C34 69, 28 70, 26 65 C24 59, 31 55, 38 59 C47 64, 60 66, 72 58"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="3.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
         </div>
-        <div class="chart-wrap" id="network-graph"></div>
-        <div class="legend">
-          <span class="legend-item"><span class="swatch" style="background:#0f766e;"></span>Non-ergot D2/D3 agonist</span>
-          <span class="legend-item"><span class="swatch" style="background:#b45309;"></span>Ergot-derived agonist</span>
-          <span class="legend-item"><span class="swatch" style="background:#64748b;"></span>Placebo control</span>
+        <div class="leading-tight">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-[#c084fc]">NeuroQuest 2026</div>
+          <div class="text-xs text-[#cbd5e1] hidden sm:block">Parkinson's Evidence vs. SUS Audit</div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 id="forest-title">NMA Forest Plot vs. Placebo</h2>
-            <div class="subtitle">Negative mean difference favors the listed drug over the selected comparator (95% CI).</div>
+      <nav class="flex flex-wrap items-center gap-1 sm:gap-5 text-xs font-medium text-[#cbd5e1]">
+        <a href="#overview" class="nav-link active px-1.5 py-1 hover:text-white">Overview</a>
+        <a href="#nma" class="nav-link px-1.5 py-1 hover:text-white">NMA Efficacy</a>
+        <a href="#formulary" class="nav-link px-1.5 py-1 hover:text-white">SUS Formulary</a>
+        <a href="#equity" class="nav-link px-1.5 py-1 hover:text-white">Regional Equity</a>
+        <a href="#verdict" class="nav-link px-1.5 py-1 hover:text-white">Scope &amp; Refs</a>
+        <button onclick="window.print()" class="no-print ml-1 rounded-lg border border-[#3b2366] bg-[#1f113d] px-2.5 py-1 text-[11px] font-semibold text-[#d8b4fe] hover:border-[#a855f7] hover:text-white transition">
+          Print
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
+
+    <!-- HERO SECTION -->
+    <section id="overview" class="scroll-mt-20 space-y-6">
+      <div class="relative overflow-hidden rounded-2xl border border-[#7e22ce]/70 bg-gradient-to-br from-[#1b0f30] via-[#180d30] to-[#271347] p-6 sm:p-8 shadow-2xl">
+        <div class="max-w-4xl space-y-3">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#a855f7]/40 bg-[#1f113d]/80 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#c084fc]">
+            Public Health Systems Research &middot; Strictly 2016–2025
           </div>
-          <select id="ref-select" class="filter" aria-label="Reference comparator">
-            <option value="Placebo">Ref: Placebo</option>
-            <option value="Pramipexole">Ref: Pramipexole</option>
-            <option value="Ropinirole">Ref: Ropinirole</option>
-            <option value="Bromocriptine">Ref: Bromocriptine</option>
-            <option value="Cabergoline">Ref: Cabergoline</option>
-          </select>
-        </div>
-        <div class="chart-wrap" id="nma-forest"></div>
-        <div class="legend">
-          <span class="legend-item"><span class="swatch" style="background:#15803d;"></span>Statistically significant (p &lt; 0.05)</span>
-          <span class="legend-item"><span class="swatch" style="background:#64748b;"></span>95% CI crosses 0</span>
+          <h1 class="text-2xl font-extrabold tracking-tight text-[#f5f3ff] sm:text-4xl">
+            Dopamine Agonists in Parkinson's: Brazil's SUS Gaps
+          </h1>
+          <p class="text-sm text-[#d8b4fe] sm:text-base">
+            Regional dopamine agonist dispensing and Parkinson's disease in-hospital case fatality in Brazil's Unified Health System (SUS), 2016–2025: a network meta-analysis benchmark
+          </p>
+          <p class="pt-1 text-xs text-[#cbd5e1] sm:text-sm">
+            <strong class="text-white">Author:</strong> Letícia Emanuelle Rabelo Cruz (Universidade Tiradentes) &nbsp;|&nbsp;
+            <a href="https://github.com/leticiarabeloc/neuroquest-parkinsons" target="_blank" rel="noopener noreferrer" class="text-[#c084fc] underline decoration-[#a855f7]/50 underline-offset-4 hover:text-white">
+              github.com/leticiarabeloc/neuroquest-parkinsons
+            </a>
+          </p>
         </div>
       </div>
-    </div>
 
-    <div class="card">
-      <div class="card-header">
+      <!-- Top KPI Strip (4 Cards) -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="card border-t-2 border-t-[#c084fc] p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-[#c084fc]">#1 In NMA Benchmark</div>
+          <div class="mt-1 text-2xl font-extrabold text-white">Pramipexole</div>
+          <div class="mt-1 text-xs text-[#cbd5e1]">P-score 98.7%, &minus;1.81 vs. Placebo; I&sup2; = 0.0%</div>
+        </div>
+        <div class="card border-t-2 border-t-[#a855f7] p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-[#c084fc]">SUS Formulary Share</div>
+          <div class="mt-1 text-2xl font-extrabold text-white">99.83%</div>
+          <div class="mt-1 text-xs text-[#cbd5e1]">329,352,318 / 329,901,614 tablets; Bromo. = 0 in 2023–25</div>
+        </div>
+        <div class="card border-t-2 border-t-[#a855f7] p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-[#c084fc]">National In-Hospital CFR</div>
+          <div class="mt-1 text-2xl font-extrabold text-white">5.94%</div>
+          <div class="mt-1 text-xs text-[#cbd5e1]">692 deaths / 11,641 hosp.; X&sup2; = 11.53, p = 0.0212</div>
+        </div>
+        <div class="card border-t-2 border-t-[#d8b4fe] p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-[#d8b4fe]">Regional Equity Gap</div>
+          <div class="mt-1 text-2xl font-extrabold text-white">8.66% vs 5.57%</div>
+          <div class="mt-1 text-xs text-[#cbd5e1]">North vs. SE/S CFR; &minus;22.2% active mg/hosp.</div>
+        </div>
+      </div>
+
+      <!-- Concise Overview & Summary Bar -->
+      <div class="card p-5 sm:p-6 space-y-5">
+        <div class="space-y-4">
+          <div class="space-y-1.5">
+            <h2 class="text-base font-bold text-[#f5f3ff]">Clinical Context &amp; Research Question</h2>
+            <p class="text-sm leading-relaxed text-[#cbd5e1]">
+              Parkinson's disease (PD) affects an estimated 220,000 individuals in Brazil and generated a mean of <strong class="text-white">875 &plusmn; 166</strong> PD-coded hospitalizations per year between 2008 and 2020 [1]. Under the updated 2025 Brazilian Clinical Protocol and Therapeutic Guidelines (PCDT, <em>Portaria Conjunta SAES/SECTICS nº 16/2025</em>), <strong class="text-white">pramipexole</strong> is the recommended adjunct dopamine agonist—alongside rasagiline (MAO-B inhibitor) and entacapone (COMT inhibitor)—for managing levodopa-associated motor fluctuations within the Specialized Component of Pharmaceutical Assistance (CEAF) [2].
+            </p>
+          </div>
+
+          <!-- 2-Card Side-by-Side Drug Class Comparison -->
+          <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div class="rounded-xl border border-emerald-500/35 bg-emerald-950/20 p-4 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Non-Ergot D2/D3 Agonists</span>
+                <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-200">Preferred Class</span>
+              </div>
+              <p class="text-xs leading-relaxed text-[#cbd5e1]">
+                <strong class="text-white">Examples:</strong> Pramipexole (top-ranked in this study). High selectivity for hD3 receptors (<span class="font-mono text-[#d8b4fe]">pKi = 7.98</span>) with minimal off-target 5-HT/&alpha;1 affinity (<span class="font-mono text-[#d8b4fe]">pKi &lt; 5</span>), avoiding ergot-related safety risks [3].
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-[#a855f7]/35 bg-[#110922] p-4 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#d8b4fe]">Ergot-Derived D2 Agonists</span>
+                <span class="rounded bg-[#a855f7]/20 px-2 py-0.5 text-[10px] font-bold text-[#e9d5ff]">Off-Target Risks</span>
+              </div>
+              <p class="text-xs leading-relaxed text-[#cbd5e1]">
+                <strong class="text-white">Examples:</strong> Cabergoline, bromocriptine. Broad binding to 5-HT2A/2B/2C and &alpha;1 receptors, linked to cardiac valvulopathy and fibrosis [3].
+              </p>
+            </div>
+          </div>
+
+          <!-- Highlighted Research Question Box -->
+          <div class="rounded-xl border border-[#a855f7]/60 bg-gradient-to-r from-[#241240] to-[#170d28] p-4 sm:p-5 space-y-2.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#c084fc]">Research Question</div>
+            <p class="text-sm font-semibold leading-relaxed text-white sm:text-base">
+              How does outpatient dopamine agonist dispensing (SIA/SUS Subgroup 0604) in Brazil's Unified Health System (SUS) from 2016 to 2025 compare with the off-time efficacy hierarchy of a 7-RCT network meta-analysis, and how do active-dose dispensing intensity and Parkinson's disease in-hospital case fatality (SIH/SUS ICD-10 G20) vary across Brazil's five macro-regions?
+            </p>
+            <div class="grid grid-cols-1 gap-2 pt-1 text-xs text-[#cbd5e1] sm:grid-cols-3">
+              <div class="rounded-lg border border-[#3b2366] bg-[#110922]/80 px-3 py-2">
+                <strong class="text-white">1. External 7-RCT Benchmark [7–12]</strong> — Contrast-based NMA ranking adjunct dopamine agonists by daily off-time difference vs. placebo.
+              </div>
+              <div class="rounded-lg border border-[#3b2366] bg-[#110922]/80 px-3 py-2">
+                <strong class="text-white">2. National Formulary Check [14]</strong> — 10-year outpatient dispensing audit (SIA/SUS Subgroup 0604, 2016–2025 by year of attendance).
+              </div>
+              <div class="rounded-lg border border-[#3b2366] bg-[#110922]/80 px-3 py-2">
+                <strong class="text-white">3. Ecological Regional Audit [13,14]</strong> — Active pramipexole mass (mg/hosp.) paired descriptively with ICD-10 G20 in-hospital CFR across 5 regions.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact 3-Part Summary Bar -->
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 pt-1">
+          <div class="flex items-center justify-between rounded-lg border border-emerald-500/40 bg-emerald-950/30 px-4 py-2.5">
+            <span class="text-xs font-semibold text-[#cbd5e1]">National Formulary Alignment</span>
+            <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-xs font-extrabold tracking-wide text-emerald-300">ALIGNED (99.83%)</span>
+          </div>
+          <div class="flex items-center justify-between rounded-lg border border-[#d8b4fe]/50 bg-[#2a144a] px-4 py-2.5">
+            <span class="text-xs font-semibold text-[#cbd5e1]">Macro-Regional Equity</span>
+            <span class="rounded bg-[#c084fc]/25 px-2 py-0.5 text-xs font-extrabold tracking-wide text-[#e9d5ff]">UNEQUAL (p = 0.0212)</span>
+          </div>
+          <div class="flex items-center justify-between rounded-lg border border-amber-500/40 bg-amber-950/30 px-4 py-2.5">
+            <span class="text-xs font-semibold text-[#cbd5e1]">TabNet Cost Reporting</span>
+            <span class="rounded bg-amber-500/20 px-2 py-0.5 text-xs font-extrabold tracking-wide text-amber-300">SECONDARY NOTE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE NMA EFFICACY BENCHMARK -->
+    <section id="nma" class="scroll-mt-20 space-y-4">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2>Source Trial Contrasts (All 7 Studies, 8 Pairwise Contrasts)</h2>
-          <div class="subtitle">Study 3 is a 3-arm trial (Placebo, Pramipexole, Bromocriptine); its shared-arm covariance <code>Cov = Var(Placebo) = 0.255</code> is explicitly modeled in <code>metafor::rma.mv()</code>.</div>
+          <h2 class="text-xl font-extrabold text-[#f5f3ff]">2. Clinical Efficacy Benchmark (NMA)</h2>
+          <p class="text-xs text-[#cbd5e1] sm:text-sm">
+            Pre-compiled 7-RCT benchmark dataset (<code>NeuroDataSets v0.3.1</code> [7]; no <em>de novo</em> systematic search) &middot; 5 comparators &middot; 15 arms &middot; 8 contrasts
+          </p>
+        </div>
+        <!-- Toggle Buttons -->
+        <div class="no-print inline-flex rounded-lg border border-[#3b2366] bg-[#110922] p-1 text-xs font-semibold">
+          <button id="btn-nma-forest" onclick="setNmaView('forest')" class="rounded-md bg-[#7e22ce] px-3 py-1.5 text-white transition">
+            Effect vs. Placebo (Forest Plot)
+          </button>
+          <button id="btn-nma-rank" onclick="setNmaView('rank')" class="rounded-md px-3 py-1.5 text-[#cbd5e1] hover:text-white transition">
+            Rank Probabilities (P-score &amp; Rankograms)
+          </button>
         </div>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Study</th>
-            <th>Comparison (Treatment vs. Baseline)</th>
-            <th>Design Type</th>
-            <th>Mean Diff.</th>
-            <th>SE</th>
-            <th>95% CI</th>
-          </tr>
-        </thead>
-        <tbody id="study-table-body"></tbody>
-      </table>
-      <div class="callout">
-        <strong>Indirect-only comparison disclaimer (Cabergoline vs. Placebo):</strong> No source trial directly compared <strong>Cabergoline</strong> against <strong>Placebo</strong>, so it is intentionally omitted from this observed trial-contrasts table. Its network estimate (&minus;0.82 [&minus;1.85, 0.20]) is derived <em>solely via an indirect bridge through Bromocriptine</em> (Studies 6&ndash;7)&mdash;see the <strong>NMA Forest Plot</strong> above and the <strong>Pairwise League Table</strong> tab.
-      </div>
-    </div>
-  </section>
 
-  <!-- TAB 2: LEAGUE TABLE -->
-  <section id="tab-league" class="panel">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h2>All-Pairs NMA League Table (Row &minus; Column)</h2>
-          <div class="subtitle">Every cell reports the network estimate (Row minus Column) with 95% CI and p-value. Negative values favor the <strong>row</strong> treatment.</div>
-        </div>
-      </div>
-      <div style="overflow-x:auto;">
-        <table class="league-table" id="league-table"></table>
-      </div>
-      <div class="legend" style="margin-top:14px;">
-        <span class="legend-item"><span class="swatch" style="background:#dcfce7; border:1px solid #86efac;"></span>Row significantly better (p &lt; 0.05)</span>
-        <span class="legend-item"><span class="swatch" style="background:#fee2e2; border:1px solid #fca5a5;"></span>Column significantly better (p &lt; 0.05)</span>
-        <span class="legend-item"><span class="swatch" style="background:#f8fafc; border:1px solid #cbd5e1;"></span>No statistically significant difference</span>
-      </div>
-      <div class="callout">
-        <strong>Key discovery beyond direct Placebo trials:</strong> In the full network, <strong>Pramipexole</strong> is not only superior to <strong>Placebo</strong> (&minus;1.81, <em>p</em> &lt; 0.0001), it also significantly outperforms <strong>Ropinirole</strong> (&minus;1.33 [&minus;2.40, &minus;0.27], <em>p</em> = 0.014) and <strong>Bromocriptine</strong> (&minus;1.29 [&minus;2.31, &minus;0.26], <em>p</em> = 0.014). Its advantage over <strong>Cabergoline</strong> (&minus;0.99 [&minus;2.09, 0.11], <em>p</em> = 0.079) is borderline and estimated indirectly.
-      </div>
-    </div>
-  </section>
+      <div class="card p-4 sm:p-6 space-y-4">
+        <!-- SVG Container -->
+        <div id="nma-chart-container" class="w-full overflow-x-auto"></div>
+        <p class="text-[11px] leading-relaxed text-[#cbd5e1]">
+          <strong class="text-[#d8b4fe]">Figure 1.</strong> Contrast-based NMA forest plot of adjunct dopamine agonists vs. Placebo (<code>NeuroDataSets::parkinsons_dopamine_list</code>, v0.3.1 [7]). *Indirect bridge via bromocriptine (Trials 6–7).
+        </p>
 
-  <!-- TAB 3: RANKINGS & RANKOGRAMS -->
-  <section id="tab-ranking" class="panel">
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header">
+        <!-- Concise Stat Callout -->
+        <div class="flex flex-col gap-2 rounded-lg border border-[#3b2366] bg-[#110922] px-4 py-3 text-xs text-[#cbd5e1] sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2>P-Score Efficacy Ranking (R&uuml;cker &amp; Schwarzer, 2015)</h2>
-            <div class="subtitle">Mean probability of being better than competing treatments (0&ndash;100%, higher = better).</div>
+            <strong class="text-white">Pairwise comparisons:</strong> Pramipexole beat ropinirole (<span class="text-[#d8b4fe]">&minus;1.33, p = 0.014</span>) and bromocriptine (<span class="text-[#d8b4fe]">&minus;1.29, p = 0.014</span>); all node-split <span class="text-[#d8b4fe]">p &ge; 0.4553</span>.
+          </div>
+          <div class="whitespace-nowrap font-mono text-[11px] text-[#c084fc]">
+            Q = 2.289 (df = 4, p = 0.6827) &middot; I&sup2; = 0.0% &middot; &tau;&sup2; = 0.0000
           </div>
         </div>
-        <div class="chart-wrap" id="pscore-chart"></div>
-      </div>
 
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h2>Rank Probability Distribution (Rankogram)</h2>
-            <div class="subtitle">From 20,000 multivariate normal draws of the NMA posterior contrast distribution.</div>
-          </div>
+        <!-- Compact Reference Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left text-xs">
+            <thead>
+              <tr class="border-b border-[#3b2366] bg-[#1f113d] text-[#d8b4fe]">
+                <th class="px-3 py-2.5 font-semibold">Treatment</th>
+                <th class="px-3 py-2.5 font-semibold">Class</th>
+                <th class="px-3 py-2.5 font-semibold">Effect vs. Placebo [95% CI]</th>
+                <th class="px-3 py-2.5 text-right font-semibold">P-score</th>
+                <th class="px-3 py-2.5 text-right font-semibold">P(Rank 1)</th>
+                <th class="px-3 py-2.5 text-right font-semibold">P(Rank 2)</th>
+                <th class="px-3 py-2.5 text-right font-semibold">P(Rank 5)</th>
+              </tr>
+            </thead>
+            <tbody id="nma-table-body" class="divide-y divide-[#3b2366]/60"></tbody>
+          </table>
         </div>
-        <div class="chart-wrap" id="rankogram-chart"></div>
-        <div class="legend">
-          <span class="legend-item"><span class="swatch" style="background:#14532d;"></span>Rank 1 (Best)</span>
-          <span class="legend-item"><span class="swatch" style="background:#0f766e;"></span>Rank 2</span>
-          <span class="legend-item"><span class="swatch" style="background:#38bdf8;"></span>Rank 3</span>
-          <span class="legend-item"><span class="swatch" style="background:#f59e0b;"></span>Rank 4</span>
-          <span class="legend-item"><span class="swatch" style="background:#94a3b8;"></span>Rank 5 (Worst)</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Ranking Summary Table</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Treatment</th>
-            <th>Class</th>
-            <th>Effect vs. Placebo [95% CI]</th>
-            <th>P-score</th>
-            <th>P(Rank 1)</th>
-            <th>P(Rank 2)</th>
-            <th>P(Rank 5)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Pramipexole</strong></td>
-            <td><span class="pill pill-teal">Non-ergot D2/D3</span></td>
-            <td>&minus;1.81 [&minus;2.46, &minus;1.16]</td>
-            <td><strong>98.7%</strong></td>
-            <td><span class="pill pill-green">95.9%</span></td>
-            <td>3.2%</td>
-            <td>0.0%</td>
-          </tr>
-          <tr>
-            <td><strong>Cabergoline</strong></td>
-            <td><span class="pill pill-amber">Ergot D2</span></td>
-            <td>&minus;0.82 [&minus;1.85, 0.20]</td>
-            <td><strong>68.1%</strong></td>
-            <td>3.8%</td>
-            <td><span class="pill pill-teal">71.9%</span></td>
-            <td>1.1%</td>
-          </tr>
-          <tr>
-            <td><strong>Bromocriptine</strong></td>
-            <td><span class="pill pill-amber">Ergot D2</span></td>
-            <td>&minus;0.52 [&minus;1.46, 0.41]</td>
-            <td><strong>37.5%</strong></td>
-            <td>0.0%</td>
-            <td>4.2%</td>
-            <td>8.2%</td>
-          </tr>
-          <tr>
-            <td><strong>Ropinirole</strong></td>
-            <td><span class="pill pill-teal">Non-ergot D2/D3</span></td>
-            <td>&minus;0.48 [&minus;1.43, 0.48]</td>
-            <td><strong>36.8%</strong></td>
-            <td>0.3%</td>
-            <td>16.5%</td>
-            <td>12.4%</td>
-          </tr>
-          <tr>
-            <td><strong>Placebo</strong></td>
-            <td><span class="pill pill-slate">Control</span></td>
-            <td>0.00 (Reference)</td>
-            <td><strong>8.9%</strong></td>
-            <td>0.0%</td>
-            <td>4.2%</td>
-            <td>78.3%</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- TAB 4: CONSISTENCY & NODE-SPLITTING -->
-  <section id="tab-consistency" class="panel">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h2>Direct vs. Indirect vs. Network Estimates (Node-Splitting)</h2>
-          <div class="subtitle">Back-calculation method (Dias et al., 2010) checks whether direct and indirect trial evidence agree on every closed-loop edge.</div>
-        </div>
-      </div>
-      <div class="chart-wrap" id="consistency-chart"></div>
-      <div class="legend">
-        <span class="legend-item"><span class="swatch" style="background:#2563eb;"></span>Direct evidence only</span>
-        <span class="legend-item"><span class="swatch" style="background:#d97706;"></span>Indirect evidence only</span>
-        <span class="legend-item"><span class="swatch" style="background:#0f766e;"></span>Combined NMA estimate</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Node-Splitting Statistical Table</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Comparison</th>
-            <th>Direct Trials</th>
-            <th>Direct (SE)</th>
-            <th>Indirect (SE)</th>
-            <th>Network (SE)</th>
-            <th>Diff (Dir &minus; Ind)</th>
-            <th>z</th>
-            <th>p (inconsistency)</th>
-          </tr>
-        </thead>
-        <tbody id="consistency-body"></tbody>
-      </table>
-      <div class="callout">
-        <strong>Diagnostic conclusion:</strong> Global heterogeneity/inconsistency is negligible (<em>Q</em> = 2.289, df = 4, <em>p</em> = 0.6827, <em>I&sup2;</em> = 0.0%, <em>&tau;&sup2;</em> = 0.0000). Because <em>&tau;&sup2;</em> = 0 under REML, the fixed-effect and random-effects NMAs produce identical estimates. Every closed-loop comparison shows <strong>no statistically significant inconsistency</strong> (all <em>p</em> &ge; 0.455).
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 5: PHARMACOLOGY, SUS CONTEXT & METHODS -->
-  <section id="tab-context" class="panel">
-    <div class="grid-2">
-      <div class="card">
-        <h2>Neurobiology &amp; Clinical Trade-Offs</h2>
-        <div class="subtitle">Efficacy rankings alone do not determine first-line prescribing — receptor class and safety matter.</div>
-        <table>
-          <thead>
-            <tr><th>Drug</th><th>Class</th><th>Primary Targets</th><th>Key Clinical Note</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Pramipexole</strong></td><td>Non-ergot</td><td>D3 &gt; D2</td><td>Highest efficacy rank (#1) &amp; avoids ergot fibrosis risk; monitor impulse control / somnolence.</td></tr>
-            <tr><td><strong>Ropinirole</strong></td><td>Non-ergot</td><td>D2 / D3</td><td>Safer non-ergot profile, though smaller mean effect in this 7-study dataset (&minus;0.48 vs. Placebo).</td></tr>
-            <tr><td><strong>Cabergoline</strong></td><td>Ergot</td><td>D2 (long t&frac12;)</td><td>Ranks #2 (indirect), but ergot-derived risk of cardiac valvulopathy restricts routine use.</td></tr>
-            <tr><td><strong>Bromocriptine</strong></td><td>Ergot</td><td>D2 (partial D1)</td><td>Bridge comparator in Studies 3&ndash;7; ergot fibrosis/vasospasm risks limit modern first-line use.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="card">
-        <h2>Why This Matters: Real-World Context (Brazil SUS)</h2>
-        <div class="subtitle">Brief motivational context from DATASUS / TabNet (SIH/SUS, CID-10 G20, 2016&ndash;2025).</div>
-        <div class="callout-amber" style="margin-top:6px;">
-          <strong>11,641 hospitalizations</strong> &bull; <strong>692 in-hospital deaths</strong> (<strong>5.94%</strong> overall CFR, rising <strong>+0.31 pp/yr</strong>, <em>p</em> = 0.0056)<br/>
-          Post-COVID CFR rose to <strong>6.84%</strong> (vs. 4.65% pre-COVID), with a significant regional gap between <strong>Norte (8.66%)</strong> and <strong>Sudeste/Sul (5.57%)</strong> (<em>&chi;&sup2;</em> = 11.53, <em>p</em> = 0.0212).
-        </div>
-        <p style="font-size:13px; color:#334155; margin-top:12px;">
-          In public health systems like Brazil's <strong>SUS</strong>, evidence synthesis guides formulary prioritization: pairing strong efficacy (<strong>Pramipexole</strong> #1, P-score 98.7%) with non-ergot safety reinforces equitable access to effective outpatient therapy to prevent downstream complications and hospitalizations.
+        <p class="text-[11px] italic text-[#94a3b8]">
+          *Cabergoline connects to Placebo solely via an indirect bromocriptine bridge (Trials 6–7). Negative values indicate greater daily off-time reduction [8–12].
         </p>
       </div>
+    </section>
+
+    <!-- SECTION 3: NATIONAL OUTPATIENT DISPENSING -->
+    <section id="formulary" class="scroll-mt-20 space-y-4">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-xl font-extrabold text-[#f5f3ff]">3. National Outpatient Dispensing (SIA/SUS, 2016–2025)</h2>
+          <p class="text-xs text-[#cbd5e1] sm:text-sm">
+            Strictly 2016–2025 by year of attendance (SIA/SUS Subgroup 0604; excludes 110,619 residual 2015 tablets; checksum 329,901,614 == Table 3) [14]
+          </p>
+        </div>
+        <!-- Filter Pills -->
+        <div class="no-print flex flex-wrap items-center gap-1.5 text-xs">
+          <button onclick="filterTable2('all')" data-t2filter="all" class="t2-filter rounded-lg border border-[#a855f7] bg-[#7e22ce] px-3 py-1.5 font-semibold text-white">All</button>
+          <button onclick="filterTable2('pramipexole')" data-t2filter="pramipexole" class="t2-filter rounded-lg border border-[#3b2366] bg-[#180d30] px-3 py-1.5 font-semibold text-[#cbd5e1] hover:text-white">Pramipexole</button>
+          <button onclick="filterTable2('bromocriptine')" data-t2filter="bromocriptine" class="t2-filter rounded-lg border border-[#3b2366] bg-[#180d30] px-3 py-1.5 font-semibold text-[#cbd5e1] hover:text-white">Bromocriptine</button>
+        </div>
+      </div>
+
+      <div class="card p-4 sm:p-6 space-y-4">
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left text-xs">
+            <thead>
+              <tr class="border-b border-[#3b2366] bg-[#1f113d] text-[#d8b4fe]">
+                <th class="sortable px-3 py-2.5 font-semibold" onclick="sortTable2('name')">SIGTAP Procedure (Code) <span id="t2-sort-name" class="text-[10px]"></span></th>
+                <th class="sortable px-3 py-2.5 text-right font-semibold" onclick="sortTable2('tablets')">Tablets (2016–25) <span id="t2-sort-tablets" class="text-[10px]"></span></th>
+                <th class="sortable px-3 py-2.5 text-right font-semibold" onclick="sortTable2('share')">Share <span id="t2-sort-share" class="text-[10px]"></span></th>
+                <th class="sortable px-3 py-2.5 text-right font-semibold" onclick="sortTable2('v2016')">2016 Vol. <span id="t2-sort-v2016" class="text-[10px]"></span></th>
+                <th class="sortable px-3 py-2.5 text-right font-semibold" onclick="sortTable2('v2025')">2025 Vol. <span id="t2-sort-v2025" class="text-[10px]"></span></th>
+                <th class="px-3 py-2.5 text-right font-semibold">Presented Value</th>
+              </tr>
+            </thead>
+            <tbody id="table2-body" class="divide-y divide-[#3b2366]/60"></tbody>
+            <tfoot class="border-t-2 border-[#a855f7]/60 bg-[#1f113d]/70 font-bold text-white">
+              <tr>
+                <td class="px-3 py-2.5">Subtotal Pramipexole (3 doses)</td>
+                <td class="px-3 py-2.5 text-right font-mono">329,352,318</td>
+                <td class="px-3 py-2.5 text-right font-mono">99.83%</td>
+                <td class="px-3 py-2.5 text-right font-mono">32,078,338</td>
+                <td class="px-3 py-2.5 text-right font-mono">37,342,803 <span class="text-emerald-300">(+16.41%)</span></td>
+                <td class="px-3 py-2.5 text-right text-amber-300">Unreported*</td>
+              </tr>
+              <tr class="border-t border-[#3b2366] bg-[#271347]">
+                <td class="px-3 py-2.5">Total (2016–2025 Annual Series)</td>
+                <td class="px-3 py-2.5 text-right font-mono">329,901,614</td>
+                <td class="px-3 py-2.5 text-right font-mono">100.00%</td>
+                <td class="px-3 py-2.5 text-right font-mono">32,251,301</td>
+                <td class="px-3 py-2.5 text-right font-mono">37,342,803 <span class="text-emerald-300">(+15.79%)</span></td>
+                <td class="px-3 py-2.5 text-right font-mono">R$ 885,971.07*</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- Secondary Administrative Note -->
+        <div class="rounded-xl border border-amber-500/40 bg-amber-950/20 p-4 text-xs leading-relaxed text-[#f5f3ff]">
+          <strong class="text-amber-300">*Secondary Administrative Note (<em>Valor apresentado</em>, 2016–2025 processing window):</strong> In TabNet SIA/SUS, only bromocriptine 2.5 mg returned monetary values (R$ 885,971.07, which may include 336 residual 2015 tablets; 74.7% in the Southeast), whereas all three pramipexole strengths returned no monetary record. Because CEAF medicines are financed through tripartite federal–state mechanisms and centralized procurement frameworks [6], omitted monetary entries reflect an administrative reporting limitation rather than zero public cost.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE REGIONAL EQUITY CHART & SORTABLE TABLE -->
+    <section id="equity" class="scroll-mt-20 space-y-4">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-xl font-extrabold text-[#f5f3ff]">4. Regional Equity: Access vs. In-Hospital Lethality</h2>
+          <p class="text-xs text-[#cbd5e1] sm:text-sm">
+            SIH/SUS ICD-10 G20 (2016–2025, 5 residual 2015 deaths excluded) [13] paired ecologically with SIA/SUS Subgroup 0604 (strictly 2016–2025 by year of attendance) [14]
+          </p>
+        </div>
+        <!-- Metric Toggle -->
+        <div class="no-print inline-flex rounded-lg border border-[#3b2366] bg-[#110922] p-1 text-xs font-semibold">
+          <button id="btn-eq-mg" onclick="setEquityMetric('mg')" class="rounded-md bg-[#7e22ce] px-3 py-1.5 text-white transition">
+            Active Pramipexole (mg/hosp.)
+          </button>
+          <button id="btn-eq-tab" onclick="setEquityMetric('tab')" class="rounded-md px-3 py-1.5 text-[#cbd5e1] hover:text-white transition">
+            Tablets per Hosp. (tab./hosp.)
+          </button>
+        </div>
+      </div>
+
+      <div class="card p-4 sm:p-6 space-y-5">
+        <!-- Interactive Dual-Axis SVG Chart -->
+        <div id="equity-chart-container" class="w-full overflow-x-auto"></div>
+        <p class="text-[11px] leading-relaxed text-[#cbd5e1]">
+          <strong class="text-[#d8b4fe]">Figure 2.</strong> Regional active pramipexole per hospitalization and CFR by macro-region, strictly 2016–2025 (SIH/SUS ICD-10 G20 [13]; SIA/SUS Subgroup 0604 [14]). Total active pramipexole mass: 188,078,220 mg.
+        </p>
+
+        <!-- Search & Stat Note -->
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="text-xs text-[#cbd5e1]">
+            <span class="font-mono text-[#c084fc]">X&sup2; = 11.53, df = 4, p = 0.0212</span> &middot;
+            Pooled SE/S reference: <strong class="text-white">28,460 tab./hosp.</strong>, <strong class="text-white">15,950 mg/hosp.</strong>, <strong class="text-white">5.57% CFR</strong> (North: &minus;28.4% tab./hosp., &minus;22.2% mg/hosp.)
+          </div>
+          <input
+            type="text"
+            id="region-search"
+            oninput="renderTable3()"
+            placeholder="Filter region..."
+            class="no-print w-full rounded-lg border border-[#3b2366] bg-[#110922] px-3 py-1.5 text-xs text-white placeholder-[#94a3b8] focus:border-[#a855f7] focus:outline-none sm:w-52"
+          />
+        </div>
+
+        <!-- Sortable Table 3 -->
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left text-xs">
+            <thead>
+              <tr class="border-b border-[#3b2366] bg-[#1f113d] text-[#d8b4fe]">
+                <th class="sortable px-3 py-2.5 font-semibold" onclick="sortTable3('region')">Region <span id="t3-sort-region" class="text-[10px]"></span></th>
+                <th class="sortable px-3 py-2.5 text-right font-semibold" onclick="sortTable3('hosp')">Hosp. (n) <span id="t3-sort-hosp" class="text-[10px]"></span></th>
+                <th class="sortable px-3 py-2.5 text-right font-semibold" onclick="sortTable3('deaths')">Deaths <span id="t3-sort-deaths" class="text-[10px]"></span></th>
+                <th class="sortable px-3 py-2.5 font-semibold" onclick="sortTable3('cfr')">CFR % (95% CI) <span id="t3-sort-cfr" class="text-[10px]"></span></th>
+                <th class="sortable px-3 py-2.5 text-right font-semibold" onclick="sortTable3('pramTab')">Pram. Tab. (%) <span id="t3-sort-pramTab" class="text-[10px]"></span></th>
+                <th class="sortable px-3 py-2.5 text-right font-semibold" onclick="sortTable3('bromoTab')">Bromo. Tab. <span id="t3-sort-bromoTab" class="text-[10px]"></span></th>
+                <th class="sortable px-3 py-2.5 text-right font-semibold" onclick="sortTable3('tabPerHosp')">Tab./Hosp. <span id="t3-sort-tabPerHosp" class="text-[10px]"></span></th>
+                <th class="sortable px-3 py-2.5 text-right font-semibold" onclick="sortTable3('mgPerHosp')">mg/Hosp. <span id="t3-sort-mgPerHosp" class="text-[10px]"></span></th>
+              </tr>
+            </thead>
+            <tbody id="table3-body" class="divide-y divide-[#3b2366]/60"></tbody>
+            <tfoot class="border-t-2 border-[#a855f7]/60 bg-[#271347] font-bold text-white">
+              <tr>
+                <td class="px-3 py-2.5">Brazil (Total)</td>
+                <td class="px-3 py-2.5 text-right font-mono">11,641</td>
+                <td class="px-3 py-2.5 text-right font-mono">692</td>
+                <td class="px-3 py-2.5 font-mono">5.94% <span class="text-[#cbd5e1] font-normal">(5.52–6.39)</span></td>
+                <td class="px-3 py-2.5 text-right font-mono">329,352,318 <span class="text-[#c084fc] font-normal">(99.83%)</span></td>
+                <td class="px-3 py-2.5 text-right font-mono">549,296</td>
+                <td class="px-3 py-2.5 text-right font-mono">28,340</td>
+                <td class="px-3 py-2.5 text-right font-mono">16,157</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SCOPE BOUNDARIES, NEXT STEP & REFERENCES -->
+    <section id="verdict" class="scroll-mt-20 space-y-4">
+      <h2 class="text-xl font-extrabold text-[#f5f3ff]">5. Scope Boundaries, Next Step &amp; References (Vancouver)</h2>
+
+      <!-- Collapsible Scope Boundaries -->
+      <details open class="card p-4 sm:p-5">
+        <summary class="cursor-pointer text-sm font-bold text-[#d8b4fe] select-none">
+          Scope Boundaries &amp; Limitations (Click to toggle)
+        </summary>
+        <div class="mt-3 grid gap-3 text-xs leading-relaxed text-[#cbd5e1] sm:grid-cols-3">
+          <div class="rounded-lg border border-[#3b2366] bg-[#110922] p-3">
+            <strong class="block text-white mb-1">Sparse NMA Benchmark</strong>
+            7 RCTs (1–2 per edge); cabergoline connects to Placebo solely via bromocriptine; curated dataset [7] omits dosing, follow-up, adverse events, and risk-of-bias scores.
+          </div>
+          <div class="rounded-lg border border-[#3b2366] bg-[#110922] p-3">
+            <strong class="block text-white mb-1">Ecological SUS Design (n = 5)</strong>
+            SIH/SUS [13] counts admission events (ICD-10 G20), unadjusted for age or comorbidities. With 5 macro-regions, pairings with CFR are descriptive, not causal.
+          </div>
+          <div class="rounded-lg border border-[#3b2366] bg-[#110922] p-3">
+            <strong class="block text-white mb-1">SIA/SUS Reporting Scope</strong>
+            No ICD-10 G20 filter on outpatient tables [14]; excludes private sector and carries a 6-month provisional lag in 2025. Non-capture of basic-component therapies (such as levodopa) dispensed outside CEAF/APAC is a shared structural limitation of SUS administrative datasets [5], underscoring the need for improved primary–specialized data integration.
+          </div>
+        </div>
+      </details>
+
+      <!-- Next Step -->
+      <div class="card-alt p-4 sm:p-5 text-xs sm:text-sm text-[#cbd5e1]">
+        <strong class="text-[#c084fc]">Next Step:</strong> Link SIH/SUS inpatient records with patient-level <strong class="text-white">SIA-AM (APAC-M) microdata</strong> restricted to ICD-10 G20, incorporating primary-care levodopa and centralized federal procurement prices, to evaluate individual treatment pathways, resource allocation, and clinical outcomes.
+      </div>
+
+      <!-- Full Vancouver References [1]–[14] -->
+      <div class="card p-4 sm:p-5">
+        <div class="space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#c084fc]">References (Vancouver [1]–[14])</div>
+          <ol class="list-decimal pl-5 space-y-1.5 text-[11px] leading-relaxed text-[#cbd5e1] marker:font-bold marker:text-[#d8b4fe]">
+            <li>Vasconcellos PRO, Rizzotto MLF, Taglietti M. Hospitalization and mortality from Parkinson's disease in Brazil from 2008 to 2020. <em>Saude Debate</em>. 2023;47(137):196–206. doi:10.1590/0103-1104202313714I</li>
+            <li>Brasil. Ministério da Saúde, Secretaria de Atenção Especializada à Saúde (SAES), Secretaria de Ciência, Tecnologia e Inovação e do Complexo Econômico-Industrial da Saúde (SECTICS). <em>Portaria Conjunta SAES/SECTICS nº 16, de 1 de agosto de 2025: aprova o Protocolo Clínico e Diretrizes Terapêuticas da Doença de Parkinson</em>. Brasília: Ministério da Saúde; 2025. Available from: <a href="https://www.gov.br/saude/pt-br/assuntos/pcdt/d/doenca-de-parkinson" target="_blank" rel="noopener noreferrer" class="text-[#c084fc] hover:text-white underline decoration-[#a855f7]/50 underline-offset-2">https://www.gov.br/saude/pt-br/assuntos/pcdt/d/doenca-de-parkinson</a></li>
+            <li>Millan MJ, Maiofiss L, Cussac D, Audinot V, Boutin JA, Newman-Tancredi A. Differential actions of antiparkinson agents at multiple classes of monoaminergic receptor. I. A multivariate analysis of the binding profiles of 14 drugs at 21 native and cloned human receptor subtypes. <em>J Pharmacol Exp Ther</em>. 2002;303(2):791–804. doi:10.1124/jpet.102.039867</li>
+            <li>Ruan X, Lin F, Wu D, Chen L, Weng H, Yu J, et al. Comparative efficacy and safety of dopamine agonists in advanced Parkinson's disease with motor fluctuations: a systematic review and network meta-analysis of double-blind randomized controlled trials. <em>Front Neurosci</em>. 2021;15:728083. doi:10.3389/fnins.2021.728083</li>
+            <li>Chehin AB, Abrahão LR, Fuga MAM, Almeida ABM, Santos AC, Parmera JB. Demographics, treatment patterns, and healthcare resource utilization in Parkinson's disease: a real-world data study using a claims database. <em>Arq Neuropsiquiatr</em>. 2026;84(1):s00451814375. doi:10.1055/s-0045-1814375</li>
+            <li>Rover MRM, Faraco EB, Vargas-Peláez CM, Colussi CF, Storpirtis S, Farias MR, et al. Acesso a medicamentos de alto preço: desigualdades na organização e resultados entre estados brasileiros. <em>Cienc Saude Colet</em>. 2021;26(11). doi:10.1590/1413-812320212611.27402020</li>
+            <li>Caceres Rossi R. <em>NeuroDataSets: A comprehensive collection of neuroscience and brain-related datasets</em>. Version 0.3.1 [R package; <code>parkinsons_dopamine_list</code>]. GitHub; 2026. Available from: <a href="https://github.com/lightbluetitan/neurodatasets" target="_blank" rel="noopener noreferrer" class="text-[#c084fc] hover:text-white underline decoration-[#a855f7]/50 underline-offset-2">https://github.com/lightbluetitan/neurodatasets</a></li>
+            <li>Viechtbauer W. Conducting meta-analyses in R with the metafor package. <em>J Stat Softw</em>. 2010;36(3):1–48.</li>
+            <li>Franchini AJ, Dias S, Ades AE, Jansen JP, Welton NJ. Accounting for correlation in network meta-analysis with multi-arm trials. <em>Res Synth Methods</em>. 2012;3(2):142–160.</li>
+            <li>Dias S, Sutton AJ, Ades AE, Welton NJ. Evidence synthesis for decision making 1: introduction. <em>Med Decis Making</em>. 2013;33(5):597–606.</li>
+            <li>R&uuml;cker G, Schwarzer G. Ranking treatments in frequentist network meta-analysis works without resampling methods. <em>BMC Med Res Methodol</em>. 2015;15:58.</li>
+            <li>Dias S, Welton NJ, Caldwell DM, Ades AE. Checking consistency in mixed treatment comparison meta-analysis. <em>Stat Med</em>. 2010;29(7–8):932–944.</li>
+            <li>Ministério da Saúde (BR), DATASUS/TabNet. <em>Sistema de Informações Hospitalares do SUS (SIH/SUS): Morbidade Hospitalar, CID-10 G20, 2016–2025</em> [excluding 5 residual 2015 deaths]. Brasília: Ministério da Saúde; 2025.</li>
+            <li>Ministério da Saúde (BR), DATASUS/TabNet. <em>Sistema de Informações Ambulatoriais do SUS (SIA/SUS): Produção Ambulatorial — Subgrupo 0604 (CEAF: 4 tracked dopamine agonist preparations), Quantidade Aprovada por ano de atendimento (2016–2025) e Valor Apresentado por janela de processamento (2016–2025)</em>. Brasília: Ministério da Saúde; 2025. Available from: <a href="https://datasus.saude.gov.br/acesso-a-informacao/producao-ambulatorial-sia-sus/" target="_blank" rel="noopener noreferrer" class="text-[#c084fc] hover:text-white underline decoration-[#a855f7]/50 underline-offset-2">https://datasus.saude.gov.br/acesso-a-informacao/producao-ambulatorial-sia-sus/</a></li>
+          </ol>
+          <div class="no-print flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="copyFullReferences()" class="rounded-lg border border-[#3b2366] bg-[#1f113d] px-3 py-1.5 text-[11px] font-semibold text-[#e9d5ff] hover:border-[#a855f7] hover:text-white transition">
+              Copy [1]–[14]
+            </button>
+            <span id="ref-action-status" class="text-[11px] text-[#c084fc]" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Compact Footer -->
+  <footer class="mt-6 border-t border-[#3b2366] bg-[#110922]">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-4 py-6 text-xs text-[#94a3b8] sm:flex-row sm:items-center sm:px-6">
+      <div>
+        <strong class="text-[#f5f3ff]">Letícia Emanuelle Rabelo Cruz</strong> (Universidade Tiradentes) &middot; NeuroQuest 2026
+      </div>
+      <a href="https://github.com/leticiarabeloc/neuroquest-parkinsons" target="_blank" rel="noopener noreferrer" class="text-[#c084fc] hover:text-white transition">
+        github.com/leticiarabeloc/neuroquest-parkinsons
+      </a>
     </div>
+  </footer>
 
-    <div class="card">
-      <h2>Statistical Methodology &amp; Limitations</h2>
-      <table>
-        <tr><th style="width:210px;">Dataset</th><td><code>NeuroDataSets::parkinsons_dopamine_list</code> (R package v0.3.1): 7 randomized controlled trials, 5 treatments, 15 arms, 8 relative contrasts.</td></tr>
-        <tr><th>NMA Model</th><td>Multivariate contrast-based Network Meta-Analysis via <code>metafor::rma.mv()</code>. Fixed-effect (<code>method = "FE"</code>) and random-effects (<code>method = "REML"</code>, common <em>&tau;&sup2;</em>, multi-arm <em>&rho;</em> = 0.5). Exact covariance <code>Var(Placebo)</code> applied to 3-arm Study 3.</td></tr>
-        <tr><th>Ranking</th><td>Analytical P-scores (R&uuml;cker &amp; Schwarzer, 2015) and Monte Carlo rankograms (20,000 draws from the multivariate normal contrast posterior, seed = 42).</td></tr>
-        <tr><th>Consistency</th><td>Global Cochran's <em>Q</em> and <em>I&sup2;</em> plus edge-level back-calculation node-splitting (Dias et al., 2010) comparing direct vs. indirect estimates.</td></tr>
-        <tr><th>Limitations</th><td>Small network (7 studies total; only 1&ndash;2 trials per edge). Cabergoline has <strong>no direct placebo arm</strong> and relies solely on Bromocriptine as a bridge. Arm-level safety/adverse-event outcomes and study-level dosing/duration covariates are not included in this dataset.</td></tr>
-      </table>
-    </div>
+  <!-- Shared Tooltip Element -->
+  <div id="chart-tooltip"></div>
 
-    <div class="card">
-      <h2>References</h2>
-      <ul style="padding-left:20px; font-size:13px; color:#334155; display:grid; gap:6px;">
-        <li>Caceres Rossi, R. (2026). <em>NeuroDataSets: A Comprehensive Collection of Neuroscience and Brain-Related Datasets</em> (v0.3.1). <a href="https://github.com/lightbluetitan/neurodatasets" target="_blank" style="color:var(--blue);">github.com/lightbluetitan/neurodatasets</a></li>
-        <li>R&uuml;cker, G., &amp; Schwarzer, G. (2015). Ranking treatments in frequentist network meta-analysis works without resampling methods. <em>BMC Medical Research Methodology</em>, 15, 58.</li>
-        <li>Dias, S., Welton, N. J., Caldwell, D. M., &amp; Ades, A. E. (2010). Checking consistency in mixed treatment comparison meta-analysis. <em>Statistics in Medicine</em>, 29(7&ndash;8), 932&ndash;944.</li>
-        <li>Viechtbauer, W. (2010). Conducting meta-analyses in R with the <code>metafor</code> package. <em>Journal of Statistical Software</em>, 36(3), 1&ndash;48.</li>
-        <li>Minist&eacute;rio da Sa&uacute;de do Brasil &mdash; DATASUS / TabNet (SIH/SUS, CID-10 G20, 2016&ndash;2025). Reproducible R scripts: <code>/home/antigravity/neuroquest_parkinsons/nma_analysis.R</code>.</li>
-      </ul>
-    </div>
-  </section>
-</main>
-
-<footer>
-  NeuroQuest 2026 &bull; Focused Network Meta-Analysis Dashboard &bull; Computed in R 4.3.3 (<code>metafor</code> + <code>NeuroDataSets</code>)
-</footer>
-
-<div class="tooltip" id="tooltip"></div>
-
-<script>
-(function() {
-  const treats = ["Placebo", "Pramipexole", "Ropinirole", "Bromocriptine", "Cabergoline"];
-
-  // Exact verified values from R data/nma_results.json
-  const league = {
-    "Placebo|Placebo": {diff:0,low:0,high:0,p:1},
-    "Placebo|Pramipexole": {diff:1.811,low:1.160,high:2.463,p:5.05e-8},
-    "Placebo|Ropinirole": {diff:0.478,low:-0.476,high:1.432,p:0.326},
-    "Placebo|Bromocriptine": {diff:0.524,low:-0.415,high:1.462,p:0.274},
-    "Placebo|Cabergoline": {diff:0.824,low:-0.200,high:1.847,p:0.115},
-
-    "Pramipexole|Placebo": {diff:-1.811,low:-2.463,high:-1.160,p:5.05e-8},
-    "Pramipexole|Pramipexole": {diff:0,low:0,high:0,p:1},
-    "Pramipexole|Ropinirole": {diff:-1.333,low:-2.397,high:-0.269,p:0.014},
-    "Pramipexole|Bromocriptine": {diff:-1.288,low:-2.312,high:-0.263,p:0.014},
-    "Pramipexole|Cabergoline": {diff:-0.988,low:-2.090,high:0.114,p:0.079},
-
-    "Ropinirole|Placebo": {diff:-0.478,low:-1.432,high:0.476,p:0.326},
-    "Ropinirole|Pramipexole": {diff:1.333,low:0.269,high:2.397,p:0.014},
-    "Ropinirole|Ropinirole": {diff:0,low:0,high:0,p:1},
-    "Ropinirole|Bromocriptine": {diff:0.045,low:-0.588,high:0.678,p:0.889},
-    "Ropinirole|Cabergoline": {diff:0.345,low:-0.409,high:1.099,p:0.369},
-
-    "Bromocriptine|Placebo": {diff:-0.524,low:-1.462,high:0.415,p:0.274},
-    "Bromocriptine|Pramipexole": {diff:1.288,low:0.263,high:2.312,p:0.014},
-    "Bromocriptine|Ropinirole": {diff:-0.045,low:-0.678,high:0.588,p:0.889},
-    "Bromocriptine|Bromocriptine": {diff:0,low:0,high:0,p:1},
-    "Bromocriptine|Cabergoline": {diff:0.300,low:-0.107,high:0.707,p:0.149},
-
-    "Cabergoline|Placebo": {diff:-0.824,low:-1.847,high:0.200,p:0.115},
-    "Cabergoline|Pramipexole": {diff:0.988,low:-0.114,high:2.090,p:0.079},
-    "Cabergoline|Ropinirole": {diff:-0.345,low:-1.099,high:0.409,p:0.369},
-    "Cabergoline|Bromocriptine": {diff:-0.300,low:-0.707,high:0.107,p:0.149},
-    "Cabergoline|Cabergoline": {diff:0,low:0,high:0,p:1}
-  };
-
-  const studyContrasts = [
-    {s:1, cmp:"Ropinirole", ref:"Placebo", type:"Placebo-controlled", yi:-0.31, se:0.668, lo:-1.62, hi:1.00},
-    {s:2, cmp:"Pramipexole", ref:"Placebo", type:"Placebo-controlled", yi:-1.70, se:0.382, lo:-2.45, hi:-0.95},
-    {s:3, cmp:"Pramipexole", ref:"Placebo", type:"3-arm trial (shared ref)", yi:-2.30, se:0.718, lo:-3.71, hi:-0.89},
-    {s:3, cmp:"Bromocriptine", ref:"Placebo", type:"3-arm trial (shared ref)", yi:-0.90, se:0.695, lo:-2.26, hi:0.46},
-    {s:4, cmp:"Bromocriptine", ref:"Ropinirole", type:"Head-to-head", yi:-0.35, se:0.442, lo:-1.22, hi:0.52},
-    {s:5, cmp:"Bromocriptine", ref:"Ropinirole", type:"Head-to-head", yi:0.55, se:0.555, lo:-0.54, hi:1.64},
-    {s:6, cmp:"Cabergoline", ref:"Bromocriptine", type:"Head-to-head (bridge)", yi:-0.30, se:0.274, lo:-0.84, hi:0.24},
-    {s:7, cmp:"Cabergoline", ref:"Bromocriptine", type:"Head-to-head (bridge)", yi:-0.30, se:0.320, lo:-0.93, hi:0.33}
-  ];
-
-  const pscores = [
-    {t:"Pramipexole", val:98.7, color:"#0f766e"},
-    {t:"Cabergoline", val:68.1, color:"#b45309"},
-    {t:"Bromocriptine", val:37.5, color:"#d97706"},
-    {t:"Ropinirole", val:36.8, color:"#2563eb"},
-    {t:"Placebo", val:8.9, color:"#64748b"}
-  ];
-
-  const rankProbs = [
-    {t:"Pramipexole", r:[95.9, 3.2, 0.6, 0.3, 0.0]},
-    {t:"Cabergoline", r:[3.8, 71.9, 17.8, 5.4, 1.1]},
-    {t:"Bromocriptine", r:[0.0, 4.2, 49.2, 38.4, 8.2]},
-    {t:"Ropinirole", r:[0.3, 16.5, 26.2, 44.6, 12.4]},
-    {t:"Placebo", r:[0.0, 4.2, 6.2, 11.3, 78.3]}
-  ];
-
-  const consistency = [
-    {cmp:"Ropinirole vs Placebo", k:1, d:-0.310, dse:0.668, ind:-0.668, indse:0.710, net:-0.478, nse:0.487, diff:0.358, z:0.367, p:0.7133},
-    {cmp:"Pramipexole vs Placebo", k:2, d:-1.833, dse:0.337, ind:-1.109, indse:1.941, net:-1.811, nse:0.332, diff:-0.724, z:-0.367, p:0.7133},
-    {cmp:"Bromocriptine vs Placebo", k:1, d:-0.900, dse:0.695, ind:-0.184, indse:0.660, net:-0.524, nse:0.479, diff:-0.716, z:-0.747, p:0.4553},
-    {cmp:"Bromocriptine vs Ropinirole", k:2, d:0.000, dse:0.346, ind:-0.359, indse:0.912, net:-0.045, nse:0.323, diff:0.358, z:0.367, p:0.7133},
-    {cmp:"Cabergoline vs Bromocriptine", k:2, d:-0.300, dse:0.208, ind:null, indse:null, net:-0.300, nse:0.208, diff:null, z:null, p:null}
-  ];
-
-  const tip = document.getElementById("tooltip");
-  function showTip(evt, html) {
-    tip.innerHTML = html;
-    tip.style.opacity = "1";
-    const x = Math.min(evt.clientX + 14, window.innerWidth - 270);
-    const y = Math.min(evt.clientY - 10, window.innerHeight - 95);
-    tip.style.left = x + "px";
-    tip.style.top = y + "px";
-  }
-  function hideTip() { tip.style.opacity = "0"; }
-
-  function el(tag, attrs, parent) {
-    const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
-    for (const k in attrs) n.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(n);
-    return n;
-  }
-  function fmtP(p) { return p < 0.001 ? "< 0.001" : p.toFixed(3); }
-
-  // === 1. EVIDENCE NETWORK GRAPH ===
-  function renderNetwork() {
-    const wrap = document.getElementById("network-graph");
-    const W = 490, H = 310;
-    const svg = el("svg", {viewBox:`0 0 ${W} ${H}`}, wrap);
-
-    const nodes = {
-      Placebo:       {x:165, y:100, r:28, color:"#64748b", info:"Placebo control (3 trials: Studies 1–3)"},
-      Pramipexole:   {x:75,  y:225, r:24, color:"#0f766e", info:"Non-ergot D2/D3 agonist (2 trials: Studies 2–3). P-score: 98.7%"},
-      Ropinirole:    {x:255, y:225, r:24, color:"#0f766e", info:"Non-ergot D2/D3 agonist (3 trials: Studies 1, 4, 5). P-score: 36.8%"},
-      Bromocriptine: {x:315, y:100, r:27, color:"#b45309", info:"Ergot D2 agonist (5 trials: Studies 3–7). Bridge to Cabergoline."},
-      Cabergoline:   {x:435, y:100, r:22, color:"#b45309", info:"Ergot D2 agonist (2 trials: Studies 6–7). Indirect-only vs. Placebo!"}
-    };
-
-    const edges = [
-      {a:"Placebo", b:"Pramipexole", w:2, label:"2 (S2,S3)"},
-      {a:"Placebo", b:"Ropinirole", w:1, label:"1 (S1)"},
-      {a:"Placebo", b:"Bromocriptine", w:1, label:"1 (S3)"},
-      {a:"Pramipexole", b:"Bromocriptine", w:1, label:"1 (S3)"},
-      {a:"Ropinirole", b:"Bromocriptine", w:2, label:"2 (S4,S5)"},
-      {a:"Bromocriptine", b:"Cabergoline", w:2, label:"2 (S6,S7)", bridge:true}
+  <!-- Application Data & Interactivity -->
+  <script>
+    // -------------------- DATA --------------------
+    const NMA_DATA = [
+      { name: 'Pramipexole', drugClass: 'Non-ergot D2/D3', est: -1.81, lo: -2.46, hi: -1.16, pScore: 98.7, r1: 95.9, r2: 3.2, r5: 0.0, color: '#c084fc', ref: false },
+      { name: 'Cabergoline*', drugClass: 'Ergot D2 (indirect bridge)', est: -0.82, lo: -1.85, hi: 0.20, pScore: 68.1, r1: 3.8, r2: 71.9, r5: 1.1, color: '#a78bfa', ref: false },
+      { name: 'Bromocriptine', drugClass: 'Ergot D2', est: -0.52, lo: -1.46, hi: 0.41, pScore: 37.5, r1: 0.0, r2: 4.2, r5: 8.2, color: '#818cf8', ref: false },
+      { name: 'Ropinirole', drugClass: 'Non-ergot D2/D3', est: -0.48, lo: -1.43, hi: 0.48, pScore: 36.8, r1: 0.3, r2: 16.5, r5: 12.4, color: '#60a5fa', ref: false },
+      { name: 'Placebo', drugClass: 'Control', est: 0.00, lo: 0.00, hi: 0.00, pScore: 8.9, r1: 0.0, r2: 4.2, r5: 78.3, color: '#64748b', ref: true }
     ];
 
-    // Indirect dashed arc Placebo -> Cabergoline
-    el("path", {
-      d: `M ${nodes.Placebo.x} ${nodes.Placebo.y - 28} Q 300 8 ${nodes.Cabergoline.x} ${nodes.Cabergoline.y - 22}`,
-      fill:"none", stroke:"#b45309", "stroke-width":1.6, "stroke-dasharray":"5,4", opacity:0.65
-    }, svg);
-    const arcTxt = el("text", {x:300, y:34, "text-anchor":"middle", "font-size":10, "font-weight":700, fill:"#b45309"}, svg);
-    arcTxt.textContent = "Indirect comparison only";
+    const TABLE2_DATA = [
+      { group: 'pramipexole', name: 'Pramipexole 0.25 mg (0604030053)', tablets: 161192570, share: 48.86, v2016: 15864137, v2025: 18578985, traj: '+17.11%', value: 'Unreported*', unreported: true },
+      { group: 'pramipexole', name: 'Pramipexole 1 mg (0604030061)', tablets: 144868696, share: 43.91, v2016: 14314406, v2025: 15488195, traj: '+8.20%', value: 'Unreported*', unreported: true },
+      { group: 'pramipexole', name: 'Pramipexole 0.125 mg (0604030045)', tablets: 23291052, share: 7.06, v2016: 1899795, v2025: 3275623, traj: '+72.42%', value: 'Unreported*', unreported: true },
+      { group: 'bromocriptine', name: 'Bromocriptine 2.5 mg (0604030010)', tablets: 549296, share: 0.17, v2016: 172963, v2025: 0, traj: '0 in 2023–2025', value: 'R$ 885,971.07', unreported: false }
+    ];
 
-    edges.forEach(e => {
-      const na = nodes[e.a], nb = nodes[e.b];
-      const line = el("line", {
-        x1:na.x, y1:na.y, x2:nb.x, y2:nb.y,
-        stroke: e.bridge ? "#b45309" : "#94a3b8",
-        "stroke-width": e.w === 2 ? 4.5 : 2.3,
-        style:"cursor:pointer"
-      }, svg);
-      line.addEventListener("mousemove", ev => showTip(ev, `<strong>${e.a} vs. ${e.b}</strong><br/>Direct studies: ${e.label}`));
-      line.addEventListener("mouseleave", hideTip);
+    // Strictly 2016–2025 by year of attendance (SIA/SUS) and admission/death (SIH/SUS)
+    const TABLE3_DATA = [
+      { region: 'North', hosp: 358, deaths: 31, cfr: 8.66, ci: '5.96–12.07', pramTab: 7293799, pramShare: '100.0%', bromoTab: 60, tabPerHosp: 20374, mgPerHosp: 12404, highlight: true },
+      { region: 'Northeast', hosp: 1729, deaths: 123, cfr: 7.11, ci: '5.95–8.43', pramTab: 48283169, pramShare: '99.96%', bromoTab: 17747, tabPerHosp: 27936, mgPerHosp: 16301, highlight: false },
+      { region: 'Southeast', hosp: 6120, deaths: 341, cfr: 5.57, ci: '5.01–6.18', pramTab: 173707591, pramShare: '99.76%', bromoTab: 413885, tabPerHosp: 28451, mgPerHosp: 15345, highlight: false },
+      { region: 'South', hosp: 2836, deaths: 158, cfr: 5.57, ci: '4.76–6.48', pramTab: 80683439, pramShare: '99.90%', bromoTab: 82016, tabPerHosp: 28479, mgPerHosp: 17256, highlight: false },
+      { region: 'Central-West', hosp: 598, deaths: 39, cfr: 6.52, ci: '4.68–8.81', pramTab: 19384320, pramShare: '99.82%', bromoTab: 35588, tabPerHosp: 32475, mgPerHosp: 21075, highlight: false }
+    ];
 
-      const mx = (na.x + nb.x)/2, my = (na.y + nb.y)/2;
-      const bg = el("rect", {x:mx-24, y:my-9, width:48, height:16, rx:4, fill:"#fff", stroke:"#e2e8f0"}, svg);
-      const t = el("text", {x:mx, y:my+2.5, "text-anchor":"middle", "font-size":9, "font-weight":700, fill:"#334155"}, svg);
-      t.textContent = e.label;
-      bg.style.pointerEvents = "none";
-      t.style.pointerEvents = "none";
-    });
+    // -------------------- TOOLTIP HELPERS --------------------
+    const tooltip = document.getElementById('chart-tooltip');
 
-    Object.entries(nodes).forEach(([name, nd]) => {
-      const g = el("g", {style:"cursor:pointer"}, svg);
-      el("circle", {cx:nd.x, cy:nd.y, r:nd.r, fill:nd.color, stroke:"#fff", "stroke-width":2.5}, g);
-      const short = name === "Bromocriptine" ? "Bromo." : name === "Cabergoline" ? "Caberg." : name === "Pramipexole" ? "Prami." : name === "Ropinirole" ? "Ropin." : "Placebo";
-      const tx = el("text", {x:nd.x, y:nd.y+4, "text-anchor":"middle", "font-size":10, "font-weight":700, fill:"#fff"}, g);
-      tx.textContent = short;
-      const full = el("text", {x:nd.x, y:nd.y+nd.r+14, "text-anchor":"middle", "font-size":10.5, "font-weight":700, fill:"#1e293b"}, g);
-      full.textContent = name;
-      g.addEventListener("mousemove", ev => showTip(ev, `<strong>${name}</strong><br/>${nd.info}`));
-      g.addEventListener("mouseleave", hideTip);
-    });
-  }
+    function showTooltip(evt, html) {
+      tooltip.innerHTML = html;
+      tooltip.style.opacity = '1';
+      moveTooltip(evt);
+    }
 
-  // === 2. DYNAMIC NMA FOREST PLOT ===
-  function renderForest(ref) {
-    const wrap = document.getElementById("nma-forest");
-    wrap.innerHTML = "";
-    document.getElementById("forest-title").textContent = "NMA Forest Plot vs. " + ref;
+    function moveTooltip(evt) {
+      const pad = 14;
+      const w = tooltip.offsetWidth || 220;
+      const h = tooltip.offsetHeight || 100;
+      let left = evt.clientX + pad;
+      let top = evt.clientY - h / 2;
+      if (left + w > window.innerWidth - 10) left = evt.clientX - w - pad;
+      if (top < 10) top = 10;
+      if (top + h > window.innerHeight - 10) top = window.innerHeight - h - 10;
+      tooltip.style.left = left + 'px';
+      tooltip.style.top = top + 'px';
+    }
 
-    const rows = treats.filter(t => t !== ref).map(t => {
-      const e = league[t + "|" + ref];
-      return {t, diff:e.diff, low:e.low, high:e.high, p:e.p};
-    }).sort((a,b) => a.diff - b.diff);
+    function hideTooltip() {
+      tooltip.style.opacity = '0';
+    }
 
-    const W = 490, H = 260, ml = 112, mr = 24, mt = 18, mb = 36;
-    const pw = W - ml - mr, ph = H - mt - mb;
-    const minX = -2.8, maxX = 2.8;
-    const x = v => ml + ((v - minX) / (maxX - minX)) * pw;
-    const svg = el("svg", {viewBox:`0 0 ${W} ${H}`}, wrap);
+    // -------------------- SECTION 2: NMA CHARTS --------------------
+    let currentNmaView = 'forest';
 
-    [-2,-1,0,1,2].forEach(v => {
-      el("line", {x1:x(v), x2:x(v), y1:mt, y2:mt+ph, stroke:v===0?"#334155":"#e2e8f0", "stroke-dasharray":v===0?"5,4":""}, svg);
-      const lb = el("text", {x:x(v), y:H-12, "text-anchor":"middle", "font-size":11, fill:"#64748b"}, svg);
-      lb.textContent = v;
-    });
-    const fl = el("text", {x:x(-1.4), y:mt-4, "text-anchor":"middle", "font-size":9.5, "font-weight":700, fill:"#15803d"}, svg);
-    fl.textContent = "← Favors drug";
-    const fr = el("text", {x:x(1.4), y:mt-4, "text-anchor":"middle", "font-size":9.5, "font-weight":700, fill:"#b91c1c"}, svg);
-    fr.textContent = "Favors " + ref + " →";
+    function setNmaView(view) {
+      currentNmaView = view;
+      const btnF = document.getElementById('btn-nma-forest');
+      const btnR = document.getElementById('btn-nma-rank');
+      if (view === 'forest') {
+        btnF.className = 'rounded-md bg-[#7e22ce] px-3 py-1.5 text-white transition';
+        btnR.className = 'rounded-md px-3 py-1.5 text-[#cbd5e1] hover:text-white transition';
+        renderForestPlot();
+      } else {
+        btnR.className = 'rounded-md bg-[#7e22ce] px-3 py-1.5 text-white transition';
+        btnF.className = 'rounded-md px-3 py-1.5 text-[#cbd5e1] hover:text-white transition';
+        renderRankPlot();
+      }
+    }
 
-    const step = ph / rows.length;
-    rows.forEach((d, i) => {
-      const y = mt + step * (i + 0.5);
-      const sig = d.p < 0.05;
-      const col = sig ? (d.diff < 0 ? "#15803d" : "#b91c1c") : "#64748b";
-      const lbl = el("text", {x:ml-10, y:y+4, "text-anchor":"end", "font-size":12, "font-weight":700, fill:"#1e293b"}, svg);
-      lbl.textContent = d.t;
+    function renderForestPlot() {
+      const drugs = NMA_DATA.filter(d => !d.ref);
+      const W = 720, H = 250;
+      const padL = 148, padR = 30, padT = 34, padB = 42;
+      const xMin = -2.65, xMax = 0.65;
+      const sx = v => padL + ((v - xMin) / (xMax - xMin)) * (W - padL - padR);
+      const step = (H - padT - padB) / drugs.length;
+      const ticks = [-2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5];
 
-      el("line", {x1:x(d.low), x2:x(d.high), y1:y, y2:y, stroke:col, "stroke-width":2.6}, svg);
-      el("line", {x1:x(d.low), x2:x(d.low), y1:y-5, y2:y+5, stroke:col, "stroke-width":2}, svg);
-      el("line", {x1:x(d.high), x2:x(d.high), y1:y-5, y2:y+5, stroke:col, "stroke-width":2}, svg);
-      const dot = el("circle", {cx:x(d.diff), cy:y, r:5.5, fill:col, style:"cursor:pointer"}, svg);
-      dot.addEventListener("mousemove", ev => showTip(ev, `<strong>${d.t} vs. ${ref}</strong><br/>Mean Diff: ${d.diff.toFixed(2)}<br/>95% CI: [${d.low.toFixed(2)}, ${d.high.toFixed(2)}]<br/>p = ${fmtP(d.p)}`));
-      dot.addEventListener("mouseleave", hideTip);
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Interactive NMA Forest Plot">
+        <rect class="chart-bg" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#110922" stroke="#3b2366" stroke-width="1"/>
+        <text x="${W/2}" y="20" text-anchor="middle" fill="#e9d5ff" font-size="13" font-weight="700">Dopamine Agonist Efficacy vs. Placebo (Hover points for details)</text>`;
 
-      const vt = el("text", {x:x(d.diff), y:y-9, "text-anchor":"middle", "font-size":10, "font-weight":700, fill:col}, svg);
-      vt.textContent = d.diff.toFixed(2);
-    });
-  }
+      ticks.forEach(t => {
+        const tx = sx(t).toFixed(1);
+        const isZero = Math.abs(t) < 1e-9;
+        svg += `<line x1="${tx}" y1="${padT}" x2="${tx}" y2="${H - padB}" stroke="${isZero ? '#d8b4fe' : '#2e1a4a'}" stroke-width="${isZero ? 1.5 : 1}" ${isZero ? 'stroke-dasharray="5,4"' : ''}/>`;
+        svg += `<text x="${tx}" y="${H - padB + 16}" text-anchor="middle" fill="#a78bfa" font-size="10.5">${t.toFixed(1)}</text>`;
+      });
 
-  // === 3. STUDY TABLE ===
-  function renderStudyTable() {
-    const tb = document.getElementById("study-table-body");
-    studyContrasts.forEach(c => {
-      const tr = document.createElement("tr");
-      const badgeCls = c.type.includes("3-arm") ? "pill-teal" : c.type.includes("bridge") ? "pill-amber" : "pill-slate";
-      tr.innerHTML = `
-        <td><strong>Study ${c.s}</strong></td>
-        <td><strong>${c.cmp}</strong> vs. ${c.ref}</td>
-        <td><span class="pill ${badgeCls}">${c.type}</span></td>
-        <td>${c.yi.toFixed(2)}</td>
-        <td>${c.se.toFixed(3)}</td>
-        <td>[${c.lo.toFixed(2)}, ${c.hi.toFixed(2)}]</td>
-      `;
-      tb.appendChild(tr);
-    });
-  }
+      svg += `<text x="${(padL + W - padR)/2}" y="${H - 9}" text-anchor="middle" fill="#c4b5fd" font-size="10.5">Mean Off-Time Difference vs. Placebo (More Negative = Greater Reduction)</text>`;
 
-  // === 4. LEAGUE TABLE ===
-  function renderLeague() {
-    const tbl = document.getElementById("league-table");
-    const thead = document.createElement("thead");
-    thead.innerHTML = `<tr><th>Row \\ Column</th>${treats.map(t => `<th>${t}</th>`).join("")}</tr>`;
-    tbl.appendChild(thead);
+      drugs.forEach((d, i) => {
+        const cy = (padT + step * (i + 0.5)).toFixed(1);
+        const xLo = sx(d.lo).toFixed(1);
+        const xHi = sx(d.hi).toFixed(1);
+        const xEst = sx(d.est).toFixed(1);
+        const tip = `<strong>${d.name}</strong><br/>Class: ${d.drugClass}<br/>Effect: ${d.est.toFixed(2)} [${d.lo.toFixed(2)}, ${d.hi.toFixed(2)}]<br/>P-score: ${d.pScore.toFixed(1)}%<br/>P(Rank 1): ${d.r1.toFixed(1)}% &middot; P(Rank 2): ${d.r2.toFixed(1)}% &middot; P(Rank 5): ${d.r5.toFixed(1)}%`;
+        const safeTip = tip.replace(/"/g, '&quot;');
 
-    const tbody = document.createElement("tbody");
-    treats.forEach(r => {
-      const tr = document.createElement("tr");
-      const th = document.createElement("th");
-      th.textContent = r;
-      tr.appendChild(th);
-      treats.forEach(c => {
-        const td = document.createElement("td");
-        if (r === c) {
-          td.className = "league-diag";
-          td.textContent = r;
+        svg += `<g class="cursor-pointer" onmouseenter="showTooltip(event, '${safeTip}')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
+          <rect x="8" y="${cy - 22}" width="${W - 16}" height="44" rx="6" fill="transparent" />
+          <text x="${padL - 12}" y="${Number(cy) - 3}" text-anchor="end" fill="#f5f3ff" font-size="12" font-weight="700">${d.name}</text>
+          <text x="${padL - 12}" y="${Number(cy) + 12}" text-anchor="end" fill="#a78bfa" font-size="9.5">P-score ${d.pScore.toFixed(1)}%</text>
+          <line x1="${xLo}" y1="${cy}" x2="${xHi}" y2="${cy}" stroke="${d.color}" stroke-width="3" stroke-linecap="round"/>
+          <line x1="${xLo}" y1="${Number(cy)-6}" x2="${xLo}" y2="${Number(cy)+6}" stroke="${d.color}" stroke-width="2.2"/>
+          <line x1="${xHi}" y1="${Number(cy)-6}" x2="${xHi}" y2="${Number(cy)+6}" stroke="${d.color}" stroke-width="2.2"/>
+          <circle cx="${xEst}" cy="${cy}" r="6" fill="${d.color}" stroke="#0b0616" stroke-width="1.6"/>
+          <text x="${xEst}" y="${Number(cy) - 11}" text-anchor="middle" fill="#f5f3ff" font-size="9.8" font-weight="600">${d.est.toFixed(2)} [${d.lo.toFixed(2)}, ${d.hi.toFixed(2)}]</text>
+        </g>`;
+      });
+
+      svg += `</svg>`;
+      document.getElementById('nma-chart-container').innerHTML = svg;
+    }
+
+    function renderRankPlot() {
+      const W = 720, H = 260;
+      const padL = 132, padR = 46, padT = 38, padB = 30;
+      const plotW = W - padL - padR;
+      const step = (H - padT - padB) / NMA_DATA.length;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="NMA Rank Probabilities">
+        <rect class="chart-bg" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#110922" stroke="#3b2366" stroke-width="1"/>
+        <text x="${W/2}" y="20" text-anchor="middle" fill="#e9d5ff" font-size="13" font-weight="700">P-score &amp; Posterior Rank Probabilities (%)</text>`;
+
+      [0, 25, 50, 75, 100].forEach(t => {
+        const gx = (padL + (t / 100) * plotW).toFixed(1);
+        svg += `<line x1="${gx}" y1="${padT}" x2="${gx}" y2="${H - padB}" stroke="#2e1a4a" stroke-width="1"/>`;
+        svg += `<text x="${gx}" y="${H - padB + 15}" text-anchor="middle" fill="#a78bfa" font-size="10">${t}%</text>`;
+      });
+
+      NMA_DATA.forEach((d, i) => {
+        const cy = padT + step * (i + 0.5);
+        const barW = (d.pScore / 100) * plotW;
+        const tip = `<strong>${d.name}</strong><br/>P-score: ${d.pScore.toFixed(1)}%<br/>P(Rank 1): ${d.r1.toFixed(1)}%<br/>P(Rank 2): ${d.r2.toFixed(1)}%<br/>P(Rank 5): ${d.r5.toFixed(1)}%`;
+        const safeTip = tip.replace(/"/g, '&quot;');
+
+        svg += `<g class="cursor-pointer" onmouseenter="showTooltip(event, '${safeTip}')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
+          <text x="${padL - 10}" y="${cy + 4}" text-anchor="end" fill="#f5f3ff" font-size="11.5" font-weight="700">${d.name}</text>
+          <rect x="${padL}" y="${cy - 11}" width="${plotW}" height="22" rx="4" fill="#180d30" stroke="#3b2366" stroke-width="0.6"/>
+          <rect x="${padL}" y="${cy - 11}" width="${barW.toFixed(1)}" height="22" rx="4" fill="${d.color}"/>
+          <text x="${padL + barW + 6}" y="${cy + 4}" fill="#e9d5ff" font-size="10.5" font-weight="700">${d.pScore.toFixed(1)}%</text>
+        </g>`;
+      });
+
+      svg += `</svg>`;
+      document.getElementById('nma-chart-container').innerHTML = svg;
+    }
+
+    function renderNmaTable() {
+      const tbody = document.getElementById('nma-table-body');
+      tbody.innerHTML = NMA_DATA.map(d => `
+        <tr class="hover:bg-[#1f113d]/60 transition">
+          <td class="px-3 py-2 font-semibold text-white whitespace-nowrap">${d.name}</td>
+          <td class="px-3 py-2 text-[#cbd5e1] whitespace-nowrap">${d.drugClass}</td>
+          <td class="px-3 py-2 font-mono text-[#e9d5ff] whitespace-nowrap">${d.ref ? '0.00 (Ref)' : `${d.est.toFixed(2)} [${d.lo.toFixed(2)}, ${d.hi.toFixed(2)}]`}</td>
+          <td class="px-3 py-2 text-right font-mono font-bold text-[#c084fc]">${d.pScore.toFixed(1)}%</td>
+          <td class="px-3 py-2 text-right font-mono">${d.r1.toFixed(1)}%</td>
+          <td class="px-3 py-2 text-right font-mono">${d.r2.toFixed(1)}%</td>
+          <td class="px-3 py-2 text-right font-mono">${d.r5.toFixed(1)}%</td>
+        </tr>
+      `).join('');
+    }
+
+    // -------------------- SECTION 3: TABLE 2 (FORMULARY) --------------------
+    let t2Filter = 'all';
+    let t2Sort = { key: 'tablets', dir: -1 };
+
+    function filterTable2(group) {
+      t2Filter = group;
+      document.querySelectorAll('.t2-filter').forEach(btn => {
+        if (btn.dataset.t2filter === group) {
+          btn.className = 't2-filter rounded-lg border border-[#a855f7] bg-[#7e22ce] px-3 py-1.5 font-semibold text-white';
         } else {
-          const e = league[r + "|" + c];
-          const sig = e.p < 0.05;
-          td.className = sig ? (e.diff < 0 ? "cell-win" : "cell-lose") : "cell-ns";
-          td.innerHTML = `${e.diff.toFixed(2)}<span class="cell-ci">[${e.low.toFixed(2)}, ${e.high.toFixed(2)}]</span><span class="cell-ci">p ${e.p < 0.001 ? "&lt; 0.001" : "= " + e.p.toFixed(3)}</span>`;
-        }
-        tr.appendChild(td);
-      });
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody);
-  }
-
-  // === 5. P-SCORE CHART ===
-  function renderPscores() {
-    const wrap = document.getElementById("pscore-chart");
-    const W = 470, H = 250, ml = 115, mr = 50, mt = 14, mb = 32;
-    const pw = W - ml - mr, ph = H - mt - mb;
-    const svg = el("svg", {viewBox:`0 0 ${W} ${H}`}, wrap);
-    [0,25,50,75,100].forEach(v => {
-      const x = ml + (v/100)*pw;
-      el("line", {x1:x, x2:x, y1:mt, y2:mt+ph, stroke:"#e2e8f0"}, svg);
-      const lb = el("text", {x, y:H-10, "text-anchor":"middle", "font-size":10.5, fill:"#64748b"}, svg);
-      lb.textContent = v + "%";
-    });
-    const step = ph / pscores.length;
-    pscores.forEach((d, i) => {
-      const y = mt + step * (i + 0.5);
-      const bh = step * 0.58;
-      const lbl = el("text", {x:ml-10, y:y+4, "text-anchor":"end", "font-size":12, "font-weight":700, fill:"#1e293b"}, svg);
-      lbl.textContent = d.t;
-      const bar = el("rect", {x:ml, y:y-bh/2, width:(d.val/100)*pw, height:bh, rx:4, fill:d.color, style:"cursor:pointer"}, svg);
-      bar.addEventListener("mousemove", ev => showTip(ev, `<strong>${d.t}</strong><br/>P-score: ${d.val.toFixed(1)}%`));
-      bar.addEventListener("mouseleave", hideTip);
-      const vt = el("text", {x:ml + (d.val/100)*pw + 6, y:y+4, "font-size":11.5, "font-weight":700, fill:d.color}, svg);
-      vt.textContent = d.val.toFixed(1) + "%";
-    });
-  }
-
-  // === 6. RANKOGRAM ===
-  function renderRankogram() {
-    const wrap = document.getElementById("rankogram-chart");
-    const W = 470, H = 250, ml = 115, mr = 20, mt = 14, mb = 32;
-    const pw = W - ml - mr, ph = H - mt - mb;
-    const cols = ["#14532d","#0f766e","#38bdf8","#f59e0b","#94a3b8"];
-    const svg = el("svg", {viewBox:`0 0 ${W} ${H}`}, wrap);
-    [0,25,50,75,100].forEach(v => {
-      const x = ml + (v/100)*pw;
-      el("line", {x1:x, x2:x, y1:mt, y2:mt+ph, stroke:"#e2e8f0"}, svg);
-      const lb = el("text", {x, y:H-10, "text-anchor":"middle", "font-size":10.5, fill:"#64748b"}, svg);
-      lb.textContent = v + "%";
-    });
-    const step = ph / rankProbs.length;
-    rankProbs.forEach((d, i) => {
-      const y = mt + step * (i + 0.5);
-      const bh = step * 0.6;
-      const lbl = el("text", {x:ml-10, y:y+4, "text-anchor":"end", "font-size":12, "font-weight":700, fill:"#1e293b"}, svg);
-      lbl.textContent = d.t;
-      let acc = 0;
-      d.r.forEach((pct, ri) => {
-        if (pct > 0) {
-          const w = (pct/100)*pw;
-          const r = el("rect", {x:ml+acc, y:y-bh/2, width:w, height:bh, fill:cols[ri], style:"cursor:pointer"}, svg);
-          r.addEventListener("mousemove", ev => showTip(ev, `<strong>${d.t} — Rank ${ri+1}</strong><br/>Probability: ${pct.toFixed(1)}%`));
-          r.addEventListener("mouseleave", hideTip);
-          acc += w;
+          btn.className = 't2-filter rounded-lg border border-[#3b2366] bg-[#180d30] px-3 py-1.5 font-semibold text-[#cbd5e1] hover:text-white';
         }
       });
-    });
-  }
+      renderTable2();
+    }
 
-  // === 7. CONSISTENCY CHART & TABLE ===
-  function renderConsistency() {
-    const wrap = document.getElementById("consistency-chart");
-    const closed = consistency.filter(c => c.ind !== null);
-    const W = 900, H = 250, ml = 200, mr = 28, mt = 16, mb = 36;
-    const pw = W - ml - mr, ph = H - mt - mb;
-    const minX = -5.1, maxX = 2.9;
-    const x = v => ml + ((v - minX) / (maxX - minX)) * pw;
-    const svg = el("svg", {viewBox:`0 0 ${W} ${H}`}, wrap);
+    function sortTable2(key) {
+      if (t2Sort.key === key) t2Sort.dir *= -1;
+      else t2Sort = { key, dir: key === 'name' ? 1 : -1 };
+      renderTable2();
+    }
 
-    [-4,-3,-2,-1,0,1,2].forEach(v => {
-      el("line", {x1:x(v), x2:x(v), y1:mt, y2:mt+ph, stroke:v===0?"#475569":"#e2e8f0", "stroke-dasharray":v===0?"5,4":""}, svg);
-      const lb = el("text", {x:x(v), y:H-12, "text-anchor":"middle", "font-size":11, fill:"#64748b"}, svg);
-      lb.textContent = v;
-    });
-
-    const step = ph / closed.length;
-    closed.forEach((c, i) => {
-      const cy = mt + step * (i + 0.5);
-      const lbl = el("text", {x:ml-12, y:cy+4, "text-anchor":"end", "font-size":12, "font-weight":700, fill:"#1e293b"}, svg);
-      lbl.textContent = c.cmp;
-
-      const items = [
-        {name:"Direct", est:c.d, se:c.dse, dy:-11, col:"#2563eb"},
-        {name:"Indirect", est:c.ind, se:c.indse, dy:0, col:"#d97706"},
-        {name:"Network", est:c.net, se:c.nse, dy:11, col:"#0f766e"}
-      ];
-      items.forEach(it => {
-        const lo = it.est - 1.96 * it.se, hi = it.est + 1.96 * it.se;
-        const y = cy + it.dy;
-        el("line", {x1:x(lo), x2:x(hi), y1:y, y2:y, stroke:it.col, "stroke-width":2.2}, svg);
-        const dot = el("circle", {cx:x(it.est), cy:y, r:4.2, fill:it.col, style:"cursor:pointer"}, svg);
-        dot.addEventListener("mousemove", ev => showTip(ev, `<strong>${c.cmp} (${it.name})</strong><br/>Est: ${it.est.toFixed(3)} (SE ${it.se.toFixed(3)})<br/>95% CI: [${lo.toFixed(2)}, ${hi.toFixed(2)}]`));
-        dot.addEventListener("mouseleave", hideTip);
+    function renderTable2() {
+      let rows = TABLE2_DATA.filter(r => t2Filter === 'all' || r.group === t2Filter);
+      rows.sort((a, b) => {
+        const av = a[t2Sort.key], bv = b[t2Sort.key];
+        return typeof av === 'string' ? av.localeCompare(bv) * t2Sort.dir : (av - bv) * t2Sort.dir;
       });
+
+      ['name', 'tablets', 'share', 'v2016', 'v2025'].forEach(k => {
+        const el = document.getElementById('t2-sort-' + k);
+        if (el) el.textContent = t2Sort.key === k ? (t2Sort.dir === 1 ? '▲' : '▼') : '';
+      });
+
+      document.getElementById('table2-body').innerHTML = rows.map(r => `
+        <tr class="hover:bg-[#1f113d]/60 transition">
+          <td class="px-3 py-2 font-medium text-white">${r.name}</td>
+          <td class="px-3 py-2 text-right font-mono">${r.tablets.toLocaleString()}</td>
+          <td class="px-3 py-2 text-right font-mono text-[#c084fc]">${r.share.toFixed(2)}%</td>
+          <td class="px-3 py-2 text-right font-mono">${r.v2016.toLocaleString()}</td>
+          <td class="px-3 py-2 text-right font-mono">${r.v2025.toLocaleString()} <span class="${r.v2025 === 0 ? 'text-[#d8b4fe]' : 'text-emerald-300'} text-[10px]">(${r.traj})</span></td>
+          <td class="px-3 py-2 text-right font-mono ${r.unreported ? 'text-amber-300' : 'text-white'}">${r.value}</td>
+        </tr>
+      `).join('');
+    }
+
+    // -------------------- SECTION 4: EQUITY CHART & TABLE 3 --------------------
+    let equityMetric = 'mg';
+    let t3Sort = { key: 'cfr', dir: -1 };
+
+    function setEquityMetric(m) {
+      equityMetric = m;
+      const bMg = document.getElementById('btn-eq-mg');
+      const bTab = document.getElementById('btn-eq-tab');
+      if (m === 'mg') {
+        bMg.className = 'rounded-md bg-[#7e22ce] px-3 py-1.5 text-white transition';
+        bTab.className = 'rounded-md px-3 py-1.5 text-[#cbd5e1] hover:text-white transition';
+      } else {
+        bTab.className = 'rounded-md bg-[#7e22ce] px-3 py-1.5 text-white transition';
+        bMg.className = 'rounded-md px-3 py-1.5 text-[#cbd5e1] hover:text-white transition';
+      }
+      renderEquityChart();
+    }
+
+    function renderEquityChart() {
+      const isMg = equityMetric === 'mg';
+      const W = 720, H = 285;
+      const padL = 62, padR = 54, padT = 42, padB = 42;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxBar = isMg ? 25000 : 38000;
+      const maxCfr = 11;
+      const syBar = v => padT + plotH * (1 - v / maxBar);
+      const syCfr = v => padT + plotH * (1 - v / maxCfr);
+      const slot = plotW / TABLE3_DATA.length;
+      const barW = slot * 0.56;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Regional Equity Chart">
+        <rect class="chart-bg" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#110922" stroke="#3b2366" stroke-width="1"/>
+        <text x="${W/2}" y="20" text-anchor="middle" fill="#e9d5ff" font-size="13" font-weight="700">${isMg ? 'Active Pramipexole (mg/hosp.)' : 'Tablets per Hospitalization (tab./hosp.)'} vs. In-Hospital CFR (%) — 2016–2025</text>`;
+
+      // Left axis grid
+      for (let i = 0; i <= 5; i++) {
+        const val = (maxBar / 5) * i;
+        const gy = syBar(val).toFixed(1);
+        svg += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="#2e1a4a" stroke-width="1"/>`;
+        svg += `<text x="${padL - 8}" y="${Number(gy) + 4}" text-anchor="end" fill="#a78bfa" font-size="9.5">${val === 0 ? '0' : (val/1000).toFixed(1) + 'k'}</text>`;
+      }
+
+      // Right axis labels
+      [0, 2, 4, 6, 8, 10].forEach(c => {
+        const gy = syCfr(c).toFixed(1);
+        svg += `<text x="${W - padR + 8}" y="${Number(gy) + 4}" text-anchor="start" fill="#f0abfc" font-size="9.5">${c}%</text>`;
+      });
+
+      const linePts = [];
+      TABLE3_DATA.forEach((r, i) => {
+        const cx = padL + slot * (i + 0.5);
+        const val = isMg ? r.mgPerHosp : r.tabPerHosp;
+        const by = syBar(val);
+        const bh = padT + plotH - by;
+        const fill = r.highlight ? '#d8b4fe' : '#6d28d9';
+        const txtCol = r.highlight ? '#140921' : '#f5f3ff';
+        const tip = `<strong>${r.region}</strong>${r.highlight ? ' <span style="color:#d8b4fe">(Highest CFR)</span>' : ''}<br/>Hosp.: ${r.hosp.toLocaleString()} &middot; Deaths: ${r.deaths}<br/>CFR: <strong>${r.cfr.toFixed(2)}%</strong> (${r.ci})<br/>Active mg/hosp.: <strong>${r.mgPerHosp.toLocaleString()} mg</strong><br/>Tab./hosp.: <strong>${r.tabPerHosp.toLocaleString()}</strong>`;
+        const safeTip = tip.replace(/"/g, '&quot;');
+
+        svg += `<g class="cursor-pointer" onmouseenter="showTooltip(event, '${safeTip}')" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()">
+          <rect x="${(cx - barW/2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${fill}"/>
+          <text x="${cx.toFixed(1)}" y="${(by + bh/2 + 4).toFixed(1)}" text-anchor="middle" fill="${txtCol}" font-size="10" font-weight="700">${val.toLocaleString()}</text>
+          <text x="${cx.toFixed(1)}" y="${H - padB + 18}" text-anchor="middle" fill="${r.highlight ? '#e9d5ff' : '#cbd5e1'}" font-size="11" font-weight="${r.highlight ? '800' : '600'}">${r.region}</text>
+        </g>`;
+        linePts.push({ x: cx, y: syCfr(r.cfr), cfr: r.cfr });
+      });
+
+      const poly = linePts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      svg += `<polyline points="${poly}" fill="none" stroke="#f5d0fe" stroke-width="2.6" stroke-linejoin="round"/>`;
+      linePts.forEach(p => {
+        svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.8" fill="#0b0616" stroke="#f5d0fe" stroke-width="2.2"/>
+          <rect x="${(p.x - 21).toFixed(1)}" y="${(p.y - 24).toFixed(1)}" width="42" height="16" rx="4" fill="#23123d" stroke="#a855f7" stroke-width="0.9"/>
+          <text x="${p.x.toFixed(1)}" y="${(p.y - 12.5).toFixed(1)}" text-anchor="middle" fill="#fdf4ff" font-size="9.5" font-weight="700">${p.cfr.toFixed(2)}%</text>`;
+      });
+
+      svg += `</svg>`;
+      document.getElementById('equity-chart-container').innerHTML = svg;
+    }
+
+    function sortTable3(key) {
+      if (t3Sort.key === key) t3Sort.dir *= -1;
+      else t3Sort = { key, dir: key === 'region' ? 1 : -1 };
+      renderTable3();
+    }
+
+    function renderTable3() {
+      const q = (document.getElementById('region-search').value || '').toLowerCase().trim();
+      let rows = TABLE3_DATA.filter(r => r.region.toLowerCase().includes(q));
+      rows.sort((a, b) => {
+        const av = a[t3Sort.key], bv = b[t3Sort.key];
+        return typeof av === 'string' ? av.localeCompare(bv) * t3Sort.dir : (av - bv) * t3Sort.dir;
+      });
+
+      ['region', 'hosp', 'deaths', 'cfr', 'pramTab', 'bromoTab', 'tabPerHosp', 'mgPerHosp'].forEach(k => {
+        const el = document.getElementById('t3-sort-' + k);
+        if (el) el.textContent = t3Sort.key === k ? (t3Sort.dir === 1 ? '▲' : '▼') : '';
+      });
+
+      document.getElementById('table3-body').innerHTML = rows.map(r => `
+        <tr class="${r.highlight ? 'bg-[#d8b4fe]/10' : ''} hover:bg-[#1f113d]/70 transition">
+          <td class="px-3 py-2 font-bold ${r.highlight ? 'text-[#e9d5ff]' : 'text-white'} whitespace-nowrap">
+            ${r.region} ${r.highlight ? '<span class="ml-1 rounded bg-[#d8b4fe]/20 px-1.5 py-0.5 text-[9px] font-bold uppercase text-[#e9d5ff]">Highest CFR</span>' : ''}
+          </td>
+          <td class="px-3 py-2 text-right font-mono">${r.hosp.toLocaleString()}</td>
+          <td class="px-3 py-2 text-right font-mono">${r.deaths}</td>
+          <td class="px-3 py-2 font-mono whitespace-nowrap"><strong class="${r.highlight ? 'text-[#e9d5ff]' : 'text-white'}">${r.cfr.toFixed(2)}%</strong> <span class="text-[#94a3b8]">(${r.ci})</span></td>
+          <td class="px-3 py-2 text-right font-mono whitespace-nowrap">${r.pramTab.toLocaleString()} <span class="text-[#c084fc]">(${r.pramShare})</span></td>
+          <td class="px-3 py-2 text-right font-mono">${r.bromoTab.toLocaleString()}</td>
+          <td class="px-3 py-2 text-right font-mono">${r.tabPerHosp.toLocaleString()}</td>
+          <td class="px-3 py-2 text-right font-mono font-bold ${r.highlight ? 'text-[#d8b4fe]' : 'text-white'}">${r.mgPerHosp.toLocaleString()}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Highlight active section in sticky nav on scroll
+    window.addEventListener('scroll', () => {
+      const sections = ['overview', 'nma', 'formulary', 'equity', 'verdict'];
+      let current = 'overview';
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 130) current = id;
+      });
+      document.querySelectorAll('.nav-link').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    }, { passive: true });
+
+    // Initialize dashboard
+    window.addEventListener('load', () => {
+      renderForestPlot();
+      renderNmaTable();
+      renderTable2();
+      renderEquityChart();
+      renderTable3();
     });
 
-    const tb = document.getElementById("consistency-body");
-    consistency.forEach(c => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><strong>${c.cmp}</strong></td>
-        <td>${c.k}</td>
-        <td>${c.d.toFixed(3)} (${c.dse.toFixed(3)})</td>
-        <td>${c.ind === null ? "<em>Bridge (none)</em>" : `${c.ind.toFixed(3)} (${c.indse.toFixed(3)})`}</td>
-        <td><strong>${c.net.toFixed(3)}</strong> (${c.nse.toFixed(3)})</td>
-        <td>${c.diff === null ? "&mdash;" : c.diff.toFixed(3)}</td>
-        <td>${c.z === null ? "&mdash;" : c.z.toFixed(3)}</td>
-        <td>${c.p === null ? "&mdash;" : `<span class="pill pill-green">${c.p.toFixed(4)}</span>`}</td>
-      `;
-      tb.appendChild(tr);
-    });
-  }
+    // -------------------- FULL REFERENCES [1]–[14] (VANCOUVER) --------------------
+    const FULL_REFERENCES_TEXT = [
+      "1. Vasconcellos PRO, Rizzotto MLF, Taglietti M. Hospitalization and mortality from Parkinson's disease in Brazil from 2008 to 2020. Saude Debate. 2023;47(137):196–206. doi:10.1590/0103-1104202313714I",
+      "2. Brasil. Ministério da Saúde, Secretaria de Atenção Especializada à Saúde (SAES), Secretaria de Ciência, Tecnologia e Inovação e do Complexo Econômico-Industrial da Saúde (SECTICS). Portaria Conjunta SAES/SECTICS nº 16, de 1 de agosto de 2025: aprova o Protocolo Clínico e Diretrizes Terapêuticas da Doença de Parkinson. Brasília: Ministério da Saúde; 2025. Available from: https://www.gov.br/saude/pt-br/assuntos/pcdt/d/doenca-de-parkinson",
+      "3. Millan MJ, Maiofiss L, Cussac D, Audinot V, Boutin JA, Newman-Tancredi A. Differential actions of antiparkinson agents at multiple classes of monoaminergic receptor. I. A multivariate analysis of the binding profiles of 14 drugs at 21 native and cloned human receptor subtypes. J Pharmacol Exp Ther. 2002;303(2):791–804. doi:10.1124/jpet.102.039867",
+      "4. Ruan X, Lin F, Wu D, Chen L, Weng H, Yu J, et al. Comparative efficacy and safety of dopamine agonists in advanced Parkinson's disease with motor fluctuations: a systematic review and network meta-analysis of double-blind randomized controlled trials. Front Neurosci. 2021;15:728083. doi:10.3389/fnins.2021.728083",
+      "5. Chehin AB, Abrahão LR, Fuga MAM, Almeida ABM, Santos AC, Parmera JB. Demographics, treatment patterns, and healthcare resource utilization in Parkinson's disease: a real-world data study using a claims database. Arq Neuropsiquiatr. 2026;84(1):s00451814375. doi:10.1055/s-0045-1814375",
+      "6. Rover MRM, Faraco EB, Vargas-Peláez CM, Colussi CF, Storpirtis S, Farias MR, et al. Acesso a medicamentos de alto preço: desigualdades na organização e resultados entre estados brasileiros. Cienc Saude Colet. 2021;26(11). doi:10.1590/1413-812320212611.27402020",
+      "7. Caceres Rossi R. NeuroDataSets: A comprehensive collection of neuroscience and brain-related datasets. Version 0.3.1 [R package; parkinsons_dopamine_list]. GitHub; 2026. Available from: https://github.com/lightbluetitan/neurodatasets",
+      "8. Viechtbauer W. Conducting meta-analyses in R with the metafor package. J Stat Softw. 2010;36(3):1–48.",
+      "9. Franchini AJ, Dias S, Ades AE, Jansen JP, Welton NJ. Accounting for correlation in network meta-analysis with multi-arm trials. Res Synth Methods. 2012;3(2):142–160.",
+      "10. Dias S, Sutton AJ, Ades AE, Welton NJ. Evidence synthesis for decision making 1: introduction. Med Decis Making. 2013;33(5):597–606.",
+      "11. Rücker G, Schwarzer G. Ranking treatments in frequentist network meta-analysis works without resampling methods. BMC Med Res Methodol. 2015;15:58.",
+      "12. Dias S, Welton NJ, Caldwell DM, Ades AE. Checking consistency in mixed treatment comparison meta-analysis. Stat Med. 2010;29(7–8):932–944.",
+      "13. Ministério da Saúde (BR), DATASUS/TabNet. Sistema de Informações Hospitalares do SUS (SIH/SUS): Morbidade Hospitalar, CID-10 G20, 2016–2025 [excluding 5 residual 2015 deaths]. Brasília: Ministério da Saúde; 2025.",
+      "14. Ministério da Saúde (BR), DATASUS/TabNet. Sistema de Informações Ambulatoriais do SUS (SIA/SUS): Produção Ambulatorial — Subgrupo 0604 (CEAF: 4 tracked dopamine agonist preparations), Quantidade Aprovada por ano de atendimento (2016–2025) e Valor Apresentado por janela de processamento (2016–2025). Brasília: Ministério da Saúde; 2025. Available from: https://datasus.saude.gov.br/acesso-a-informacao/producao-ambulatorial-sia-sus/"
+    ].join('\n');
 
-  // === TABS ===
-  document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-    });
-  });
+    function setRefStatus(msg) {
+      const el = document.getElementById('ref-action-status');
+      if (el) el.textContent = msg;
+    }
 
-  document.getElementById("ref-select").addEventListener("change", e => renderForest(e.target.value));
-
-  renderNetwork();
-  renderForest("Placebo");
-  renderStudyTable();
-  renderLeague();
-  renderPscores();
-  renderRankogram();
-  renderConsistency();
-})();
-</script>
+    function copyFullReferences() {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = FULL_REFERENCES_TEXT;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        setRefStatus('Copied [1]–[14]');
+      } catch (err) {
+        setRefStatus('Copy unavailable');
+      }
+    }
+  </script>
 </body>
 </html>

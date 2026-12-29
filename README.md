@@ -145,4 +145,4 @@ Code and documentation are released under the [MIT License](LICENSE).
 ## Viewing the Dashboard
 
 - **Live (Online):** [https://sites.google.com/view/sus-science-neuroquest-2026](https://sites.google.com/view/sus-science-neuroquest-2026)
-- **Local (Offline):** Open `dashboard/neuroquest_parkinsons_dashboard.html` directly in any web browser (note: local archive copy is the earlier light-theme NMA view).
+- **Local (Offline):** Open `dashboard/neuroquest_parkinsons_dashboard.html` directly in any web browser (matches the updated dark-theme interactive dashboard with strict `2016–2025` metrics and Vancouver `[1]`–`[14]` references).
