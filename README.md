@@ -1,7 +1,7 @@
 # Regional dopamine agonist dispensing and Parkinson's disease in-hospital case fatality in Brazil's Unified Health System (SUS), 2016–2025: a network meta-analysis benchmark
 
 **Short Title:** *Dopamine Agonists in Parkinson's Disease in Brazil's SUS*  
-**Author:** Letícia Emanuelle Rabelo Cruz (Universidade Tiradentes)
+**Author:** Letícia Emanuelle Rabelo Cruz (Universidade Tiradentes), Rômulo Emanuel Rabelo Cruz (Ilum)
 
 [![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Google%20Sites-0f766e?style=for-the-badge)](https://sites.google.com/view/dopamine-agonists-in-parkinson/full-page-embed)
 
