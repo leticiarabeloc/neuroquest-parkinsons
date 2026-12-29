@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build final NeuroQuest 2026 PDFs (strictly 2016–2025 checksummed SUS data):
-- parkinsons-nma-sus-paper-v31.pdf (white academic Arial 12pt manuscript, Vancouver [1]-[14])
-- devpost-summary-1page-v6.pdf (strictly 1 page, white academic Arial summary, Vancouver [1]-[14])
+"""Build final research PDFs (2016–2025 SUS data & 7-RCT NMA benchmark):
+- parkinsons-sus-dopamine-agonists-paper.pdf (academic manuscript, Arial 12pt, Vancouver [1]-[14])
+- parkinsons-sus-dopamine-agonists-summary.pdf (concise 1-page research summary, Vancouver [1]-[14])
 """
 import base64
 import pathlib
@@ -565,7 +565,7 @@ PAPER_HTML = f"""<!DOCTYPE html>
 <p>A contrast-based network meta-analysis (NMA) was conducted using a pre-packaged, publicly curated benchmark dataset containing 7 RCTs, 5 comparators (placebo, pramipexole, ropinirole, bromocriptine, and cabergoline), 15 treatment arms, and 8 pairwise contrasts [7]. The primary outcome was mean daily off-time difference versus placebo, with negative values indicating greater off-time reduction. Trials 1–2 compared active drugs against placebo; Trial 3 was a three-arm study comparing both pramipexole and bromocriptine against placebo; Trials 4–5 compared bromocriptine against ropinirole; and Trials 6–7 compared cabergoline against bromocriptine, linking cabergoline to placebo solely through an indirect bridge. Multivariate synthesis accounted for shared-control covariance in the three-arm trial to avoid double-counting placebo [8–10]. Both fixed-effect and random-effects models were evaluated alongside treatment ranking probabilities (P-scores and Monte Carlo rankograms) [11], global heterogeneity statistics, and back-calculation node-splitting for direct-versus-indirect consistency [12]. Because this benchmark relied on a curated dataset rather than a new literature search, no <em>de novo</em> systematic search, protocol registration, or study-level risk-of-bias grading was performed.</p>
 
 <h3>2.2 National and Regional SUS Audit Design</h3>
-<p>Public records from Brazil's five macro-regions (North, Northeast, Southeast, South, and Central-West) were extracted from DATASUS/TabNet for the matched 2016–2025 period. Inpatient burden came from the Hospital Information System (SIH/SUS) for admissions and in-hospital deaths coded as ICD-10 G20, restricted strictly to 2016–2025 [13]. Outpatient dispensing came from the Ambulatory Information System (SIA/SUS, Subgroup 0604) by <em>year of attendance</em> for the four dopamine agonist preparations tracked under CEAF for PD: pramipexole (0.125 mg, 0.25 mg, and 1 mg tablets) and bromocriptine (2.5 mg tablets) [14].</p>
+<p>Public records from Brazil's five macro-regions (North, Northeast, Southeast, South, and Central-West) were extracted from DATASUS/TabNet for the matched 2016–2025 period. Inpatient burden came from the Hospital Information System (SIH/SUS) for admissions and in-hospital deaths coded as ICD-10 G20, restricted to 2016–2025 [13]. Outpatient dispensing came from the Ambulatory Information System (SIA/SUS, Subgroup 0604) by <em>year of attendance</em> for the four dopamine agonist preparations tracked under CEAF for PD: pramipexole (0.125 mg, 0.25 mg, and 1 mg tablets) and bromocriptine (2.5 mg tablets) [14].</p>
 <p>The external NMA intersects the SUS audit strictly at the <strong>national formulary level</strong>—evaluating whether aggregate tablet shares prioritize the higher-ranked agonist over lower-ranked comparators. In contrast, the <strong>regional analysis is purely ecological</strong>, pairing macro-regional outpatient dispensing intensity with macro-regional in-hospital case fatality rates (CFR = 100 &times; deaths / hospitalizations), exact binomial 95% confidence intervals, and a global five-region chi-squared test of homogeneity. As a secondary administrative check, TabNet SIA/SUS reported monetary values (<em>Valor apresentado</em>) were queried across the same four preparations over the 2016–2025 processing window to assess public cost visibility.</p>
 
 <h3>2.3 Active-Mass Standardization and Proxy Scope</h3>
@@ -641,7 +641,7 @@ PAPER_HTML = f"""<!DOCTYPE html>
 <p>From 2016 to 2025, SIH/SUS registered 11,641 PD hospitalizations and 692 in-hospital deaths nationwide (CFR 5.94%, 95% CI 5.52%–6.39%), with statistically significant heterogeneity across the five macro-regions (X&sup2; = 11.53, df = 4, p = 0.0212; Table 3). Total active pramipexole mass equaled 188,078,220 mg (national mean 16,157 mg/hosp.; pooled Southeast/South 15,950 mg/hosp.). Although pramipexole exceeded 99.7% of agonist tablet share in every region, the North exhibited the highest CFR (8.66%, 95% CI 5.96%–12.07%) together with the lowest dispensing intensity: 20,374 tablets/hosp. (28.4% below pooled Southeast/South at 28,460) and 12,404 mg active pramipexole/hosp. (22.2% below pooled Southeast/South at 15,950 mg; Figure 2).</p>
 
 <div class="table-wrap">
-  <div class="table-caption">Table 3. Macro-regional inpatient PD burden (SIH/SUS) and outpatient agonist dispensing (SIA/SUS), strictly 2016–2025</div>
+  <div class="table-caption">Table 3. Macro-regional inpatient PD burden (SIH/SUS) and outpatient agonist dispensing (SIA/SUS), 2016–2025</div>
   <table class="compact-table">
     <thead>
       <tr>
@@ -664,12 +664,12 @@ PAPER_HTML = f"""<!DOCTYPE html>
       <tr class="total"><td>Brazil (Total)</td><td class="num">11,641</td><td class="num">692</td><td class="nowrap">5.94% (5.52–6.39)</td><td class="num">329,352,318 (99.83%)</td><td class="num">549,296</td><td class="num">28,340</td><td class="num">16,157</td></tr>
     </tbody>
   </table>
-  <div class="table-note">Note: Strictly 2016–2025 by year of admission/death (SIH/SUS) [13] and year of attendance (SIA/SUS) [14]. Checksum: 329,352,318 pramipexole + 549,296 bromocriptine = 329,901,614 tablets (matches Table 2 exactly). Total active pramipexole mass: 188,078,220 mg. Global five-region chi-squared test on CFR: X&sup2; = 11.53, df = 4, p = 0.0212. Pooled Southeast/South reference stratum: 5.57% CFR, 28,460 tablets/hosp., and 15,950 mg/hosp.</div>
+  <div class="table-note">Note: Data cover 2016–2025 by year of admission/death (SIH/SUS) [13] and year of attendance (SIA/SUS) [14] (total: 329,901,614 tablets; 188,078,220 mg active pramipexole). Global five-region chi-squared test on CFR: X&sup2; = 11.53, df = 4, p = 0.0212. Pooled Southeast/South reference stratum: 5.57% CFR, 28,460 tablets/hosp., and 15,950 mg/hosp.</div>
 </div>
 
 <div class="fig-wrap">
   {svg_regional_chart(width=620, height=215, compact=False, theme="light", show_title=False)}
-  <div class="fig-caption"><strong>Figure 2.</strong> Macro-regional active pramipexole mass per hospitalization (SIA/SUS Subgroup 0604 [14]) paired with PD in-hospital case fatality rate (SIH/SUS ICD-10 G20 [13]), strictly 2016–2025. Descriptive ecological pairing across Brazil's five macro-regions.</div>
+  <div class="fig-caption"><strong>Figure 2.</strong> Macro-regional active pramipexole mass per hospitalization (SIA/SUS Subgroup 0604 [14]) paired with PD in-hospital case fatality rate (SIH/SUS ICD-10 G20 [13]), 2016–2025. Descriptive ecological pairing across Brazil's five macro-regions.</div>
 </div>
 
 <!-- ==================== 4. DISCUSSION ==================== -->
@@ -694,7 +694,7 @@ PAPER_HTML = f"""<!DOCTYPE html>
 <!-- ==================== CODE & REPRODUCIBILITY ==================== -->
 <h2>Code &amp; Reproducibility Availability</h2>
 <p>All analytical scripts (<code>01_tabnet_rwe_analysis.R</code>, <code>02_dopamine_agonist_nma.R</code>, and <code>03_siasus_dispensing_cost.R</code>), generated CSV/JSON datasets (including the clean <code>Procedure &times; Region &times; Year</code> matrix <code>tabnet_siasus_proc_region_year_2015_2025.csv</code>), 300 DPI figures, and PDF build sources are publicly archived under the MIT License at <a href="https://github.com/leticiarabeloc/neuroquest-parkinsons">github.com/leticiarabeloc/neuroquest-parkinsons</a>. The interactive companion dashboard is accessible at <a href="https://sites.google.com/view/dopamine-agonists-in-parkinson/full-page-embed">sites.google.com/view/dopamine-agonists-in-parkinson/full-page-embed</a>.</p>
-<p><em>Technical execution details:</em> All models were run in <strong>R 4.3.3</strong>. The contrast-based multivariate NMA used <code>metafor::rma.mv()</code> (fixed-effect and REML random-effects, shared &tau;&sup2;, &rho; = 0.5) with exact shared-arm covariance <code>Cov = Var(Placebo) = 0.255</code> for three-arm Trial 3 and 20,000-draw Monte Carlo rankograms (<code>seed = 42</code>). Exact Clopper–Pearson 95% confidence intervals used <code>binom.test()</code>. The four queried SIGTAP codes were <code>0604030010</code> (bromocriptine 2.5 mg), <code>0604030045</code> (pramipexole 0.125 mg), <code>0604030053</code> (pramipexole 0.25 mg), and <code>0604030061</code> (pramipexole 1 mg), with cyproterone (<code>0604120010</code>) programmatically verified absent. Strict 2016–2025 reconciliation excluded 5 residual 2015 SIH/SUS deaths (1 North, 3 Southeast, 1 South) and 110,619 residual 2015 SIA/SUS tablets (0 North, 95,607 Northeast, 10,465 Southeast, 510 South, 4,037 Central-West), passing the exact checksum <code>329,901,614 == 329,901,614</code> (Table 2 = Table 3).</p>
+<p><em>Technical execution details:</em> All models were run in <strong>R 4.3.3</strong>. The contrast-based multivariate NMA used <code>metafor::rma.mv()</code> (fixed-effect and REML random-effects, shared &tau;&sup2;, &rho; = 0.5) with exact shared-arm covariance <code>Cov = Var(Placebo) = 0.255</code> for three-arm Trial 3 and 20,000-draw Monte Carlo rankograms (<code>seed = 42</code>). Exact Clopper–Pearson 95% confidence intervals used <code>binom.test()</code>. The four queried SIGTAP codes were <code>0604030010</code> (bromocriptine 2.5 mg), <code>0604030045</code> (pramipexole 0.125 mg), <code>0604030053</code> (pramipexole 0.25 mg), and <code>0604030061</code> (pramipexole 1 mg), with cyproterone (<code>0604120010</code>) programmatically verified absent. Temporal alignment to 2016–2025 excluded 5 residual 2015 SIH/SUS deaths (1 North, 3 Southeast, 1 South) and 110,619 residual 2015 SIA/SUS tablets (0 North, 95,607 Northeast, 10,465 Southeast, 510 South, 4,037 Central-West), yielding 329,901,614 tablets across both annual and regional summaries.</p>
 
 <!-- ==================== REFERENCES (VANCOUVER [1]-[14]) ==================== -->
 <h2>References</h2>
@@ -723,7 +723,7 @@ DEVPOST_HTML = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Dopamine Agonists in Parkinson's: Brazil's SUS Gaps — Summary v6</title>
+<title>Dopamine Agonists in Parkinson's Disease in Brazil's SUS — Research Summary</title>
 <style>
   @page {{
     size: Letter;
@@ -891,9 +891,9 @@ DEVPOST_HTML = f"""<!DOCTYPE html>
     <img src="{LOGO_DATA_URI}" alt="Project Logo" />
   </div>
   <div>
-    <div class="eyebrow">NeuroQuest 2026 &middot; 1-Page Research Summary</div>
-    <h1>Dopamine Agonists in Parkinson's: Brazil's SUS Gaps</h1>
-    <p class="author"><strong>Letícia Emanuelle Rabelo Cruz</strong> (Universidade Tiradentes) &middot; Strictly 2016–2025 SUS Data &amp; 7-RCT Benchmark</p>
+    <div class="eyebrow">Research Summary</div>
+    <h1>Dopamine Agonists in Parkinson's Disease in Brazil's SUS</h1>
+    <p class="author"><strong>Letícia Emanuelle Rabelo Cruz</strong> (Universidade Tiradentes)</p>
   </div>
 </div>
 
@@ -920,7 +920,7 @@ DEVPOST_HTML = f"""<!DOCTYPE html>
 
 <h2>3. Key Findings</h2>
 <ul>
-  <li><strong>National alignment with the efficacy hierarchy:</strong> In the 7-RCT NMA (zero heterogeneity, I&sup2; = 0.0%; all node-split p &ge; 0.4553), pramipexole ranked first (&minus;1.81 [&minus;2.46, &minus;1.16] vs. placebo; P-score 98.7%; 95.9% Rank 1 probability), outperforming ropinirole (&minus;1.33, p = 0.014) and bromocriptine (&minus;1.29, p = 0.014). Across <strong>329,901,614</strong> approved SUS tablets in 2016–2025 (matching both annual and regional tables exactly), pramipexole held <strong>99.83%</strong> (329,352,318 tablets; +16.41%), while ergot bromocriptine represented <strong>0.17%</strong> (549,296 tablets) and dropped to zero throughout 2023–2025.</li>
+  <li><strong>National alignment with the efficacy hierarchy:</strong> In the 7-RCT NMA (zero heterogeneity, I&sup2; = 0.0%; all node-split p &ge; 0.4553), pramipexole ranked first (&minus;1.81 [&minus;2.46, &minus;1.16] vs. placebo; P-score 98.7%; 95.9% Rank 1 probability), outperforming ropinirole (&minus;1.33, p = 0.014) and bromocriptine (&minus;1.29, p = 0.014). Across <strong>329,901,614</strong> approved SUS tablets in 2016–2025, pramipexole held <strong>99.83%</strong> (329,352,318 tablets; +16.41%), while ergot bromocriptine represented <strong>0.17%</strong> (549,296 tablets) and dropped to zero throughout 2023–2025.</li>
   <li><strong>Macro-regional disparity in dispensing intensity and lethality:</strong> Across <strong>11,641</strong> PD hospitalizations and <strong>692</strong> in-hospital deaths in 2016–2025 (national CFR <strong>5.94%</strong>), lethality varied significantly across Brazil's five macro-regions <span class="nowrap">(X&sup2; = 11.53, df = 4, p = 0.0212)</span>. The North had the highest CFR (<strong>8.66%</strong> vs. 5.57% pooled Southeast/South) alongside <strong>28.4%</strong> fewer tablets/hosp. (20,374 vs. 28,460) and <strong>22.2%</strong> less active pramipexole mass/hosp. (12,404 vs. 15,950 mg). As a secondary administrative note, TabNet's <em>Valor apresentado</em> query (2016–2025 processing window) reported monetary values only for bromocriptine 2.5 mg (R$ 885,971.07), while all three pramipexole strengths returned no monetary record (reporting gap, not zero cost).</li>
 </ul>
 
@@ -931,7 +931,7 @@ DEVPOST_HTML = f"""<!DOCTYPE html>
   </div>
   <div>
     {svg_regional_chart(width=420, height=162, compact=True, theme="light", show_title=False)}
-    <div class="fig-cap"><strong>Figure 2.</strong> Regional active pramipexole mass (mg/hosp.) vs. PD in-hospital CFR (%), strictly 2016–2025 [13,14].</div>
+    <div class="fig-cap"><strong>Figure 2.</strong> Regional active pramipexole mass (mg/hosp.) vs. PD in-hospital CFR (%), 2016–2025 [13,14].</div>
   </div>
 </div>
 
@@ -939,7 +939,7 @@ DEVPOST_HTML = f"""<!DOCTYPE html>
 <p>The NMA relies on a curated 7-RCT benchmark without a new systematic search, dosing metadata, or risk-of-bias scoring; cabergoline links to placebo only via bromocriptine. SUS tables are ecological (n = 5 macro-regions; admission events rather than deduplicated patients; unlinked numerator/denominator with no ICD-10 G20 filter on outpatient tables), exclude basic-component levodopa [5] and private-sector dispensing, and carry a six-month 2025 provisional lag. Pairings are descriptive and hypothesis-generating rather than causal. Linking SIH/SUS inpatient records with patient-level SIA-AM microdata (ICD-10 G20) and centralized procurement prices is the next step.</p>
 
 <div class="footer">
-  <div class="links-line"><strong>Interactive Dashboard:</strong> <a href="https://sites.google.com/view/dopamine-agonists-in-parkinson/full-page-embed">sites.google.com/view/dopamine-agonists-in-parkinson/full-page-embed</a> &nbsp;|&nbsp; <strong>Full Paper, Code &amp; Data:</strong> <a href="https://github.com/leticiarabeloc/neuroquest-parkinsons">github.com/leticiarabeloc/neuroquest-parkinsons</a></div>
+  <div class="links-line"><strong>Dashboard:</strong> <a href="https://sites.google.com/view/dopamine-agonists-in-parkinson/full-page-embed">sites.google.com/view/dopamine-agonists-in-parkinson/full-page-embed</a> &nbsp;|&nbsp; <strong>Repository:</strong> <a href="https://github.com/leticiarabeloc/neuroquest-parkinsons">github.com/leticiarabeloc/neuroquest-parkinsons</a></div>
   <strong>References (Vancouver):</strong> [1] Vasconcellos PRO et al. <em>Saude Debate</em>. 2023;47(137):196–206. [2] Brasil MS, Portaria Conjunta SAES/SECTICS nº 16/2025 (PCDT Doença de Parkinson). [3] Millan MJ et al. <em>J Pharmacol Exp Ther</em>. 2002;303(2):791–804. [4] Ruan X et al. <em>Front Neurosci</em>. 2021;15:728083. [5] Chehin AB et al. <em>Arq Neuropsiquiatr</em>. 2026;84(1):s00451814375. [6] Rover MRM et al. <em>Cienc Saude Colet</em>. 2021;26(11). [7] Caceres Rossi R. <em>NeuroDataSets v0.3.1</em>. 2026. [8] Viechtbauer W. <em>J Stat Softw</em>. 2010;36(3):1–48. [9] Franchini AJ et al. <em>Res Synth Methods</em>. 2012;3(2):142–160. [10] Dias S et al. <em>Med Decis Making</em>. 2013;33(5):597–606. [11] R&uuml;cker G, Schwarzer G. <em>BMC Med Res Methodol</em>. 2015;15:58. [12] Dias S et al. <em>Stat Med</em>. 2010;29(7–8):932–944. [13–14] Ministério da Saúde (BR), DATASUS/TabNet: SIH/SUS ICD-10 G20 &amp; SIA/SUS Subgroup 0604 (2016–2025).
 </div>
 
@@ -970,5 +970,5 @@ def render_pdf(html_content: str, stem: str):
 
 
 if __name__ == "__main__":
-    render_pdf(PAPER_HTML, "parkinsons-nma-sus-paper-v31")
-    render_pdf(DEVPOST_HTML, "devpost-summary-1page-v6")
+    render_pdf(PAPER_HTML, "parkinsons-sus-dopamine-agonists-paper")
+    render_pdf(DEVPOST_HTML, "parkinsons-sus-dopamine-agonists-summary")
