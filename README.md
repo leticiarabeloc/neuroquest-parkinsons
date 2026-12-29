@@ -3,9 +3,9 @@
 **Short Title (Summary / Devpost):** *Dopamine Agonists in Parkinson's: Brazil's SUS Gaps*  
 **Author:** Letícia Emanuelle Rabelo Cruz (Universidade Tiradentes)
 
-[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Google%20Sites-0f766e?style=for-the-badge)](https://sites.google.com/view/sus-science-neuroquest-2026)
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Google%20Sites-0f766e?style=for-the-badge)](https://sites.google.com/view/dopamine-agonists-in-parkinson/full-page-embed)
 
-**Live Interactive Dashboard:** [https://sites.google.com/view/sus-science-neuroquest-2026](https://sites.google.com/view/sus-science-neuroquest-2026)
+**Live Interactive Dashboard:** [https://sites.google.com/view/dopamine-agonists-in-parkinson/full-page-embed](https://sites.google.com/view/dopamine-agonists-in-parkinson/full-page-embed)
 
 **Research Question:** *How does outpatient dopamine agonist dispensing (SIA/SUS Subgroup 0604) in Brazil's Unified Health System (SUS) from 2016 to 2025 compare with the off-time efficacy hierarchy of a 7-RCT network meta-analysis, and how do active-dose dispensing intensity and Parkinson's disease in-hospital case fatality (SIH/SUS ICD-10 G20) vary across Brazil's five macro-regions?*
 
@@ -144,5 +144,5 @@ Code and documentation are released under the [MIT License](LICENSE).
 
 ## Viewing the Dashboard
 
-- **Live (Online):** [https://sites.google.com/view/sus-science-neuroquest-2026](https://sites.google.com/view/sus-science-neuroquest-2026)
+- **Live (Online):** [https://sites.google.com/view/dopamine-agonists-in-parkinson/full-page-embed](https://sites.google.com/view/dopamine-agonists-in-parkinson/full-page-embed)
 - **Local (Offline):** Open `dashboard/neuroquest_parkinsons_dashboard.html` directly in any web browser (matches the updated dark-theme interactive dashboard with strict `2016–2025` metrics and Vancouver `[1]`–`[14]` references).
